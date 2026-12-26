@@ -246,12 +246,50 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 .combat-panel .summary{margin-top:14px}
 .combat-panel .hint{padding:12px;background:#f8efec;border-radius:12px;margin-top:12px;white-space:pre-wrap}
 .progression-panel{margin-top:16px}.progression-panel .actions{display:flex;gap:9px;margin-top:12px}.progression-panel .actions .action{flex:1}.progression-panel .hint{padding:12px;background:#f8efec;border-radius:12px;margin-top:12px;white-space:pre-wrap;font-size:13px;line-height:1.5}
+
+/* Mobile readability and dedicated Combat destination */
+.field label{font-size:12px;line-height:1.35}
+.field input,.field select,.field textarea{font-size:16px;min-height:48px;padding:11px 12px}
+.field input::placeholder,.field textarea::placeholder{font-size:16px}
+.action{font-size:14px;min-height:48px}
+.tile-copy small{font-size:13px}
+.status,.eyebrow{font-size:11px}
+#combat .combat-panel{margin-top:0;background:linear-gradient(150deg,#172a36,#203b48);border:1px solid #49636c;color:#eef7f1;box-shadow:0 8px 24px #10232c24}
+#combat .combat-panel h2{color:#f2fbf4;font-size:26px}
+#combat .combat-panel>.intro{color:#b7ccca;font-size:15px;line-height:1.55}
+#combat .group{background:linear-gradient(145deg,#1c303d,#172833);border-color:#45616b}
+#combat .group-head{border-bottom:1px solid #d1ece51c;padding-bottom:10px}
+#combat .group-head h3{color:#8bded5;font-size:14px}
+#combat .group-head span{color:#b7ccca;font-size:11px}
+#combat .field label{color:#c2d5d1;font-size:12px}
+#combat .field input,#combat .field select,#combat .field textarea{background:#0b1922;color:#f2f8f2;border:1px solid #52707a;font-size:16px;min-height:50px;color-scheme:dark}
+#combat .field input::placeholder,#combat .field textarea::placeholder{color:#9bb1b3}
+#combat .field input:focus,#combat .field select:focus,#combat .field textarea:focus{outline:2px solid #70d9d0;border-color:#70d9d0}
+#combat .hint{background:#10232e;color:#d3e3dc;border:1px solid #405e68;font-size:14px;line-height:1.55}
+#combat .combat-log{color:#e2eee8;border-color:#45616b;font-size:14px}
+#combat .combat-log p{border-color:#405964}
+#combat .summary{gap:8px}
+#combat .stat{background:linear-gradient(155deg,#bce6d2,#78c8c1);color:#102630;border:1px solid #d0f4df55}
+#combat .stat small{color:#29434a;font-size:11px}
+#combat .action{font-size:14px;min-height:50px;white-space:normal;line-height:1.25}
+#combat .action.primary{background:#8bded5;color:#102630}
+#combat .action.secondary{background:#314b57;color:#f0f7f2;border:1px solid #66818a}
+#combat .action.danger{background:#593d42;color:#ffe8df;border:1px solid #8d5960}
+@media(max-width:420px){
+ .shell{padding-left:13px;padding-right:13px}
+ .panel{padding:16px 13px}
+ #combat .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 9px}
+ #combat .combat-panel .actions .action{min-width:0}
+ #combat .summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #combat .stat b{font-size:22px}
+}
 </style></head>
 <body><main class="shell">
 
 <section id="home" class="view active"><div class="hero"><div class="eyebrow">SOLO MECH EXPLORATION RPG</div><h1>ION<br>HEART</h1><p>Your journey, your mech, your story. Everything you need for the next step — in your pocket.</p><div class="orbit" aria-hidden="true"><span>✧</span></div></div>
 <div class="section-head"><h2>Your console</h2><span>Choose a destination</span></div><nav class="dashboard">
 <button class="tile" data-view="character"><span class="tile-icon">▤</span><span class="tile-copy"><strong>Pilot dashboard</strong><small>Your Pilot, Mech, stats and equipment</small></span><span class="arrow">›</span></button>
+<button class="tile" data-view="combat"><span class="tile-icon">⚔</span><span class="tile-copy"><strong>Combat</strong><small>Manage encounters, attacks and defence</small></span><span class="arrow">›</span></button>
 <button class="tile" data-view="story"><span class="tile-icon">✧</span><span class="tile-copy"><strong>Story</strong><small>Continue your adventure and make checks</small></span><span class="arrow">›</span></button>
 <button class="tile" data-view="rules"><span class="tile-icon">⌘</span><span class="tile-copy"><strong>Rules</strong><small>Find the rule you need, without the page hunt</small></span><span class="arrow">›</span></button></nav></section>
 <section id="character" class="view"><div class="panel"><div class="panel-screws" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h2>Pilot dashboard</h2>
@@ -307,7 +345,9 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 </div><div class="actions"><button type="button" class="action primary" id="applyLevelUp" disabled>Apply level-up</button></div><div id="levelUpResult" class="hint" aria-live="polite">Your first level-up becomes available after two completed Circuits.</div></div>
 <div class="group"><div class="group-head"><h3>Level-up history</h3><span>Saved locally</span></div><div id="levelUpHistory" class="combat-log">No level-ups recorded.</div></div>
 </div><div id="saveStatus" class="save-line" role="status">Saved on this device</div></div>
-<div class="panel combat-panel" id="combatConsole">
+</div></section>
+</section>
+<section id="combat" class="view"><div class="panel combat-panel" id="combatConsole">
  <h2>Combat console</h2><p class="intro">Resolve attacks, defence and disengagement. Combat is saved on this device.</p>
  <div class="group"><div class="group-head"><h3>01 · Opponent</h3><span>Enemy profile</span></div><div class="fields">
   <div class="field full"><label for="combatEnemyProfile">Enemy catalogue</label><select id="combatEnemyProfile"><option value="">Choose an enemy profile…</option></select></div>
@@ -395,7 +435,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.5.0</strong></footer>
+<footer class="footer"><strong>v1.6.0</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

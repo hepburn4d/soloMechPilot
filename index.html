@@ -447,7 +447,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.8.2</strong></footer>
+<footer class="footer"><strong>v1.8.3</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -788,7 +788,7 @@ $('combatAttack').addEventListener('click',()=>{
  for(let i=0;i<attempts;i++){
   let r=die();
   if(ranged&&w==='rocket pod'&&r===1){const rr=die();lines.push('Rocket Pod re-roll: 1 → '+rr);r=rr;}
-  const threshold=!ranged&&w==='power blade'?3:(ranged&&w==='mortar cannon'?5:4);
+  const threshold=!ranged&&(w==='power blade'||w==='exceptional balance')?3:(ranged&&w==='mortar cannon'?5:4);
   const hit=r>=threshold;
   if(hit){
    hits++;
@@ -802,7 +802,7 @@ $('combatAttack').addEventListener('click',()=>{
    if(ranged&&w==='scattergun'||!ranged&&(w==='diamond claws'||w==='slashing flurry')){const bonus=die();if(bonus>=4){hits++;const bd=rollDamage(expr,ranged?0:sheet('mechBrawn'));damage+=bd;lines.push('Free attack D6 '+bonus+': hit for '+bd)}else lines.push('Free attack D6 '+bonus+': miss');}
    if(ranged&&w==='plasma launcher')state.plasmaScored=true;
    if(ranged&&w==='electro volter'){const arcs=die();chainHits+=arcs;lines.push('Chain lightning: '+arcs+' additional target(s) take 2 damage each');}
-   if(!ranged&&(w==='concussion maul'||w==='shock field'))state.concussionTarget=$('combatTarget').value||'manual';
+   if(!ranged&&(w==='concussion maul'||w==='shock field'))state.concussionTarget=$('combatTarget').value||(state.enemies?.length?'0':'manual');
    if(!ranged&&(w==='molecular whip'||w==='entropic snare'))state.whipBonusRound=state.round;
    if(ranged&&w==='shockwave suppressor'&&r===6)state.shockwavePassRound=state.round;
   }else{
@@ -823,21 +823,22 @@ $('combatDefend').addEventListener('click',()=>{
  targets.forEach(enemy=>{
   let incoming=(ranged?enemy.rd:enemy.md)+((state.enemies||[]).some(e=>e.aura&&e.shield>0)&&!enemy.aura?1:0);
   if(ranged&&state.plasmaScored)incoming=Math.max(0,incoming-2);
-  if(ranged&&incoming>0&&a==='thermite flare launchers'&&!state.thermiteUsed){incoming=Math.max(0,incoming-3);state.thermiteUsed=true;lines.push('Thermite flare launchers: first Ranged damage reduced by 3');}
-  if(state.round<=2&&a==='tn field projector')incoming=Math.max(0,incoming-1);
   for(let i=0;i<(ranged?(enemy.rangedCount||enemy.threat):enemy.threat);i++){
+   let damageTaken=incoming;
+   if(ranged&&damageTaken>0&&a==='thermite flare launchers'&&!state.thermiteUsed){damageTaken=Math.max(0,damageTaken-3);state.thermiteUsed=true;lines.push('Thermite flare launchers: first Ranged hit reduced by 3');}
+   if(state.round<=2&&a==='tn field projector')damageTaken=Math.max(0,damageTaken-1);
    const enemyIndex=(state.enemies||[]).indexOf(enemy),shockBonus=!ranged&&(meleeWeapon==='concussion maul'||meleeWeapon==='shock field')&&state.concussionTarget!==undefined&&String(state.concussionTarget)===String(enemyIndex<0?'manual':enemyIndex)?1:0;
    let r=die(),total=r+staffBonus+shockBonus;
    if(r<4&&a==='ablation armour'&&(state.ablationUsed||0)<2){const rr=die();state.ablationUsed=(state.ablationUsed||0)+1;lines.push('Ablation armour re-roll: '+r+' → '+rr);r=rr;total=r+staffBonus+shockBonus;}
    if(r===6){
-    const reflected=Math.floor(incoming/2);deflected+=reflected;
+    const reflected=Math.floor(damageTaken/2);deflected+=reflected;
     if(enemy!==undefined&&enemy.shield!==undefined)enemy.shield=Math.max(0,enemy.shield-reflected);
     else if(!state.enemies?.length)$('combatEnemyShield').value=Math.max(0,num('combatEnemyShield')-reflected);
     lines.push(enemy.name+' D6 '+r+': deflect · '+reflected+' returned');
    }else if(total>=4){
     lines.push(enemy.name+' D6 '+r+': defended');
     if(!ranged&&(meleeWeapon==='beam sword'||meleeWeapon==='superheated blade')){if(enemy!==undefined&&enemy.shield!==undefined)enemy.shield=Math.max(0,enemy.shield-2);else $('combatEnemyShield').value=Math.max(0,num('combatEnemyShield')-2);lines.push('Beam Sword: 2 damage returned');}
-   }else{lost+=incoming;lines.push(enemy.name+' D6 '+r+': hit · '+incoming+' damage');}
+   }else{lost+=damageTaken;lines.push(enemy.name+' D6 '+r+': hit · '+damageTaken+' damage');}
   }
  });
  const before=sheet('mechShielding'),after=Math.max(0,before-lost);$('mechShielding').value=after;regenerateNephilim(ranged?'Ranged':'Melee');

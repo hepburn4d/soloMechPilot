@@ -312,7 +312,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.0.0</strong></footer>
+<footer class="footer"><strong>v1.0.1</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -454,7 +454,8 @@ function initStoryPlayer(){
  const nodeField=document.querySelector('label[for="promptNode"]')?.parentElement;if(nodeField)document.getElementById('storySceneSlot').appendChild(nodeField);
  const sceneActions=[...g1.querySelectorAll('.actions')].find(x=>x.querySelector('#usePromptCircuit'));if(sceneActions)document.getElementById('storySceneSlot').appendChild(sceneActions);
  const resolver=g1.querySelector('.event-resolver');if(resolver)document.getElementById('storyActionSlot').appendChild(resolver);
- ['circuitResult','circuitProgress','circuitCount','entryType','entryTitle','entryText','addEntry','storyLog'].forEach(id=>moveStoryControl(id,'storyRecordSlot'));
+ ['circuitResult','circuitCount','entryType','entryTitle','entryText','addEntry','storyLog'].forEach(id=>moveStoryControl(id,'storyRecordSlot'));
+ const progressTrack=document.getElementById('circuitProgress')?.parentElement;if(progressTrack)document.getElementById('storyRecordSlot').appendChild(progressTrack);
  const recordFields=document.getElementById('entryType')?.closest('.fields');if(recordFields)document.getElementById('storyRecordSlot').appendChild(recordFields);
  const recActions=document.getElementById('addEntry')?.closest('.actions');if(recActions)document.getElementById('storyRecordSlot').appendChild(recActions);
  const quick=document.getElementById('checkType')?.closest('.group');if(quick)legacy.appendChild(quick);
@@ -471,7 +472,7 @@ function showStoryStage(n){
  document.getElementById('storyStageCount').textContent=String(storyStage+1).padStart(2,'0')+' / 05';
  document.getElementById('storyStageBar').style.width=((storyStage+1)*20)+'%';
 }
-document.getElementById('storyBegin').addEventListener('click',()=>{if(!story.circuit){alert('Choose a Story Circuit, then tap Begin this Circuit.');return}showStoryStage(1)});
+document.getElementById('storyBegin').addEventListener('click',()=>{if(!story.circuit){document.getElementById('usePromptCircuit').click();}showStoryStage(1)});
 document.getElementById('storyToAction').addEventListener('click',()=>showStoryStage(2));
 document.getElementById('storyToRecord').addEventListener('click',()=>showStoryStage(3));
 document.getElementById('storyNextScene').addEventListener('click',()=>showStoryStage(4));

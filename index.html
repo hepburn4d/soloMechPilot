@@ -202,6 +202,13 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #storyPlayer #storyLog{line-height:1.6}
 /* Logbook form: give each control its own row on phones */
 #storyPlayer #storyRecordSlot{min-width:0}
+#storyPlayer .handbook-reader{margin-top:14px;border:1px solid #e8d8d5;border-radius:13px;background:#fffaf7;overflow:hidden}
+#storyPlayer .handbook-reader summary{padding:13px 14px;font-weight:850;color:var(--ink);cursor:pointer;list-style:none}
+#storyPlayer .handbook-reader summary::-webkit-details-marker{display:none}
+#storyPlayer .handbook-reader summary:after{content:'＋';float:right;color:#987985}
+#storyPlayer .handbook-reader[open] summary:after{content:'−'}
+#storyPlayer .handbook-reader-body{padding:0 14px 16px;color:#514e5b;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+
 #storyPlayer #storyRecordSlot .fields{display:grid;grid-template-columns:minmax(0,1fr)!important;align-items:stretch;gap:12px;margin-top:14px}
 #storyPlayer #storyRecordSlot>.field{display:block;margin:0 0 12px;width:100%;max-width:100%}
 #storyPlayer #storyRecordSlot>.field input,#storyPlayer #storyRecordSlot>.field select,#storyPlayer #storyRecordSlot>.field textarea{width:100%;max-width:100%;display:block;box-sizing:border-box}
@@ -331,7 +338,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.0.6</strong></footer>
+<footer class="footer"><strong>v1.0.7</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -417,7 +424,18 @@ function handbookPageHtml(page){
 }
 function promptCurrent(){const type=document.getElementById('promptType').value,list=promptCircuits[type],idx=Math.max(0,list.findIndex(x=>x.title===document.getElementById('promptCircuit').value));return {type,circuit:list[idx],idx,node:document.getElementById('promptNode').value}}
 function renderPrompt(){const type=document.getElementById('promptType').value,list=promptCircuits[type],cs=document.getElementById('promptCircuit'),ns=document.getElementById('promptNode');const oldC=cs.value,oldN=ns.value;cs.innerHTML=list.map(x=>'<option>'+escapeText(x.title)+'</option>').join('');if(list.some(x=>x.title===oldC))cs.value=oldC;const c=list.find(x=>x.title===cs.value)||list[0];ns.innerHTML=c.nodes.map(x=>'<option>'+escapeText(x)+'</option>').join('');if(c.nodes.includes(oldN))ns.value=oldN;showPrompt()}
-function showPrompt(){const x=promptCurrent(),node=x.node;document.getElementById('promptCard').innerHTML='<strong>'+escapeText(x.circuit.title)+' · '+escapeText(node||'Choose a node')+'</strong><p>'+escapeText(x.circuit.hook)+'</p><p><b>Selected scene:</b> '+escapeText(node)+'. The full scene text is being prepared for a clean mobile reading layout. For now, use the handbook page reference below for the complete scene.</p><p><b>Finale:</b> '+escapeText(x.circuit.finale)+' · Handbook p. '+x.circuit.page+'</p>';document.getElementById('eventResult').textContent='Ready: '+node+'. Use the handbook entry for its exact Check and effects.';document.getElementById('applyEventResult').disabled=true;lastEventRoll=null}
+const finaleText={
+'The Emerald Light':`You’ve spent too long in the darkness and the cold. You arrive at the gates of Ciochara ready to get help and get off this moon. A temple at the centre of the city glows a familiar green — an ancient SOS signal, repurposed as an object of religious devotion within the city. Even one Step closer is met by a volley of slingshots and a call from the darkness:
+
+“Fearsome Aghmata, angel of death, we repel thee! You who poisoned our garden and drove us down, we rebuke thee! Return to the pit from whence you came! Begone, carnal beast of limitless sin, and may the purple moon devour thee!”
+
+You have a choice.
+
+If you wish to convince the people of Ciochara that you mean no harm, permanently destroy 1 weapon on your Mech and make a Pilot Presence Check. On a 5+, they are moved by your honesty. After many days of tense conversations, they bring you food and care, and eventually, you’re able to make use of the emergency signal. If you fail, you may attempt again (for as long as you have weapons to damage) or you may resort to violence.
+
+If you use force to take the emergency beacon from the people of Ciochara, make a Mech Brawn Check. On a 4+, you crush their primitive weaponry and leave the guards of the city cowering before you. Stride into the tented city and take the beacon. If you fail, you blunder around destroying buildings in your wake and amidst the carnage, catch a guard with a stray, heavy blow. They crumple to the ground, life leaving their fragile body in an instant. You stop, deafening silence surrounding you as you realise what you have done. The oppressive quiet is broken as wails of anguish rise and the dust settles. The people of Ciochara cower in fear as you take the beacon, and leave their home in ruins.`
+};
+function showPrompt(){const x=promptCurrent(),node=x.node,finale=finaleText[x.circuit.finale];document.getElementById('promptCard').innerHTML='<strong>'+escapeText(x.circuit.title)+' · '+escapeText(node||'Choose a node')+'</strong><p>'+escapeText(x.circuit.hook)+'</p><p><b>Selected scene:</b> '+escapeText(node)+'. Use the scene prompts and checks in the handbook while playing.</p><details class="handbook-reader"><summary>Read Finale: '+escapeText(x.circuit.finale)+'</summary><div class="handbook-reader-body">'+(finale?escapeText(finale):'The in-app reading text for this Finale is being added. The printed handbook reference is page '+x.circuit.page+'.')+'</div></details>';document.getElementById('eventResult').textContent='Ready: '+node+'. Use the scene prompts and checks as you play.';document.getElementById('applyEventResult').disabled=true;lastEventRoll=null}
 document.getElementById('promptType').addEventListener('change',renderPrompt);
 document.getElementById('promptCircuit').addEventListener('change',renderPrompt);
 document.getElementById('promptNode').addEventListener('change',showPrompt);

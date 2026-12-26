@@ -36,17 +36,9 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 .home-fab svg{width:24px;height:24px;display:block}
 .home-fab[hidden]{display:none}
 
-/* Compact app canvas and softly tinted character-sheet groups */
+/* Top safe-area spacing */
 .topbar{display:none}
-.shell{padding-top:env(safe-area-inset-top)}
-#character .panel{background:linear-gradient(155deg,#fffaf3 0%,#fff4ef 52%,#f7edf4 100%);border-color:#ead9dc}
-#character .group{background:linear-gradient(135deg,#fff8ed 0%,#fce9e7 52%,#f0e9f5 100%);border-color:#ead4d7;box-shadow:0 4px 13px #a76d7510}
-#character .group:nth-of-type(2){background:linear-gradient(135deg,#fff4e5 0%,#f8e4e5 58%,#eee9f5 100%)}
-#character .group:nth-of-type(3){background:linear-gradient(135deg,#fdf0e9 0%,#f7e6e9 55%,#e8eef5 100%)}
-#character .group:nth-of-type(4){background:linear-gradient(135deg,#fff5e9 0%,#f8e6e4 55%,#f0e8f4 100%)}
-#character .group:nth-of-type(5){background:linear-gradient(135deg,#fdf1e9 0%,#f5e8ef 55%,#e9edf6 100%)}
-#character .field input,#character .field select,#character .field textarea{background:#fffdfbcc;border-color:#e8d6d5}
-#character .stat{background:linear-gradient(145deg,#f8e2d8,#eee2ef)}
+.shell{padding-top:calc(env(safe-area-inset-top) + 20px)}
 
 /* Story and rules use the ION Heart palette to distinguish content roles */
 #story .panel,#rules .panel{background:linear-gradient(155deg,#fffaf3 0%,#fff2ee 55%,#f5eef6 100%);border-color:#ead9dc}
@@ -96,25 +88,45 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
  #story .intro,#rules .intro{font-size:14px}
  #story .rule-body,#rules .rule-body{font-size:14px}
 }
-/* Pilot dashboard: tactile cockpit terminal */
-#character .panel{background:linear-gradient(155deg,#182638 0%,#25394a 58%,#35445a 100%);border:1px solid #536a7a;color:#eef5f2;box-shadow:0 12px 30px #18263825}
-#character .panel h2{color:#f7c5b9;letter-spacing:.02em}
-#character .panel>.intro{color:#c2d2d4}
-#character .group{background:linear-gradient(145deg,#243d4a 0%,#304653 58%,#3d4b5c 100%);border:1px solid #607784;box-shadow:inset 0 1px #ffffff12,0 5px 14px #111e2b25}
-#character .group-head h3{color:#f6c2b6;letter-spacing:.08em}
-#character .group-head span{color:#b7cbd0}
-#character .field label{color:#c4d3d5}
-#character .field input,#character .field select,#character .field textarea{background:#152735;color:#f6f5ed;border:1px solid #627d87;border-radius:9px}
-#character .field input::placeholder,#character .field textarea::placeholder{color:#9aafb5}
-#character .field input:focus,#character .field select:focus,#character .field textarea:focus{border-color:#f2a5a2;box-shadow:0 0 0 3px #ef899533}
-#character .hint,#character .stat-note{color:#c6d6d5}
-#character .stat{background:linear-gradient(145deg,#f0b0a8,#c5a2c4);color:#273342}
-#character .stat small{color:#465365}
-#character .actions .secondary{background:#526a78;color:#fff}
-#character .actions .danger{background:#6c4855;color:#fff0ed}
-#character .save-line{color:#b9d4cb}
-#character .summary{gap:8px}
-#character .group .group-head{border-bottom:1px solid #ffffff20;padding-bottom:9px}
+/* Pilot dashboard — unified mech cockpit */
+#character{--hud-cyan:#70d9d0;--hud-lime:#c7e58a;--hud-amber:#ffbd78;--hud-text:#edf5ef;--hud-muted:#9eb5b8}
+#character .panel{position:relative;overflow:hidden;margin-top:8px;padding:18px 15px 20px;background:linear-gradient(155deg,#142431 0%,#101b25 58%,#172b36 100%);border:1px solid #3c5966;border-radius:22px;color:var(--hud-text);box-shadow:0 14px 34px #07121d38}
+#character .panel:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--hud-cyan),var(--hud-lime),var(--hud-amber))}
+#character .panel:after{content:"";position:absolute;right:-74px;top:18px;width:170px;height:170px;border:1px solid #70d9d018;border-radius:50%;box-shadow:0 0 0 18px #70d9d009,0 0 0 38px #70d9d006;pointer-events:none}
+#character .panel h2{position:relative;z-index:1;color:#f3fbf5;font-size:24px;letter-spacing:.015em;text-transform:uppercase}
+#character .panel h2:before{content:"";display:inline-block;width:8px;height:8px;margin:0 9px 3px 0;background:var(--hud-lime);box-shadow:0 0 12px #c7e58a88}
+#character .panel>.intro{position:relative;z-index:1;color:var(--hud-muted);font-size:13px;line-height:1.55;margin-bottom:18px}
+#character .group{position:relative;margin-top:12px;padding:14px 12px 15px;background:linear-gradient(145deg,#1c303d,#172833);border:1px solid #385463;border-radius:14px;box-shadow:inset 0 1px #ffffff08,0 5px 14px #07121d20}
+#character .group:nth-of-type(2){background:linear-gradient(145deg,#1d3540,#182b36);border-color:#3e646b}
+#character .group:nth-of-type(3){background:linear-gradient(145deg,#263440,#1a2b35);border-color:#52616a}
+#character .group:nth-of-type(4){background:linear-gradient(145deg,#273440,#1b2b35);border-color:#5b5d50}
+#character .group:nth-of-type(5){background:linear-gradient(145deg,#26323e,#1a2934);border-color:#4e5c69}
+#character .group-head{align-items:center;border-bottom:1px solid #d1ece51c;padding-bottom:10px;margin-bottom:13px}
+#character .group-head h3{color:var(--hud-cyan);font-size:13px;letter-spacing:.13em;text-transform:uppercase}
+#character .group-head span{color:var(--hud-muted);font-size:9px;letter-spacing:.12em}
+#character .field label{color:#b5cbca;font-size:10px;letter-spacing:.1em}
+#character .field input,#character .field select,#character .field textarea{min-height:46px;padding:11px 12px;background:#0e1b25;color:#f0f6ee;border:1px solid #405c68;border-radius:8px;font-size:14px;box-shadow:inset 0 2px 5px #050d1428}
+#character .field textarea{min-height:84px}
+#character .field input::placeholder,#character .field textarea::placeholder{color:#718b91}
+#character .field select{color-scheme:dark}
+#character .field input:focus,#character .field select:focus,#character .field textarea:focus{border-color:var(--hud-cyan);box-shadow:0 0 0 3px #70d9d01c,inset 0 2px 5px #050d1428}
+#character .field input[readonly]{background:#1c303b;color:#9eb5b8}
+#character .hint,#character .stat-note{color:#a6c0bd;font-size:11px;line-height:1.5}
+#character .stat-note{padding-top:11px;border-top:1px solid #d1ece51c}
+#character .summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:13px}
+#character .stat{position:relative;overflow:hidden;padding:12px 5px 10px;background:linear-gradient(155deg,#bce6d2,#78c8c1);border:1px solid #d0f4df55;border-radius:9px;color:#102630;text-align:center}
+#character .stat:nth-child(2){background:linear-gradient(155deg,#d6e9a8,#a8ce83)}
+#character .stat:nth-child(3){background:linear-gradient(155deg,#ffdb9e,#e9b875)}
+#character .stat:nth-child(4){background:linear-gradient(155deg,#b7dce8,#86b9ca)}
+#character .stat b{font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums}
+#character .stat small{display:block;margin-top:5px;color:#29434a;font-size:9px;letter-spacing:.1em}
+#character .actions{gap:8px}
+#character .action{min-height:44px;border-radius:8px;padding:11px 13px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+#character .actions .primary{background:var(--hud-cyan);color:#10252e}
+#character .actions .secondary{background:#314b57;color:#e8f4ed;border:1px solid #54717a}
+#character .actions .danger{background:#593d42;color:#ffe8df;border:1px solid #8d5960}
+#character .save-line{color:var(--hud-lime);font-size:11px;letter-spacing:.04em}
+@media(max-width:370px){#character .panel{padding:17px 11px}#character .group{padding:12px 10px}#character .summary{gap:5px}#character .stat b{font-size:20px}}
 </style></head>
 <body><main class="shell">
 
@@ -212,7 +224,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.6.4</strong></footer>
+<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.7.0</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

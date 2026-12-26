@@ -275,7 +275,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
  <div class="story-stage" id="storyStageScene" hidden><div class="story-kicker">THE STORY UNFOLDS</div><h3>What happens next?</h3><p>Choose a scene and read its introduction. When you're ready, decide how your Pilot and Mech respond.</p><div id="storySceneSlot"></div><button class="action primary story-next" id="storyToAction">Make your move</button></div>
  <div class="story-stage" id="storyStageAction" hidden><div class="story-kicker">YOUR DECISION</div><h3>How do you respond?</h3><p>Read the scene's instructions. If it calls for a Check, enter the stat and Target given by the handbook. Otherwise, simply decide what your Pilot and Mech do.</p><div id="storyActionSlot"></div><button class="action primary story-next" id="storyToRecord">Continue</button></div>
  <div class="story-stage" id="storyStageRecord" hidden><div class="story-kicker">YOUR JOURNEY</div><h3>Record what happened</h3><p>Capture the outcome in your logbook. Your progress is saved on this device. Complete at least three events to unlock your Circuit Finale.</p><div id="storyRecordSlot"></div><button class="action secondary story-next" id="storyNextScene">Continue journey</button></div>
- <div class="story-stage" id="storyStageComplete" hidden><div class="story-kicker">THE JOURNEY CONTINUES</div><h3>Ready for the next scene?</h3><p>Your story is saved. Choose another scene or return to your logbook.</p><button class="action primary story-next" id="storyChooseNext">Choose next scene</button><button class="action secondary story-next" id="storyViewLog">View logbook</button></div>
+ <div class="story-stage" id="storyStageComplete" hidden><div class="story-kicker">THE JOURNEY CONTINUES</div><h3>Ready for the next scene?</h3><p>Your story is saved. Choose another scene or return to your logbook.</p><button class="action primary story-next" id="storyChooseNext">Choose next scene</button><button class="action secondary story-next" id="storyViewLog">View logbook</button></div><button class="action secondary story-next" id="storyFinishCircuit" hidden>Record Finale & finish Circuit</button>
  </div>
  <div id="storyLegacy" hidden>
 <div class="group"><span class="step-label">01 · Your story begins</span><div class="group-head"><h3>A signal reaches your cockpit</h3><span>18 circuits</span></div><p class="intro">Your next journey starts with a signal, a problem, or someone in need. Roll to discover what kind of adventure awaits, or choose a story yourself. Each Circuit links several scenes together.</p>
@@ -326,7 +326,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.0.2</strong></footer>
+<footer class="footer"><strong>v1.0.3</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -373,7 +373,7 @@ function loadStory(){try{const x=JSON.parse(localStorage.getItem(STORY_KEY)||'nu
 document.getElementById('rollCircuit').addEventListener('click',()=>{const r=die(),type=r<=2?'Peaceful':r<=4?'Protective':'Dangerous';const list=promptCircuits[type],pick=list[Math.floor(Math.random()*list.length)];document.getElementById('promptType').value=type;renderPrompt();document.getElementById('promptCircuit').value=pick.title;renderPrompt();story={circuit:{roll:r,type,title:pick.title,finale:pick.finale,page:pick.page},events:0,entries:[]};saveStory()});
 document.getElementById('resetCircuit').addEventListener('click',()=>{if(!confirm('Start a new Story Circuit and clear this Circuit log?'))return;story={circuit:null,events:0,entries:[]};saveStory()});
 document.getElementById('entryType').addEventListener('change',e=>{if(e.target.value==='finale'&&(!story.circuit||story.events<3))e.target.value='event'});
-document.getElementById('addEntry').addEventListener('click',()=>{const type=document.getElementById('entryType').value,title=document.getElementById('entryTitle').value.trim(),textValue=document.getElementById('entryText').value.trim();if(!title&&!textValue){alert('Add a title or a logbook entry first.');return}if(type==='event'&&!story.circuit){alert('Generate a Story Circuit first.');return}if(type==='finale'&&(!story.circuit||story.events<3)){alert('Complete three Circuit events before the Finale.');return}story.entries.push({type,title,text:textValue,date:new Date().toLocaleString()});if(type==='event')story.events++;document.getElementById('entryTitle').value='';document.getElementById('entryText').value='';document.getElementById('entryType').value='event';saveStory()});
+document.getElementById('addEntry').addEventListener('click',()=>{const type=document.getElementById('entryType').value,title=document.getElementById('entryTitle').value.trim(),textValue=document.getElementById('entryText').value.trim();if(!title&&!textValue){alert('Add a title or a logbook entry first.');return}if(type==='event'&&!story.circuit){alert('Generate a Story Circuit first.');return}if(type==='finale'&&(!story.circuit||story.events<3)){alert('Complete three Circuit events before the Finale.');return}story.entries.push({type,title,text:textValue,date:new Date().toLocaleString()});if(type==='event')story.events++;if(type==='finale')story.completed=true;document.getElementById('entryTitle').value='';document.getElementById('entryText').value='';document.getElementById('entryType').value='event';saveStory()});
 modifier();loadStory();
 
 const promptCircuits={
@@ -485,6 +485,7 @@ function showStoryStage(n){
  document.getElementById('storyStageLabel').textContent=labels[storyStage];
  document.getElementById('storyStageCount').textContent=String(storyStage+1).padStart(2,'0')+' / 05';
  document.getElementById('storyStageBar').style.width=((storyStage+1)*20)+'%';
+ const finish=document.getElementById('storyFinishCircuit');if(finish)finish.hidden=story.events<3||!!story.completed;
 }
 document.getElementById('storyBegin').addEventListener('click',()=>{if(!story.circuit){document.getElementById('usePromptCircuit').click();}showStoryStage(1)});
 document.getElementById('storyToAction').addEventListener('click',()=>showStoryStage(2));
@@ -492,10 +493,11 @@ document.getElementById('storyToRecord').addEventListener('click',()=>showStoryS
 document.getElementById('storyNextScene').addEventListener('click',()=>showStoryStage(4));
 document.getElementById('storyChooseNext').addEventListener('click',()=>showStoryStage(1));
 document.getElementById('storyViewLog').addEventListener('click',()=>showStoryStage(3));
+document.getElementById('storyFinishCircuit').addEventListener('click',()=>{if(story.events<3)return;document.getElementById('entryType').value='finale';document.getElementById('entryTitle').value=story.circuit?.finale||'Circuit Finale';document.getElementById('entryText').focus();showStoryStage(3)});
 document.getElementById('rollCircuit').addEventListener('click',()=>{setTimeout(()=>showStoryStage(1),0)});
 document.getElementById('usePromptCircuit').addEventListener('click',()=>{setTimeout(()=>showStoryStage(1),0)});
 document.getElementById('rollPromptNode').addEventListener('click',()=>{showStoryStage(1)});
-document.getElementById('addEntry').addEventListener('click',()=>{setTimeout(()=>showStoryStage(4),0)});
+document.getElementById('addEntry').addEventListener('click',()=>{setTimeout(()=>showStoryStage(story.completed?0:4),0)});
 initStoryPlayer();
 const ruleSearch=document.getElementById('ruleSearch'),ruleCards=[...document.querySelectorAll('.rule-card')],ruleTabs=[...document.querySelectorAll('.rule-tab')];let ruleFilter='all';
 function filterRules(){const q=ruleSearch.value.trim().toLowerCase();let shown=0;ruleCards.forEach(card=>{const matchTopic=ruleFilter==='all'||card.dataset.topic===ruleFilter,matchText=!q||card.textContent.toLowerCase().includes(q);card.hidden=!(matchTopic&&matchText);if(!card.hidden)shown++});document.getElementById('ruleEmpty').hidden=shown!==0}

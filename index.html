@@ -447,7 +447,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.8.1</strong></footer>
+<footer class="footer"><strong>v1.8.2</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -760,6 +760,7 @@ function abilityStatus(){
 }
 
 keys.forEach(k=>$(k).addEventListener('change',save));
+$('auxSystem')?.addEventListener('change',abilityStatus);$('liquidOverride')?.addEventListener('change',abilityStatus);
 const profileSelect=$('combatEnemyProfile');
 enemyCatalogue.forEach(e=>{const o=document.createElement('option');o.value=e.name;o.textContent='T'+e.threat+' · '+e.name;profileSelect.appendChild(o)});
 profileSelect.addEventListener('change',()=>loadEnemyProfile(profileSelect.value));
@@ -778,7 +779,7 @@ $('combatAttack').addEventListener('click',()=>{
  if(num('combatRangedCount')+num('combatMeleeCount')>total){$('combatResult').textContent='Your assigned attacks exceed your Mech’s attacks ('+total+').';return}
  const weapon=$((ranged?'rangedWeapon':'meleeWeapon')).value|| (ranged?'Unarmed ranged':'Mech Fist');
  const expr=$((ranged?'rangedDamage':'meleeDamage')).value||(ranged?'0':'3');
- let hits=0,damage=0,lines=[],extraHits=0;
+ let hits=0,damage=0,lines=[],extraHits=0,chainHits=0;
  const w=ranged?weaponName('ranged'):activeMeleeRule(),a=auxName(),firstRound=state.round===1;
  let attempts=count;
  if(ranged&&w==='auto blaster')attempts++;
@@ -800,6 +801,7 @@ $('combatAttack').addEventListener('click',()=>{
    if(ranged&&w==='turbo laser'){extraHits++;damage+=rollDamage(expr,0);lines.push('Turbo Laser: +1 additional hit');}
    if(ranged&&w==='scattergun'||!ranged&&(w==='diamond claws'||w==='slashing flurry')){const bonus=die();if(bonus>=4){hits++;const bd=rollDamage(expr,ranged?0:sheet('mechBrawn'));damage+=bd;lines.push('Free attack D6 '+bonus+': hit for '+bd)}else lines.push('Free attack D6 '+bonus+': miss');}
    if(ranged&&w==='plasma launcher')state.plasmaScored=true;
+   if(ranged&&w==='electro volter'){const arcs=die();chainHits+=arcs;lines.push('Chain lightning: '+arcs+' additional target(s) take 2 damage each');}
    if(!ranged&&(w==='concussion maul'||w==='shock field'))state.concussionTarget=$('combatTarget').value||'manual';
    if(!ranged&&(w==='molecular whip'||w==='entropic snare'))state.whipBonusRound=state.round;
    if(ranged&&w==='shockwave suppressor'&&r===6)state.shockwavePassRound=state.round;
@@ -809,9 +811,9 @@ $('combatAttack').addEventListener('click',()=>{
   }
  }
  const roster=state.enemies||[],targetIndex=$('combatTarget').value;let before,after;
- if(roster.length){const ix=targetIndex===''?0:Number(targetIndex),enemy=roster[ix];if(!enemy||enemy.shield<=0){$('combatResult').textContent='Choose an active enemy target.';return;}before=enemy.shield;after=Math.max(0,before-damage);enemy.shield=after;$('combatEnemyShield').value=after;}
+ if(roster.length){const ix=targetIndex===''?0:Number(targetIndex),enemy=roster[ix];if(!enemy||enemy.shield<=0){$('combatResult').textContent='Choose an active enemy target.';return;}before=enemy.shield;after=Math.max(0,before-damage);enemy.shield=after;$('combatEnemyShield').value=after;let arcs=0;roster.forEach((other,j)=>{if(j!==ix&&other.shield>0&&arcs<chainHits){other.shield=Math.max(0,other.shield-2);arcs++;}});if(arcs)lines.push('Chain lightning struck '+arcs+' other enemy/enemies for 2 damage each');}
  else{before=num('combatEnemyShield');after=Math.max(0,before-damage);$('combatEnemyShield').value=after;}
- $('combatResult').textContent=weapon+': '+hits+'/'+count+' hits · '+damage+' damage. '+((state.enemies||[]).length?(state.enemies[Number($('combatTarget').value||0)]?.name||'Enemy'):'Enemy')+' Shielding '+before+' → '+after+(after===0?' · Enemy Disabled.':'');
+ $('combatResult').textContent=weapon+': '+hits+'/'+attempts+' attacks · '+damage+' damage. '+((state.enemies||[]).length?(state.enemies[Number($('combatTarget').value||0)]?.name||'Enemy'):'Enemy')+' Shielding '+before+' → '+after+(after===0?' · Enemy Disabled.':'');
  note('Round '+state.round+' · '+(ranged?'Ranged':'Melee')+' · '+lines.join(' · ')+' · '+damage+' damage.');abilityStatus();
 });
 $('combatDefend').addEventListener('click',()=>{

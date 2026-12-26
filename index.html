@@ -174,6 +174,37 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #character .save-line{color:var(--hud-lime);font-size:11px;letter-spacing:.04em}
 #character .save-line{text-align:center}
 @media(max-width:370px){#character .panel{padding:17px 11px}#character .group{padding:12px 10px}#character .summary{gap:5px}#character .stat b{font-size:20px}}
+
+/* Guided Story Player */
+#story .story-player-panel{background:transparent;border:0;box-shadow:none;padding:0}
+#story .story-player-panel>h2{margin:0 0 14px;padding:0 2px}
+#storyPlayer{background:linear-gradient(150deg,#fff9f3,#fff0ed 55%,#f2edf6);border:1px solid #ead8da;border-radius:20px;padding:17px 14px 18px;box-shadow:0 8px 22px #8b66700d}
+#storyPlayer .story-progress{margin-bottom:20px}
+#storyPlayer .story-progress-top{display:flex;justify-content:space-between;gap:10px;color:#946a7a;font-size:10px;font-weight:900;letter-spacing:.12em}
+#storyPlayer .story-progress-track{height:4px;margin-top:9px;background:#eadde0;border-radius:9px;overflow:hidden}
+#storyPlayer .story-progress-track span{display:block;height:100%;width:25%;background:linear-gradient(90deg,#db8fa4,#b89abf);transition:width .2s}
+#storyPlayer .story-stage{min-width:0}
+#storyPlayer .story-kicker{color:#a16d7d;font-size:10px;font-weight:900;letter-spacing:.13em;margin:0 0 9px}
+#storyPlayer .story-stage h3{font-size:22px;line-height:1.25;margin:0 0 9px;color:#343346}
+#storyPlayer .story-stage>p{font-size:14px;line-height:1.6;color:#766b76;margin:0 0 17px}
+#storyPlayer .story-stage .group{background:transparent;border:0;box-shadow:none;padding:0;margin:0}
+#storyPlayer .story-stage .group-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin:12px 0}
+#storyPlayer .story-stage .fields{gap:12px}
+#storyPlayer .story-stage .actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+#storyPlayer .story-stage .actions .action{flex:1 1 135px;min-width:0;min-height:46px;white-space:normal;line-height:1.3;padding:11px 12px}
+#storyPlayer .story-next{width:100%;min-height:49px;margin-top:17px;border-radius:12px;line-height:1.3;white-space:normal}
+#storyPlayer .story-stage [hidden]{display:none!important}
+#storyPlayer #promptCard{margin-top:14px;padding:15px;background:linear-gradient(135deg,#fff4e5,#f8e0e3 58%,#eae5f2);border:1px solid #ead4d9;border-radius:14px}
+#storyPlayer .event-resolver{margin-top:14px;padding:14px;background:#fffaf6;border:1px solid #e8d4d6;border-radius:14px}
+#storyPlayer .event-resolver h4{margin:0 0 12px}
+#storyPlayer .event-resolver .choice-note{line-height:1.55}
+#storyPlayer #circuitResult{margin-top:12px}
+#storyPlayer #storyLog{line-height:1.6}
+#storyPlayer .story-stage .progress-track{margin-top:12px}
+#storyPlayer .story-stage .action{font-size:13px}
+#storyPlayer .story-stage .field label{line-height:1.4;margin-bottom:6px}
+#storyPlayer .story-stage input,#storyPlayer .story-stage select,#storyPlayer .story-stage textarea{min-height:46px;font-size:16px}
+@media(max-width:380px){#storyPlayer{padding:15px 12px}#storyPlayer .story-stage h3{font-size:20px}}
 </style></head>
 <body><main class="shell">
 
@@ -223,7 +254,16 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 </div></div>
 <div class="actions"><button type="button" class="action primary" id="exportBtn">Export</button><button type="button" class="action secondary" id="importBtn">Import</button><button type="button" class="action danger" id="resetBtn">Reset sheet</button><input id="importFile" type="file" accept="application/json" hidden></div>
 </form><div id="saveStatus" class="save-line" role="status">Saved on this device</div></div></section>
-<section id="story" class="view"><div class="panel"><h2>Story</h2>
+<section id="story" class="view"><div class="panel story-player-panel"><h2>Story</h2>
+<div id="storyPlayer" class="story-player">
+ <div class="story-progress"><div class="story-progress-top"><span id="storyStageLabel">BEGIN YOUR JOURNEY</span><span id="storyStageCount">01 / 04</span></div><div class="story-progress-track"><span id="storyStageBar"></span></div></div>
+ <div class="story-stage" id="storyStageSetup"><div class="story-kicker">YOUR ADVENTURE STARTS HERE</div><h3>Where will your journey take you?</h3><p>Choose a story, or let fate decide. Each Story Circuit is a chain of scenes that will shape your journey.</p><div id="storySetupSlot"></div><button class="action primary story-next" id="storyBegin">Begin story</button></div>
+ <div class="story-stage" id="storyStageScene" hidden><div class="story-kicker">THE STORY UNFOLDS</div><h3>What happens next?</h3><p>Choose a scene and read its introduction. When you're ready, decide how your Pilot and Mech respond.</p><div id="storySceneSlot"></div><button class="action primary story-next" id="storyToAction">Make your move</button></div>
+ <div class="story-stage" id="storyStageAction" hidden><div class="story-kicker">YOUR DECISION</div><h3>How do you respond?</h3><p>Read the scene's instructions. If it calls for a Check, enter the stat and Target given by the handbook. Otherwise, simply decide what your Pilot and Mech do.</p><div id="storyActionSlot"></div><button class="action primary story-next" id="storyToRecord">Continue</button></div>
+ <div class="story-stage" id="storyStageRecord" hidden><div class="story-kicker">YOUR JOURNEY</div><h3>Record what happened</h3><p>Capture the outcome in your logbook. Your progress is saved on this device. Complete at least three events to unlock your Circuit Finale.</p><div id="storyRecordSlot"></div><button class="action secondary story-next" id="storyNextScene">Continue journey</button></div>
+ <div class="story-stage" id="storyStageComplete" hidden><div class="story-kicker">THE JOURNEY CONTINUES</div><h3>Ready for the next scene?</h3><p>Your story is saved. Choose another scene or return to your logbook.</p><button class="action primary story-next" id="storyChooseNext">Choose next scene</button><button class="action secondary story-next" id="storyViewLog">View logbook</button></div>
+ </div>
+ <div id="storyLegacy" hidden>
 <div class="group"><span class="step-label">01 · Your story begins</span><div class="group-head"><h3>A signal reaches your cockpit</h3><span>18 circuits</span></div><p class="intro">Your next journey starts with a signal, a problem, or someone in need. Roll to discover what kind of adventure awaits, or choose a story yourself. Each Circuit links several scenes together.</p>
 <div class="actions"><button class="action primary" id="rollCircuit">Roll for a story</button><button class="action secondary" id="resetCircuit">New Circuit</button></div><div class="fields"><div class="field"><label for="promptType">Circuit type</label><select id="promptType"><option>Peaceful</option><option>Protective</option><option>Dangerous</option></select></div><div class="field"><label for="promptCircuit">Story Circuit</label><select id="promptCircuit"></select></div><div class="field full"><label for="promptNode">Node</label><select id="promptNode"></select></div></div>
 <div class="result-box" id="promptCard"><strong>Your adventure is waiting</strong><p>Choose a Circuit above. Your briefing and first scene will appear here.</p></div>
@@ -252,7 +292,8 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="field"><label for="checkTarget">Target</label><input id="checkTarget" type="number" value="4" min="2" max="12"></div><div class="field"><label for="checkExtra">Extra modifier</label><input id="checkExtra" type="number" value="0"></div></div>
 <div class="choice-note">Set the Target from the handbook (normally 4), choose the relevant stat, then roll. A natural 1 always fails; a natural 6 always succeeds. Use Roll D6 for an unmodified roll. <a href="#" class="rules-jump" data-rule="checks">Check rules</a>.</div><div class="hint" id="checkModifier">Using saved Pilot Presence modifier.</div><div class="actions"><button class="action primary" id="rollCheck">Roll check</button><button class="action secondary" id="rollD6">Roll D6</button></div>
 <div class="result-box" id="checkResult" aria-live="polite"><strong>Quick Check ready</strong><p>This is a spare roller for checks that are not part of the selected event.</p></div></div>
-</div></section>
+
+ </div></div></section>
 <section id="rules" class="view"><div class="panel"><h2>Rules reference</h2><p class="intro">Quick answers at the table. Search a term or open a topic.</p>
 <div class="field"><label for="ruleSearch">Find a rule</label><input id="ruleSearch" type="search" placeholder="e.g. critical hit, Sync Bond, activities"></div>
 <div class="rule-tabs" role="group" aria-label="Rule topics"><button class="rule-tab active" data-rule-filter="all">All</button><button class="rule-tab" data-rule-filter="play">Play</button><button class="rule-tab" data-rule-filter="combat">Combat</button><button class="rule-tab" data-rule-filter="core">Ion Core</button><button class="rule-tab" data-rule-filter="journey">Journey</button></div>
@@ -271,7 +312,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v0.9.1</strong></footer>
+<footer class="footer"><strong>v1.0.0</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -394,6 +435,53 @@ document.getElementById('applyEventResult').addEventListener('click',()=>{
 });
 document.getElementById('eventCheckStat').addEventListener('change',()=>{lastEventRoll=null;document.getElementById('applyEventResult').disabled=true});
 
+
+/* Story Player stage flow: existing game controls are moved into the relevant step */
+const stageIds=['Setup','Scene','Action','Record','Complete'];
+let storyStage=0;
+function moveStoryControl(id,slot){const el=document.getElementById(id);if(el)document.getElementById(slot).appendChild(el)}
+function initStoryPlayer(){
+ const setup=document.getElementById('storyStageSetup'),scene=document.getElementById('storyStageScene'),action=document.getElementById('storyStageAction'),record=document.getElementById('storyStageRecord');
+ const legacy=document.getElementById('storyLegacy');
+ const groups=[...legacy.querySelectorAll(':scope > .group')];
+ if(groups.length<3)return;
+ const g1=groups[0],g2=groups[1],g3=groups[2];
+ moveStoryControl('promptType','storySetupSlot');moveStoryControl('promptCircuit','storySetupSlot');
+ const setupFields=g1.querySelector('.fields');if(setupFields)document.getElementById('storySetupSlot').appendChild(setupFields);
+ const firstActions=g1.querySelector('.actions');if(firstActions)document.getElementById('storySetupSlot').appendChild(firstActions);
+ moveStoryControl('promptNode','storySceneSlot');
+ moveStoryControl('promptCard','storySceneSlot');
+ const nodeField=document.querySelector('label[for="promptNode"]')?.parentElement;if(nodeField)document.getElementById('storySceneSlot').appendChild(nodeField);
+ const sceneActions=[...g1.querySelectorAll('.actions')].find(x=>x.querySelector('#usePromptCircuit'));if(sceneActions)document.getElementById('storySceneSlot').appendChild(sceneActions);
+ const resolver=g1.querySelector('.event-resolver');if(resolver)document.getElementById('storyActionSlot').appendChild(resolver);
+ ['circuitResult','circuitProgress','circuitCount','entryType','entryTitle','entryText','addEntry','storyLog'].forEach(id=>moveStoryControl(id,'storyRecordSlot'));
+ const recordFields=document.getElementById('entryType')?.closest('.fields');if(recordFields)document.getElementById('storyRecordSlot').appendChild(recordFields);
+ const recActions=document.getElementById('addEntry')?.closest('.actions');if(recActions)document.getElementById('storyRecordSlot').appendChild(recActions);
+ const quick=document.getElementById('checkType')?.closest('.group');if(quick)legacy.appendChild(quick);
+ legacy.hidden=true;
+ const saved=Number(localStorage.getItem('ion-heart-story-stage-v1')||0);
+ storyStage=story.circuit?Math.min(Math.max(saved,1),4):0;
+ showStoryStage(storyStage);
+}
+function showStoryStage(n){
+ storyStage=Math.max(0,Math.min(4,n));localStorage.setItem('ion-heart-story-stage-v1',String(storyStage));
+ stageIds.forEach((name,i)=>{document.getElementById('storyStage'+name).hidden=i!==storyStage});
+ const labels=['BEGIN YOUR JOURNEY','THE SCENE','YOUR DECISION','YOUR JOURNEY','NEXT CHAPTER'];
+ document.getElementById('storyStageLabel').textContent=labels[storyStage];
+ document.getElementById('storyStageCount').textContent=String(storyStage+1).padStart(2,'0')+' / 05';
+ document.getElementById('storyStageBar').style.width=((storyStage+1)*20)+'%';
+}
+document.getElementById('storyBegin').addEventListener('click',()=>{if(!story.circuit){alert('Choose a Story Circuit, then tap Begin this Circuit.');return}showStoryStage(1)});
+document.getElementById('storyToAction').addEventListener('click',()=>showStoryStage(2));
+document.getElementById('storyToRecord').addEventListener('click',()=>showStoryStage(3));
+document.getElementById('storyNextScene').addEventListener('click',()=>showStoryStage(4));
+document.getElementById('storyChooseNext').addEventListener('click',()=>showStoryStage(1));
+document.getElementById('storyViewLog').addEventListener('click',()=>showStoryStage(3));
+document.getElementById('rollCircuit').addEventListener('click',()=>{setTimeout(()=>showStoryStage(1),0)});
+document.getElementById('usePromptCircuit').addEventListener('click',()=>{setTimeout(()=>showStoryStage(1),0)});
+document.getElementById('rollPromptNode').addEventListener('click',()=>{showStoryStage(1)});
+document.getElementById('addEntry').addEventListener('click',()=>{setTimeout(()=>showStoryStage(4),0)});
+initStoryPlayer();
 const ruleSearch=document.getElementById('ruleSearch'),ruleCards=[...document.querySelectorAll('.rule-card')],ruleTabs=[...document.querySelectorAll('.rule-tab')];let ruleFilter='all';
 function filterRules(){const q=ruleSearch.value.trim().toLowerCase();let shown=0;ruleCards.forEach(card=>{const matchTopic=ruleFilter==='all'||card.dataset.topic===ruleFilter,matchText=!q||card.textContent.toLowerCase().includes(q);card.hidden=!(matchTopic&&matchText);if(!card.hidden)shown++});document.getElementById('ruleEmpty').hidden=shown!==0}
 ruleSearch.addEventListener('input',filterRules);ruleTabs.forEach(tab=>tab.addEventListener('click',()=>{ruleFilter=tab.dataset.ruleFilter;ruleTabs.forEach(t=>t.classList.toggle('active',t===tab));filterRules()}));

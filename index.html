@@ -102,10 +102,17 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 }
 /* Pilot dashboard — unified mech cockpit */
 #character{--hud-cyan:#70d9d0;--hud-lime:#c7e58a;--hud-amber:#ffbd78;--hud-text:#edf5ef;--hud-muted:#9eb5b8}
-#character .panel{position:relative;overflow:hidden;margin-top:8px;padding:18px 15px 20px;background:linear-gradient(155deg,#142431 0%,#101b25 58%,#172b36 100%);border:1px solid #3c5966;border-radius:22px;color:var(--hud-text);box-shadow:0 14px 34px #07121d38}
-#character .panel:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--hud-cyan),var(--hud-lime),var(--hud-amber))}
+#character .panel{position:relative;overflow:hidden;margin-top:8px;padding:28px 15px 20px;background-color:#263844;background-image:radial-gradient(ellipse at 12% 8%,#8e796044 0,transparent 25%),radial-gradient(ellipse at 92% 28%,#b18b6430 0,transparent 24%),radial-gradient(ellipse at 35% 100%,#527d7860 0,transparent 35%),repeating-linear-gradient(112deg,#ffffff05 0 1px,transparent 1px 5px),linear-gradient(145deg,#344b54 0%,#1c303b 42%,#263c46 100%);border:2px solid #64747a;border-radius:18px;color:var(--hud-text);box-shadow:inset 0 0 0 2px #0b172044,inset 0 2px 12px #d4e1d21c,0 14px 34px #07121d38}
+#character .panel-screws{position:absolute;inset:0;pointer-events:none;z-index:3}
+#character .panel-screws i{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4d9d2 0 8%,#78868a 22%,#35434a 66%,#101b22 100%);border:1px solid #aab6b0;box-shadow:0 1px 2px #050b10,inset 0 1px 2px #ffffff70}
+#character .panel-screws i:after{content:"";position:absolute;left:3px;right:3px;top:6px;height:2px;background:#17242b;box-shadow:0 1px 0 #b8c1bb66;transform:rotate(-42deg);border-radius:2px}
+#character .panel-screws i:nth-child(1){top:10px;left:10px}
+#character .panel-screws i:nth-child(2){top:10px;right:10px}
+#character .panel-screws i:nth-child(3){bottom:10px;left:10px}
+#character .panel-screws i:nth-child(4){bottom:10px;right:10px}
+#character .panel:before{content:"";position:absolute;inset:7px;border:1px solid #d3e0d012;border-radius:12px;pointer-events:none}
 #character .panel:after{content:"";position:absolute;right:-74px;top:18px;width:170px;height:170px;border:1px solid #70d9d018;border-radius:50%;box-shadow:0 0 0 18px #70d9d009,0 0 0 38px #70d9d006;pointer-events:none}
-#character .panel h2{position:relative;z-index:1;color:#f3fbf5;font-size:24px;letter-spacing:.015em;text-transform:uppercase}
+#character .panel h2{position:relative;z-index:1;color:#f3fbf5;font-size:24px;letter-spacing:.015em;text-transform:uppercase;text-shadow:0 2px 2px #07121d88}
 #character .panel h2:before{content:"";display:inline-block;width:8px;height:8px;margin:0 9px 3px 0;background:var(--hud-lime);box-shadow:0 0 12px #c7e58a88}
 #character .panel>.intro{position:relative;z-index:1;color:var(--hud-muted);font-size:13px;line-height:1.55;margin-bottom:18px}
 #character .group{position:relative;margin-top:12px;padding:14px 12px 15px;background:linear-gradient(145deg,#1c303d,#172833);border:1px solid #385463;border-radius:14px;box-shadow:inset 0 1px #ffffff08,0 5px 14px #07121d20}
@@ -147,7 +154,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <button class="tile" data-view="character"><span class="tile-icon">▤</span><span class="tile-copy"><strong>Pilot dashboard</strong><small>Your Pilot, Mech, stats and equipment</small></span><span class="arrow">›</span></button>
 <button class="tile" data-view="story"><span class="tile-icon">✧</span><span class="tile-copy"><strong>Story</strong><small>Continue your adventure and make checks</small></span><span class="arrow">›</span></button>
 <button class="tile" data-view="rules"><span class="tile-icon">⌘</span><span class="tile-copy"><strong>Rules</strong><small>Find the rule you need, without the page hunt</small></span><span class="arrow">›</span></button></nav></section>
-<section id="character" class="view"><div class="panel"><h2>Pilot dashboard</h2><p class="intro">Build your Pilot and Mech. Your choices save automatically on this device.</p>
+<section id="character" class="view"><div class="panel"><div class="panel-screws" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h2>Pilot dashboard</h2>
 <form id="sheet" autocomplete="on">
 <div class="group"><div class="group-head"><h3>01 · Pilot</h3><span>Who you are</span></div><div class="fields">
 <div class="field"><label for="pilotName">Pilot name</label><input id="pilotName" name="pilotName" placeholder="Name or pseudonym"></div>
@@ -236,7 +243,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v0.8.0</strong></footer>
+<footer class="footer"><strong>v0.8.1</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

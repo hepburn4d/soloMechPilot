@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f18d98">
+<meta name="description" content="A pocket companion for your ION Heart solo mech exploration RPG.">
+<title>ION Heart — Pilot Companion</title>
+<style>
+:root{color-scheme:light;--ink:#293044;--muted:#6f7184;--coral:#ef8995;--rose:#f6b1ad;--pink:#f9d5d0;--lav:#a58ab4;--sky:#8bd1e7;--yellow:#f4d77d;--paper:#fffaf3;--line:#eadfd9;--white:#fff}
+*{box-sizing:border-box}html{min-height:100%;background:var(--paper)}body{margin:0;color:var(--ink);font-family:ui-rounded,"Avenir Next",Avenir,system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 100% 0%,#f9ded9 0,transparent 38%),linear-gradient(180deg,#fff8f2 0%,#fffaf5 65%,#f7e9e4 100%);min-height:100vh}
+button{font:inherit}.shell{width:min(100%,620px);margin:0 auto;padding:env(safe-area-inset-top) 20px calc(28px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 2px 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.12em;font-size:13px}.sigil{width:34px;height:34px;border-radius:12px;background:var(--ink);color:white;display:grid;place-items:center;font-size:18px;box-shadow:0 4px 0 #d9b7b4}.status{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 24px 28px;background:linear-gradient(145deg,#f4a3a5 0%,#ef8995 48%,#b39ac0 100%);color:#fff;box-shadow:0 12px 30px #c77d8230;min-height:230px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff55;border-radius:50%;pointer-events:none}.hero:before{width:230px;height:230px;right:-74px;top:-90px}.hero:after{width:150px;height:150px;right:-32px;top:-50px}
+.eyebrow{font-size:10px;letter-spacing:.22em;font-weight:900;text-transform:uppercase;opacity:.9}.hero h1{font-size:clamp(38px,11vw,58px);line-height:.93;letter-spacing:-.06em;margin:15px 0 12px;font-weight:950}.hero p{font-size:13px;line-height:1.55;max-width:270px;margin:0;color:#fffdf7}.orbit{position:absolute;right:26px;bottom:20px;width:104px;height:104px;border:1px solid #ffffff99;border-radius:50%;display:grid;place-items:center}.orbit:before{content:"";position:absolute;width:66px;height:66px;border:1px dashed #ffffffaa;border-radius:50%}.orbit span{font-size:42px;filter:drop-shadow(0 4px 0 #8f617b55)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:29px 2px 13px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.03em}.section-head span{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.dashboard{display:grid;gap:12px}.tile{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:1px solid var(--line);border-radius:20px;padding:16px;background:#fffdf9;box-shadow:0 5px 14px #453c3a08;cursor:pointer;transition:transform .16s,box-shadow .16s;color:var(--ink)}.tile:active{transform:scale(.985)}.tile:hover{box-shadow:0 9px 22px #453c3a12}.tile-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:25px;flex:none}.tile:nth-child(1) .tile-icon{background:#f9dfb1}.tile:nth-child(2) .tile-icon{background:#f8d6d7}.tile:nth-child(3) .tile-icon{background:#d9edf1}.tile-copy{flex:1;min-width:0}.tile-copy strong{display:block;font-size:16px;margin-bottom:4px}.tile-copy small{display:block;color:var(--muted);font-size:11px;line-height:1.35}.arrow{font-size:22px;color:#a49aa0}
+.footer{display:flex;justify-content:space-between;align-items:center;margin:28px 3px 0;padding-top:15px;border-top:1px solid var(--line);font-size:10px;color:#8b8490;letter-spacing:.06em}.footer strong{color:var(--ink);font-weight:800}
+.view{display:none}.view.active{display:block}.back{border:0;background:transparent;padding:8px 0;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer}.panel{background:#fffdf9;border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:14px}.panel h2{margin:0 0 8px;font-size:23px;letter-spacing:-.04em}.panel p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}.coming{display:inline-flex;margin-top:17px;padding:7px 10px;border-radius:99px;background:#f8e8df;color:#8a6870;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+@media(min-width:560px){.shell{padding-left:26px;padding-right:26px}.hero{padding:36px 32px;min-height:250px}.dashboard{grid-template-columns:1fr}.tile{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="topbar"><div class="brand"><span class="sigil">✦</span><span>ION HEART</span></div><span class="status">PILOT COMPANION</span></header>
+<section id="home" class="view active" aria-label="Dashboard">
+<div class="hero"><div class="eyebrow">SOLO MECH EXPLORATION RPG</div><h1>ION<br>HEART</h1><p>Your journey, your mech, your story. Everything you need for the next step — in your pocket.</p><div class="orbit" aria-hidden="true"><span>✧</span></div></div>
+<div class="section-head"><h2>Your console</h2><span>Choose a destination</span></div>
+<nav class="dashboard" aria-label="Main sections">
+<button class="tile" data-view="character"><span class="tile-icon">▤</span><span class="tile-copy"><strong>Character sheet</strong><small>Your Pilot, Mech, stats and equipment</small></span><span class="arrow">›</span></button>
+<button class="tile" data-view="story"><span class="tile-icon">✧</span><span class="tile-copy"><strong>Story</strong><small>Continue your adventure and make checks</small></span><span class="arrow">›</span></button>
+<button class="tile" data-view="rules"><span class="tile-icon">⌘</span><span class="tile-copy"><strong>Rules</strong><small>Find the rule you need, without the page hunt</small></span><span class="arrow">›</span></button>
+</nav>
+</section>
+<section id="character" class="view"><button class="back" data-view="home">← Dashboard</button><div class="panel"><h2>Character sheet</h2><p>Your Pilot and Mech will share one mobile-friendly sheet. Stats, origins, temperament, goals, weight class, weapons, systems, scars and quirks will live here.</p><span class="coming">Character module — next build</span></div></section>
+<section id="story" class="view"><button class="back" data-view="home">← Dashboard</button><div class="panel"><h2>Story</h2><p>Short story passages, clear choices and an in-app dice/check panel will guide each step. Checks will use your saved character stats.</p><span class="coming">Story engine — next build</span></div></section>
+<section id="rules" class="view"><button class="back" data-view="home">← Dashboard</button><div class="panel"><h2>Rules reference</h2><p>A searchable, chapter-based reference for character creation, checks, travel, combat, the Ion Core and progression.</p><span class="coming">Rules library — next build</span></div></section>
+<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.1.0</strong></footer>
+</main>
+<script>
+(()=>{const views=[...document.querySelectorAll('.view')];function show(id){views.forEach(v=>v.classList.toggle('active',v.id===id));window.scrollTo({top:0,behavior:'smooth'});}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));})();
+</script>
+</body>
+</html>

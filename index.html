@@ -202,15 +202,17 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #storyPlayer #storyLog{line-height:1.6}
 /* Logbook form: give each control its own row on phones */
 #storyPlayer #storyRecordSlot{min-width:0}
-#storyPlayer #storyRecordSlot .fields{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+#storyPlayer #storyRecordSlot .fields{display:grid;grid-template-columns:minmax(0,1fr)!important;align-items:stretch;gap:12px;margin-top:14px}
 #storyPlayer #storyRecordSlot .field,
-#storyPlayer #storyRecordSlot .field.full{grid-column:1;min-width:0;width:100%}
+#storyPlayer #storyRecordSlot .field.full{grid-column:1/-1!important;min-width:0;width:100%;max-width:100%}
 #storyPlayer #storyRecordSlot .field input,
 #storyPlayer #storyRecordSlot .field select,
 #storyPlayer #storyRecordSlot .field textarea{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0}
-#storyPlayer #storyRecordSlot .field textarea{min-height:96px}
+#storyPlayer #storyRecordSlot .field textarea{min-height:104px;height:104px;line-height:1.45;resize:none;overflow-y:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
 #storyPlayer #storyRecordSlot .actions{margin-top:12px}
-#storyPlayer #storyRecordSlot #addEntry{width:100%;min-height:48px}
+#storyPlayer #storyRecordSlot #addEntry{display:block;width:100%;min-height:48px;margin:0}
+#storyPlayer #storyRecordSlot .field{box-sizing:border-box}
+#storyPlayer #storyRecordSlot .field input,#storyPlayer #storyRecordSlot .field select,#storyPlayer #storyRecordSlot .field textarea{font-size:16px;box-sizing:border-box}
 #storyPlayer #storyRecordSlot #storyLog{margin-top:18px!important}
 #storyPlayer #storyRecordSlot .log-entry{padding:14px 0}
 
@@ -326,7 +328,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.0.3</strong></footer>
+<footer class="footer"><strong>v1.0.4</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -373,6 +375,7 @@ function loadStory(){try{const x=JSON.parse(localStorage.getItem(STORY_KEY)||'nu
 document.getElementById('rollCircuit').addEventListener('click',()=>{const r=die(),type=r<=2?'Peaceful':r<=4?'Protective':'Dangerous';const list=promptCircuits[type],pick=list[Math.floor(Math.random()*list.length)];document.getElementById('promptType').value=type;renderPrompt();document.getElementById('promptCircuit').value=pick.title;renderPrompt();story={circuit:{roll:r,type,title:pick.title,finale:pick.finale,page:pick.page},events:0,entries:[]};saveStory()});
 document.getElementById('resetCircuit').addEventListener('click',()=>{if(!confirm('Start a new Story Circuit and clear this Circuit log?'))return;story={circuit:null,events:0,entries:[]};saveStory()});
 document.getElementById('entryType').addEventListener('change',e=>{if(e.target.value==='finale'&&(!story.circuit||story.events<3))e.target.value='event'});
+const entryTextArea=document.getElementById('entryText');function resizeEntryText(){entryTextArea.style.height='auto';entryTextArea.style.height=Math.max(104,entryTextArea.scrollHeight)+'px'}entryTextArea.addEventListener('input',resizeEntryText);resizeEntryText();
 document.getElementById('addEntry').addEventListener('click',()=>{const type=document.getElementById('entryType').value,title=document.getElementById('entryTitle').value.trim(),textValue=document.getElementById('entryText').value.trim();if(!title&&!textValue){alert('Add a title or a logbook entry first.');return}if(type==='event'&&!story.circuit){alert('Generate a Story Circuit first.');return}if(type==='finale'&&(!story.circuit||story.events<3)){alert('Complete three Circuit events before the Finale.');return}story.entries.push({type,title,text:textValue,date:new Date().toLocaleString()});if(type==='event')story.events++;if(type==='finale')story.completed=true;document.getElementById('entryTitle').value='';document.getElementById('entryText').value='';document.getElementById('entryType').value='event';saveStory()});
 modifier();loadStory();
 

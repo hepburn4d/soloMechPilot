@@ -35,9 +35,21 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 .home-fab:active{transform:scale(.94);background:#ef8995}
 .home-fab svg{width:24px;height:24px;display:block}
 .home-fab[hidden]{display:none}
+
+/* Compact app canvas and softly tinted character-sheet groups */
+.topbar{display:none}
+.shell{padding-top:env(safe-area-inset-top)}
+#character .panel{background:linear-gradient(155deg,#fffaf3 0%,#fff4ef 52%,#f7edf4 100%);border-color:#ead9dc}
+#character .group{background:linear-gradient(135deg,#fff8ed 0%,#fce9e7 52%,#f0e9f5 100%);border-color:#ead4d7;box-shadow:0 4px 13px #a76d7510}
+#character .group:nth-of-type(2){background:linear-gradient(135deg,#fff4e5 0%,#f8e4e5 58%,#eee9f5 100%)}
+#character .group:nth-of-type(3){background:linear-gradient(135deg,#fdf0e9 0%,#f7e6e9 55%,#e8eef5 100%)}
+#character .group:nth-of-type(4){background:linear-gradient(135deg,#fff5e9 0%,#f8e6e4 55%,#f0e8f4 100%)}
+#character .group:nth-of-type(5){background:linear-gradient(135deg,#fdf1e9 0%,#f5e8ef 55%,#e9edf6 100%)}
+#character .field input,#character .field select,#character .field textarea{background:#fffdfbcc;border-color:#e8d6d5}
+#character .stat{background:linear-gradient(145deg,#f8e2d8,#eee2ef)}
 </style></head>
 <body><main class="shell">
-<header class="topbar"><div class="brand"><span>ION HEART</span></div><span class="status">PILOT COMPANION</span></header>
+
 <section id="home" class="view active"><div class="hero"><div class="eyebrow">SOLO MECH EXPLORATION RPG</div><h1>ION<br>HEART</h1><p>Your journey, your mech, your story. Everything you need for the next step — in your pocket.</p><div class="orbit" aria-hidden="true"><span>✧</span></div></div>
 <div class="section-head"><h2>Your console</h2><span>Choose a destination</span></div><nav class="dashboard">
 <button class="tile" data-view="character"><span class="tile-icon">▤</span><span class="tile-copy"><strong>Character sheet</strong><small>Your Pilot, Mech, stats and equipment</small></span><span class="arrow">›</span></button>
@@ -132,7 +144,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.6.1</strong></footer>
+<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.6.2</strong></footer>
 <button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

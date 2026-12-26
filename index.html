@@ -203,6 +203,9 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 /* Logbook form: give each control its own row on phones */
 #storyPlayer #storyRecordSlot{min-width:0}
 #storyPlayer #storyRecordSlot .fields{display:grid;grid-template-columns:minmax(0,1fr)!important;align-items:stretch;gap:12px;margin-top:14px}
+#storyPlayer #storyRecordSlot>.field{display:block;margin:0 0 12px;width:100%;max-width:100%}
+#storyPlayer #storyRecordSlot>.field input,#storyPlayer #storyRecordSlot>.field select,#storyPlayer #storyRecordSlot>.field textarea{width:100%;max-width:100%;display:block;box-sizing:border-box}
+#storyPlayer #storyRecordSlot>.field textarea{min-height:104px}
 #storyPlayer #storyRecordSlot .field,
 #storyPlayer #storyRecordSlot .field.full{grid-column:1/-1!important;min-width:0;width:100%;max-width:100%}
 #storyPlayer #storyRecordSlot .field input,
@@ -328,7 +331,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.0.5</strong></footer>
+<footer class="footer"><strong>v1.0.6</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -471,10 +474,12 @@ function initStoryPlayer(){
  const nodeField=document.querySelector('label[for="promptNode"]')?.parentElement;if(nodeField)document.getElementById('storySceneSlot').appendChild(nodeField);
  const sceneActions=[...g1.querySelectorAll('.actions')].find(x=>x.querySelector('#usePromptCircuit'));if(sceneActions)document.getElementById('storySceneSlot').appendChild(sceneActions);
  const resolver=g1.querySelector('.event-resolver');if(resolver)document.getElementById('storyActionSlot').appendChild(resolver);
- ['circuitResult','circuitCount','entryType','entryTitle','entryText','addEntry','storyLog'].forEach(id=>moveStoryControl(id,'storyRecordSlot'));
+ ['circuitResult','circuitCount','storyLog'].forEach(id=>moveStoryControl(id,'storyRecordSlot'));
+ ['entryType','entryTitle','entryText'].forEach(id=>{const field=document.getElementById(id)?.closest('.field');if(field)document.getElementById('storyRecordSlot').appendChild(field)});
+ moveStoryControl('addEntry','storyRecordSlot');
  const progressTrack=document.getElementById('circuitProgress')?.parentElement;if(progressTrack)document.getElementById('storyRecordSlot').appendChild(progressTrack);
- const recordFields=document.getElementById('entryType')?.closest('.fields');if(recordFields)document.getElementById('storyRecordSlot').appendChild(recordFields);
- const recActions=document.getElementById('addEntry')?.closest('.actions');if(recActions)document.getElementById('storyRecordSlot').appendChild(recActions);
+ 
+ 
  const quick=document.getElementById('checkType')?.closest('.group');if(quick)legacy.appendChild(quick);
  legacy.hidden=true;
  const saved=Number(localStorage.getItem('ion-heart-story-stage-v1')||0);

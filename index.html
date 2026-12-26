@@ -30,15 +30,20 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 .event-resolver .field input,.event-resolver .field select{min-height:39px;font-size:12px}
 .event-result{font-size:11px;color:var(--muted);margin-top:9px;min-height:16px;line-height:1.4}
 .event-resolver .actions{margin-top:10px}
+
+.home-fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,calc(18px + env(safe-area-inset-bottom)));z-index:20;width:58px;height:58px;border:2px solid #fff;border-radius:20px;background:var(--ink);color:#fff;box-shadow:0 7px 20px #29304435;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s}
+.home-fab:active{transform:scale(.94);background:#ef8995}
+.home-fab svg{width:24px;height:24px;display:block}
+.home-fab[hidden]{display:none}
 </style></head>
 <body><main class="shell">
-<header class="topbar"><div class="brand"><span class="sigil">✦</span><span>ION HEART</span></div><span class="status">PILOT COMPANION</span></header>
+<header class="topbar"><div class="brand"><span>ION HEART</span></div><span class="status">PILOT COMPANION</span></header>
 <section id="home" class="view active"><div class="hero"><div class="eyebrow">SOLO MECH EXPLORATION RPG</div><h1>ION<br>HEART</h1><p>Your journey, your mech, your story. Everything you need for the next step — in your pocket.</p><div class="orbit" aria-hidden="true"><span>✧</span></div></div>
 <div class="section-head"><h2>Your console</h2><span>Choose a destination</span></div><nav class="dashboard">
 <button class="tile" data-view="character"><span class="tile-icon">▤</span><span class="tile-copy"><strong>Character sheet</strong><small>Your Pilot, Mech, stats and equipment</small></span><span class="arrow">›</span></button>
 <button class="tile" data-view="story"><span class="tile-icon">✧</span><span class="tile-copy"><strong>Story</strong><small>Continue your adventure and make checks</small></span><span class="arrow">›</span></button>
 <button class="tile" data-view="rules"><span class="tile-icon">⌘</span><span class="tile-copy"><strong>Rules</strong><small>Find the rule you need, without the page hunt</small></span><span class="arrow">›</span></button></nav></section>
-<section id="character" class="view"><button class="back" data-view="home">← Dashboard</button><div class="panel"><h2>Character sheet</h2><p class="intro">Build your Pilot and Mech. Your choices save automatically on this device.</p>
+<section id="character" class="view"><div class="panel"><h2>Character sheet</h2><p class="intro">Build your Pilot and Mech. Your choices save automatically on this device.</p>
 <form id="sheet" autocomplete="on">
 <div class="group"><div class="group-head"><h3>01 · Pilot</h3><span>Who you are</span></div><div class="fields">
 <div class="field"><label for="pilotName">Pilot name</label><input id="pilotName" name="pilotName" placeholder="Name or pseudonym"></div>
@@ -79,7 +84,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 </div></div>
 <div class="actions"><button type="button" class="action primary" id="exportBtn">Export character</button><button type="button" class="action secondary" id="importBtn">Import</button><button type="button" class="action danger" id="resetBtn">Reset sheet</button><input id="importFile" type="file" accept="application/json" hidden></div>
 </form><div id="saveStatus" class="save-line" role="status">Saved on this device</div></div></section>
-<section id="story" class="view"><button class="back" data-view="home">← Dashboard</button><div class="panel"><h2>Story & dice</h2><p class="intro">Roll checks using your saved Pilot and Mech modifiers. Keep your logbook and Story Circuit progress here.</p>
+<section id="story" class="view"><div class="panel"><h2>Story & dice</h2><p class="intro">Roll checks using your saved Pilot and Mech modifiers. Keep your logbook and Story Circuit progress here.</p>
 <div class="group"><div class="group-head"><h3>01 · Check roller</h3><span>D6</span></div><div class="fields">
 <div class="field full"><label for="checkType">Check type</label><select id="checkType"><option value="pilotPresence">Pilot Presence</option><option value="pilotBody">Pilot Body</option><option value="mechBrawn">Mech Brawn</option><option value="mechReflex">Mech Reflex</option><option value="custom">Unmodified D6</option></select></div>
 <div class="field"><label for="checkTarget">Target</label><input id="checkTarget" type="number" value="4" min="2" max="12"></div><div class="field"><label for="checkExtra">Extra modifier</label><input id="checkExtra" type="number" value="0"></div></div>
@@ -109,7 +114,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="result-box" id="circuitResult"><strong>No active Circuit</strong><p>Roll a D6 to begin: 1–2 Peaceful · 3–4 Protective · 5–6 Dangerous.</p></div><div class="progress-track"><span id="circuitProgress"></span></div><div class="hint" id="circuitCount">0 of 3 events recorded</div>
 <div class="fields" style="margin-top:12px"><div class="field"><label for="entryType">Entry type</label><select id="entryType"><option value="event">Circuit event</option><option value="note">Logbook note</option><option value="finale" disabled>Finale</option></select></div><div class="field"><label for="entryTitle">Title</label><input id="entryTitle" placeholder="A short title"></div><div class="field full"><label for="entryText">Logbook entry</label><textarea id="entryText" placeholder="What happened? What did your Pilot and Mech think or do?"></textarea></div></div>
 <div class="actions"><button class="action primary" id="addEntry">Save entry</button></div><div id="storyLog" class="hint" style="margin-top:12px">Your logbook is empty.</div></div></div></section>
-<section id="rules" class="view"><button class="back" data-view="home">← Dashboard</button><div class="panel"><h2>Rules reference</h2><p class="intro">Quick answers at the table. Search a term or open a topic.</p>
+<section id="rules" class="view"><div class="panel"><h2>Rules reference</h2><p class="intro">Quick answers at the table. Search a term or open a topic.</p>
 <div class="field"><label for="ruleSearch">Find a rule</label><input id="ruleSearch" type="search" placeholder="e.g. critical hit, Sync Bond, activities"></div>
 <div class="rule-tabs" role="group" aria-label="Rule topics"><button class="rule-tab active" data-rule-filter="all">All</button><button class="rule-tab" data-rule-filter="play">Play</button><button class="rule-tab" data-rule-filter="combat">Combat</button><button class="rule-tab" data-rule-filter="core">Ion Core</button><button class="rule-tab" data-rule-filter="journey">Journey</button></div>
 <div id="ruleList">
@@ -127,7 +132,8 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.6.0</strong></footer></main>
+<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.6.1</strong></footer>
+<button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
 const KEY='ion-heart-character-v1',form=document.getElementById('sheet'),status=document.getElementById('saveStatus');
@@ -149,7 +155,7 @@ document.getElementById('exportBtn').addEventListener('click',()=>{const data={}
 document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
 document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());fields.forEach(el=>{if(Object.prototype.hasOwnProperty.call(d,el.name))el.value=d[el.name]});save();load();status.textContent='Character imported and saved.'}catch(err){status.textContent='That file could not be imported.'}e.target.value=''});
 document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('Reset this character sheet on this device? Export a backup first if needed.'))return;form.reset();set('level','1');set('syncBond','2');set('pilotPresence','0');set('pilotBody','0');set('mechShielding','40');set('attacks','3');set('mechBrawn','0');set('mechReflex','0');localStorage.removeItem(KEY);applyDefaults();status.textContent='Sheet reset.'});
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view));window.scrollTo({top:0,behavior:'smooth'})}));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view));document.getElementById('homeFab').hidden=b.dataset.view==='home';window.scrollTo({top:0,behavior:'smooth'})}));
 load();
 
 const STORY_KEY='ion-heart-story-v1';

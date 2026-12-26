@@ -7,7 +7,7 @@
 <style>
 :root{--ink:#293044;--muted:#707286;--coral:#ef8995;--rose:#f6b1ad;--lav:#a58ab4;--sky:#8bd1e7;--yellow:#f4d77d;--paper:#fffaf3;--line:#eadfd9;--white:#fff}
 *{box-sizing:border-box}html{background:var(--paper)}body{margin:0;color:var(--ink);font-family:ui-rounded,"Avenir Next",Avenir,system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 100% 0%,#f9ded9 0,transparent 38%),linear-gradient(180deg,#fff8f2,#fffaf5 65%,#f7e9e4);min-height:100vh}
-button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:auto;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:auto;padding:calc(env(safe-area-inset-top) + 10px) 18px calc(100px + env(safe-area-inset-bottom))}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:19px 2px 16px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.12em;font-size:13px}.sigil{width:34px;height:34px;border-radius:12px;background:var(--ink);color:white;display:grid;place-items:center;font-size:18px;box-shadow:0 4px 0 #d9b7b4}.status,.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:900}
 .hero{position:relative;overflow:hidden;border-radius:27px;padding:28px 23px;background:linear-gradient(145deg,#f4a3a5,#ef8995 48%,#b39ac0);color:white;box-shadow:0 12px 30px #c77d8230;min-height:218px}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff55;border-radius:50%}.hero:before{width:230px;height:230px;right:-74px;top:-90px}.hero:after{width:150px;height:150px;right:-32px;top:-50px}.hero .eyebrow{color:white}.hero h1{font-size:clamp(38px,11vw,56px);line-height:.93;letter-spacing:-.06em;margin:14px 0 11px;font-weight:950}.hero p{font-size:13px;line-height:1.5;max-width:280px;margin:0}.orbit{position:absolute;right:25px;bottom:20px;width:94px;height:94px;border:1px solid #ffffff99;border-radius:50%;display:grid;place-items:center}.orbit:before{content:"";position:absolute;width:60px;height:60px;border:1px dashed #ffffffaa;border-radius:50%}.orbit span{font-size:39px}
 .section-head{display:flex;align-items:end;justify-content:space-between;margin:26px 2px 12px}.section-head h2{font-size:17px;margin:0}.section-head span{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:800}.dashboard{display:grid;gap:11px}.tile{display:flex;align-items:center;gap:15px;width:100%;text-align:left;border:1px solid var(--line);border-radius:19px;padding:15px;background:#fffdf9;box-shadow:0 5px 14px #453c3a08;cursor:pointer;color:var(--ink)}.tile:active{transform:scale(.985)}.tile-icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:24px;flex:none}.tile:nth-child(1) .tile-icon{background:#f9dfb1}.tile:nth-child(2) .tile-icon{background:#f8d6d7}.tile:nth-child(3) .tile-icon{background:#d9edf1}.tile-copy{flex:1}.tile-copy strong{display:block;font-size:16px;margin-bottom:3px}.tile-copy small{color:var(--muted);font-size:11px}.arrow{font-size:22px;color:#a49aa0}
@@ -47,6 +47,30 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #character .group:nth-of-type(5){background:linear-gradient(135deg,#fdf1e9 0%,#f5e8ef 55%,#e9edf6 100%)}
 #character .field input,#character .field select,#character .field textarea{background:#fffdfbcc;border-color:#e8d6d5}
 #character .stat{background:linear-gradient(145deg,#f8e2d8,#eee2ef)}
+
+/* Story and rules use the ION Heart palette to distinguish content roles */
+#story .panel,#rules .panel{background:linear-gradient(155deg,#fffaf3 0%,#fff2ee 55%,#f5eef6 100%);border-color:#ead9dc}
+#story .group,#rules .rule-card{background:linear-gradient(135deg,#fff9f0 0%,#fbe9e8 60%,#f1ebf5 100%);border-color:#ead6d9;box-shadow:0 4px 13px #a76d7510}
+#story .group:nth-of-type(2){background:linear-gradient(135deg,#fdf0e9 0%,#f8e3e8 58%,#eeeafa 100%)}
+#story .group:nth-of-type(3){background:linear-gradient(135deg,#fff5e7 0%,#f7e6e6 55%,#e9eff5 100%)}
+#story .result-box{background:linear-gradient(135deg,#f9e2df,#eee5f2);border:1px solid #ead4dc}
+#story #promptCard{background:linear-gradient(135deg,#fff4e5,#f8e0e3 58%,#eae5f2);padding:16px}
+#story .event-resolver{background:#fffaf5;border-color:#e8cbd0}
+#story .event-resolver h4{color:#9b5968}
+#story .intro{color:#686579}
+#story .step-label{display:inline-block;padding:5px 9px;border-radius:99px;background:#f3d9dd;color:#874d60;font-size:9px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:8px}
+#story .choice-note{border-left:3px solid #c18ba5;padding:8px 11px;margin:10px 0;background:#f8edf2;border-radius:0 10px 10px 0;font-size:11px;color:#62556a}
+#rules .rule-tabs{margin-top:10px}
+#rules .rule-tab{background:#fff8f3;border-color:#ead6d9;color:#8a6878}
+#rules .rule-tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+#rules .rule-card{overflow:hidden}
+#rules .rule-card[open]{background:linear-gradient(135deg,#fff9f0,#f6e8ee)}
+#rules .rule-body{color:#555367}
+#rules .rule-body p{background:#fff9f4;border-radius:9px;padding:8px 10px}
+#rules .rule-body li::marker{color:#bd8297}
+.home-fab{bottom:max(18px,calc(18px + env(safe-area-inset-bottom)))}
+.back-fab{position:fixed;right:max(86px,calc(86px + env(safe-area-inset-right)));bottom:max(18px,calc(18px + env(safe-area-inset-bottom)));z-index:20;min-height:58px;padding:0 16px;border:2px solid #fff;border-radius:19px;background:linear-gradient(135deg,#f3b0ae,#c19abd);color:#493c55;box-shadow:0 7px 20px #29304425;font-size:12px;font-weight:900;cursor:pointer}
+.back-fab[hidden]{display:none}
 </style></head>
 <body><main class="shell">
 
@@ -97,12 +121,12 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="actions"><button type="button" class="action primary" id="exportBtn">Export character</button><button type="button" class="action secondary" id="importBtn">Import</button><button type="button" class="action danger" id="resetBtn">Reset sheet</button><input id="importFile" type="file" accept="application/json" hidden></div>
 </form><div id="saveStatus" class="save-line" role="status">Saved on this device</div></div></section>
 <section id="story" class="view"><div class="panel"><h2>Story & dice</h2><p class="intro">Roll checks using your saved Pilot and Mech modifiers. Keep your logbook and Story Circuit progress here.</p>
-<div class="group"><div class="group-head"><h3>01 · Check roller</h3><span>D6</span></div><div class="fields">
+<div class="group"><span class="step-label">Play · Step 1</span><div class="group-head"><h3>Make a Check</h3><span>D6</span></div><div class="fields">
 <div class="field full"><label for="checkType">Check type</label><select id="checkType"><option value="pilotPresence">Pilot Presence</option><option value="pilotBody">Pilot Body</option><option value="mechBrawn">Mech Brawn</option><option value="mechReflex">Mech Reflex</option><option value="custom">Unmodified D6</option></select></div>
 <div class="field"><label for="checkTarget">Target</label><input id="checkTarget" type="number" value="4" min="2" max="12"></div><div class="field"><label for="checkExtra">Extra modifier</label><input id="checkExtra" type="number" value="0"></div></div>
-<div class="hint" id="checkModifier">Using saved Pilot Presence modifier.</div><div class="actions"><button class="action primary" id="rollCheck">Roll check</button><button class="action secondary" id="rollD6">Roll D6</button></div>
+<div class="choice-note">Choose the stat that fits the action. Need a reminder? <a href="#" class="rules-jump" data-rule="checks">How Checks work</a>.</div><div class="hint" id="checkModifier">Using saved Pilot Presence modifier.</div><div class="actions"><button class="action primary" id="rollCheck">Roll check</button><button class="action secondary" id="rollD6">Roll D6</button></div>
 <div class="result-box" id="checkResult" aria-live="polite"><strong>Ready when you are</strong><p>Standard checks usually succeed on a modified 4+. A natural 1 always fails; a natural 6 always succeeds.</p></div></div>
-<div class="group"><div class="group-head"><h3>02 · Handbook prompts</h3><span>18 circuits</span></div><p class="intro">Choose a Circuit and a node. These are concise, source-grounded prompt summaries; use the handbook page link reference for full wording and special rules.</p>
+<div class="group"><span class="step-label">Story · Step 2</span><div class="group-head"><h3>Choose your scene</h3><span>18 circuits</span></div><p class="intro">Pick a story, then choose an event. Read the scene prompt before deciding what your Pilot and Mech do.</p>
 <div class="fields"><div class="field"><label for="promptType">Circuit type</label><select id="promptType"><option>Peaceful</option><option>Protective</option><option>Dangerous</option></select></div><div class="field"><label for="promptCircuit">Story Circuit</label><select id="promptCircuit"></select></div><div class="field full"><label for="promptNode">Node</label><select id="promptNode"></select></div></div>
 <div class="result-box" id="promptCard"><strong>Select a Circuit</strong><p>Its story hook and node prompts will appear here.</p></div>
 <div class="event-resolver">
@@ -116,12 +140,12 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="field"><label for="eventFailureEffect">On failure</label><select id="eventFailureEffect"><option value="">No change</option><option value="mechShielding">Mech Shielding</option><option value="syncBond">Sync Bond</option><option value="pilotPresence">Pilot Presence</option><option value="pilotBody">Pilot Body</option><option value="mechBrawn">Mech Brawn</option><option value="mechReflex">Mech Reflex</option></select></div>
 <div class="field"><label for="eventFailureAmount">Change (+ / −)</label><input id="eventFailureAmount" type="number" value="0"></div>
 </div>
-<div class="hint">Set the printed target and consequences from the handbook node. Effects are optional.</div>
+<div class="choice-note">Only enter a Check or consequence when the selected handbook event calls for one. <a href="#" class="rules-jump" data-rule="checks">Check rules</a>.</div>
 <div class="actions"><button class="action primary" id="rollEventCheck">Roll event check</button><button class="action secondary" id="applyEventResult" disabled>Apply result</button></div>
 <div class="event-result" id="eventResult" aria-live="polite">Choose the node’s Check and enter its printed effects.</div>
 </div>
 <div class="actions"><button class="action secondary" id="usePromptCircuit">Use this Circuit</button><button class="action primary" id="rollPromptNode">Roll a node</button></div></div>
-<div class="group"><div class="group-head"><h3>02 · Story Circuit</h3><span>Three events</span></div><p class="intro">Roll to choose a Circuit type, then complete at least three events before playing its Finale. Use the handbook for the full event prompts.</p>
+<div class="group"><span class="step-label">Campaign · Step 3</span><div class="group-head"><h3>Track your journey</h3><span>Three events</span></div><p class="intro">Start or track a Circuit here. Record each event as you play; the Finale unlocks after at least three events.</p>
 <div class="actions"><button class="action primary" id="rollCircuit">Generate Circuit</button><button class="action secondary" id="resetCircuit">New Circuit</button></div>
 <div class="result-box" id="circuitResult"><strong>No active Circuit</strong><p>Roll a D6 to begin: 1–2 Peaceful · 3–4 Protective · 5–6 Dangerous.</p></div><div class="progress-track"><span id="circuitProgress"></span></div><div class="hint" id="circuitCount">0 of 3 events recorded</div>
 <div class="fields" style="margin-top:12px"><div class="field"><label for="entryType">Entry type</label><select id="entryType"><option value="event">Circuit event</option><option value="note">Logbook note</option><option value="finale" disabled>Finale</option></select></div><div class="field"><label for="entryTitle">Title</label><input id="entryTitle" placeholder="A short title"></div><div class="field full"><label for="entryText">Logbook entry</label><textarea id="entryText" placeholder="What happened? What did your Pilot and Mech think or do?"></textarea></div></div>
@@ -130,7 +154,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="field"><label for="ruleSearch">Find a rule</label><input id="ruleSearch" type="search" placeholder="e.g. critical hit, Sync Bond, activities"></div>
 <div class="rule-tabs" role="group" aria-label="Rule topics"><button class="rule-tab active" data-rule-filter="all">All</button><button class="rule-tab" data-rule-filter="play">Play</button><button class="rule-tab" data-rule-filter="combat">Combat</button><button class="rule-tab" data-rule-filter="core">Ion Core</button><button class="rule-tab" data-rule-filter="journey">Journey</button></div>
 <div id="ruleList">
-<details class="rule-card" data-topic="play"><summary>Checks <span>pp. 44–47</span></summary><div class="rule-body"><p>Roll 1D6 + the relevant modifier. Usually, 4+ succeeds unless the prompt sets another target.</p><ul><li>Natural 1: automatic failure.</li><li>Natural 6: automatic success.</li><li><b>Pilot Presence:</b> persuade, intimidate, perceive or reason.</li><li><b>Pilot Body:</b> physical feats.</li><li><b>Mech Brawn:</b> strength or toughness.</li><li><b>Mech Reflex:</b> quick reactions and agility.</li></ul><p>A failed check is part of the story; describe what happens next.</p></div></details>
+<details class="rule-card" id="rule-checks" data-topic="play"><summary>Checks <span>pp. 44–47</span></summary><div class="rule-body"><p>Roll 1D6 + the relevant modifier. Usually, 4+ succeeds unless the prompt sets another target.</p><ul><li>Natural 1: automatic failure.</li><li>Natural 6: automatic success.</li><li><b>Pilot Presence:</b> persuade, intimidate, perceive or reason.</li><li><b>Pilot Body:</b> physical feats.</li><li><b>Mech Brawn:</b> strength or toughness.</li><li><b>Mech Reflex:</b> quick reactions and agility.</li></ul><p>A failed check is part of the story; describe what happens next.</p></div></details>
 <details class="rule-card" data-topic="play"><summary>Heroic Action <span>p. 46</span></summary><div class="rule-body"><p>When your Pilot fails a Check, spend a Sync Bond slot to pass it automatically. This counts as using a Sync Bond slot for the day.</p></div></details>
 <details class="rule-card" data-topic="journey"><summary>Daily activities <span>p. 48</span></summary><div class="rule-body"><p>Your Pilot and Mech can complete <b>7 activities per day</b>.</p><ul><li>Experience a Travelling Encounter</li><li>Travel to a Settlement</li><li>Use Settlement Amenities (2 activities)</li><li>Begin a Story Circuit</li><li>Complete a Story Circuit Node</li><li>Travel between planets by Space Port (full day)</li><li>Travel between systems by Space Port (7 days)</li></ul><p>At the end of each day, Sync Bond Points are restored.</p></div></details>
 <details class="rule-card" data-topic="journey"><summary>Exploration loop <span>pp. 45, 48</span></summary><div class="rule-body"><ol><li>Create a system, planet and biome.</li><li>Build or choose a settlement.</li><li>Start a Story Circuit at the Settlement Hall.</li><li>Play its nodes; roll a Travelling Encounter when travelling between nodes or settlements.</li><li>After the Circuit, return, explore, start another Circuit or move on.</li></ol><p>When the Pilot leaves the Mech, the Mech may revert to its Specialisation. A successful Check related to that Specialisation, with Pilot and Mech working together, grants 1 Temporary Sync Bond Point.</p></div></details>
@@ -144,8 +168,8 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.6.2</strong></footer>
-<button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
+<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.6.3</strong></footer>
+<button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
 const KEY='ion-heart-character-v1',form=document.getElementById('sheet'),status=document.getElementById('saveStatus');
@@ -167,7 +191,11 @@ document.getElementById('exportBtn').addEventListener('click',()=>{const data={}
 document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
 document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());fields.forEach(el=>{if(Object.prototype.hasOwnProperty.call(d,el.name))el.value=d[el.name]});save();load();status.textContent='Character imported and saved.'}catch(err){status.textContent='That file could not be imported.'}e.target.value=''});
 document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('Reset this character sheet on this device? Export a backup first if needed.'))return;form.reset();set('level','1');set('syncBond','2');set('pilotPresence','0');set('pilotBody','0');set('mechShielding','40');set('attacks','3');set('mechBrawn','0');set('mechReflex','0');localStorage.removeItem(KEY);applyDefaults();status.textContent='Sheet reset.'});
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view));document.getElementById('homeFab').hidden=b.dataset.view==='home';window.scrollTo({top:0,behavior:'smooth'})}));
+let returnToStory=false;
+function showView(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view));document.getElementById('homeFab').hidden=view==='home';document.getElementById('backFab').hidden=!(view==='rules'&&returnToStory);window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('.rules-jump').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();returnToStory=true;showView('rules');const target=document.getElementById('rule-'+a.dataset.rule);if(target){target.open=true;setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),80)}}));
+document.getElementById('backFab').addEventListener('click',()=>{showView('story');returnToStory=false});
 load();
 
 const STORY_KEY='ion-heart-story-v1';

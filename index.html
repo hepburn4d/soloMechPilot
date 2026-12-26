@@ -22,6 +22,14 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 .check-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-box{margin-top:12px;padding:14px;border-radius:15px;background:#f8eee8;min-height:76px}.result-box strong{display:block;font-size:18px;margin-bottom:4px}.result-box p{font-size:11px;color:var(--muted);margin:0;line-height:1.45}.die{font-size:38px;font-weight:950;line-height:1;color:var(--ink)}.roll-row{display:flex;align-items:center;gap:12px}.log-entry{padding:12px 0;border-bottom:1px solid var(--line)}.log-entry:last-child{border-bottom:0}.log-entry small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.log-entry p{font-size:12px;line-height:1.5;margin:0;white-space:pre-wrap}.progress-track{height:8px;border-radius:99px;background:#f0e4df;overflow:hidden;margin:10px 0}.progress-track span{display:block;height:100%;background:var(--coral);width:0;transition:width .2s}
 
 .rule-tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 5px;scrollbar-width:none}.rule-tab{flex:none;border:1px solid var(--line);border-radius:99px;padding:8px 12px;background:#fff;color:var(--muted);font-size:11px;font-weight:900}.rule-tab.active{background:var(--ink);color:white;border-color:var(--ink)}.rule-card{border:1px solid var(--line);border-radius:14px;background:#fffefa;margin-top:8px;overflow:hidden}.rule-card[hidden]{display:none}.rule-card summary{list-style:none;cursor:pointer;padding:14px 13px;font-size:13px;font-weight:900;display:flex;justify-content:space-between;gap:10px}.rule-card summary::-webkit-details-marker{display:none}.rule-card summary:after{content:'+';color:var(--lav);font-size:17px;line-height:12px}.rule-card[open] summary:after{content:'−'}.rule-card summary span{font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap}.rule-body{padding:0 14px 14px;font-size:12px;line-height:1.5;color:#55576a}.rule-body p{margin:5px 0 9px}.rule-body ul,.rule-body ol{padding-left:19px;margin:7px 0}.rule-body li{margin:4px 0}
+
+.event-resolver{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:15px;background:#fffefa}
+.event-resolver h4{font-size:12px;margin:0 0 9px}
+.event-resolver .fields{gap:8px}
+.event-resolver .field label{font-size:9px}
+.event-resolver .field input,.event-resolver .field select{min-height:39px;font-size:12px}
+.event-result{font-size:11px;color:var(--muted);margin-top:9px;min-height:16px;line-height:1.4}
+.event-resolver .actions{margin-top:10px}
 </style></head>
 <body><main class="shell">
 <header class="topbar"><div class="brand"><span class="sigil">✦</span><span>ION HEART</span></div><span class="status">PILOT COMPANION</span></header>
@@ -80,6 +88,21 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="group"><div class="group-head"><h3>02 · Handbook prompts</h3><span>18 circuits</span></div><p class="intro">Choose a Circuit and a node. These are concise, source-grounded prompt summaries; use the handbook page link reference for full wording and special rules.</p>
 <div class="fields"><div class="field"><label for="promptType">Circuit type</label><select id="promptType"><option>Peaceful</option><option>Protective</option><option>Dangerous</option></select></div><div class="field"><label for="promptCircuit">Story Circuit</label><select id="promptCircuit"></select></div><div class="field full"><label for="promptNode">Node</label><select id="promptNode"></select></div></div>
 <div class="result-box" id="promptCard"><strong>Select a Circuit</strong><p>Its story hook and node prompts will appear here.</p></div>
+<div class="event-resolver">
+<h4>Resolve this event</h4>
+<div class="fields">
+<div class="field"><label for="eventCheckStat">Check</label><select id="eventCheckStat"><option value="pilotPresence">Pilot Presence</option><option value="pilotBody">Pilot Body</option><option value="mechBrawn">Mech Brawn</option><option value="mechReflex">Mech Reflex</option><option value="custom">Unmodified D6</option></select></div>
+<div class="field"><label for="eventTarget">Target</label><input id="eventTarget" type="number" min="2" max="12" value="4"></div>
+<div class="field"><label for="eventExtra">Extra modifier</label><input id="eventExtra" type="number" value="0"></div>
+<div class="field"><label for="eventSuccessEffect">On success</label><select id="eventSuccessEffect"><option value="">No change</option><option value="mechShielding">Mech Shielding</option><option value="syncBond">Sync Bond</option><option value="pilotPresence">Pilot Presence</option><option value="pilotBody">Pilot Body</option><option value="mechBrawn">Mech Brawn</option><option value="mechReflex">Mech Reflex</option></select></div>
+<div class="field"><label for="eventSuccessAmount">Change (+ / −)</label><input id="eventSuccessAmount" type="number" value="0"></div>
+<div class="field"><label for="eventFailureEffect">On failure</label><select id="eventFailureEffect"><option value="">No change</option><option value="mechShielding">Mech Shielding</option><option value="syncBond">Sync Bond</option><option value="pilotPresence">Pilot Presence</option><option value="pilotBody">Pilot Body</option><option value="mechBrawn">Mech Brawn</option><option value="mechReflex">Mech Reflex</option></select></div>
+<div class="field"><label for="eventFailureAmount">Change (+ / −)</label><input id="eventFailureAmount" type="number" value="0"></div>
+</div>
+<div class="hint">Set the printed target and consequences from the handbook node. Effects are optional.</div>
+<div class="actions"><button class="action primary" id="rollEventCheck">Roll event check</button><button class="action secondary" id="applyEventResult" disabled>Apply result</button></div>
+<div class="event-result" id="eventResult" aria-live="polite">Choose the node’s Check and enter its printed effects.</div>
+</div>
 <div class="actions"><button class="action secondary" id="usePromptCircuit">Use this Circuit</button><button class="action primary" id="rollPromptNode">Roll a node</button></div></div>
 <div class="group"><div class="group-head"><h3>02 · Story Circuit</h3><span>Three events</span></div><p class="intro">Roll to choose a Circuit type, then complete at least three events before playing its Finale. Use the handbook for the full event prompts.</p>
 <div class="actions"><button class="action primary" id="rollCircuit">Generate Circuit</button><button class="action secondary" id="resetCircuit">New Circuit</button></div>
@@ -104,7 +127,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.5.1</strong></footer></main>
+<footer class="footer"><span>MADE FOR THE JOURNEY</span><strong>v0.6.0</strong></footer></main>
 <script>
 (()=>{'use strict';
 const KEY='ion-heart-character-v1',form=document.getElementById('sheet'),status=document.getElementById('saveStatus');
@@ -176,7 +199,7 @@ Dangerous:[
 ]};
 function promptCurrent(){const type=document.getElementById('promptType').value,list=promptCircuits[type],idx=Math.max(0,list.findIndex(x=>x.title===document.getElementById('promptCircuit').value));return {type,circuit:list[idx],idx,node:document.getElementById('promptNode').value}}
 function renderPrompt(){const type=document.getElementById('promptType').value,list=promptCircuits[type],cs=document.getElementById('promptCircuit'),ns=document.getElementById('promptNode');const oldC=cs.value,oldN=ns.value;cs.innerHTML=list.map(x=>'<option>'+escapeText(x.title)+'</option>').join('');if(list.some(x=>x.title===oldC))cs.value=oldC;const c=list.find(x=>x.title===cs.value)||list[0];ns.innerHTML=c.nodes.map(x=>'<option>'+escapeText(x)+'</option>').join('');if(c.nodes.includes(oldN))ns.value=oldN;showPrompt()}
-function showPrompt(){const x=promptCurrent(),node=x.node;document.getElementById('promptCard').innerHTML='<strong>'+escapeText(x.circuit.title)+' · '+escapeText(node||'Choose a node')+'</strong><p>'+escapeText(x.circuit.hook)+'</p><p><b>Node:</b> '+escapeText(node)+'. Use this as the scene prompt: describe what your Pilot and Mech encounter, what they decide, and the consequences. The handbook gives the full event text and any specific Checks or rewards.</p><p><b>Finale:</b> '+escapeText(x.circuit.finale)+' · Handbook p. '+x.circuit.page+'</p>'}
+function showPrompt(){const x=promptCurrent(),node=x.node;document.getElementById('promptCard').innerHTML='<strong>'+escapeText(x.circuit.title)+' · '+escapeText(node||'Choose a node')+'</strong><p>'+escapeText(x.circuit.hook)+'</p><p><b>Node:</b> '+escapeText(node)+'. Play the scene, then enter its printed Check target and consequence below.</p><p><b>Finale:</b> '+escapeText(x.circuit.finale)+' · Handbook p. '+x.circuit.page+'</p>';document.getElementById('eventResult').textContent='Ready: '+node+'. Enter the node’s printed Check and effects.';document.getElementById('applyEventResult').disabled=true;lastEventRoll=null}
 document.getElementById('promptType').addEventListener('change',renderPrompt);
 document.getElementById('promptCircuit').addEventListener('change',renderPrompt);
 document.getElementById('promptNode').addEventListener('change',showPrompt);
@@ -184,6 +207,36 @@ document.getElementById('rollPromptNode').addEventListener('click',()=>{const ns
 document.getElementById('usePromptCircuit').addEventListener('click',()=>{const x=promptCurrent();story={circuit:{roll:null,type:x.type,title:x.circuit.title,finale:x.circuit.finale,page:x.circuit.page},events:0,entries:[]};saveStory();document.getElementById('circuitResult').scrollIntoView({behavior:'smooth',block:'center'})});
 renderPrompt();
 
+let lastEventRoll=null;
+const eventStatNames={pilotPresence:'Pilot Presence',pilotBody:'Pilot Body',mechBrawn:'Mech Brawn',mechReflex:'Mech Reflex',custom:'Unmodified D6'};
+function eventModifier(){const k=document.getElementById('eventCheckStat').value,d=readCharacter();return k==='custom'?0:Number(d[k]||0)}
+document.getElementById('rollEventCheck').addEventListener('click',()=>{
+ const x=promptCurrent(),k=document.getElementById('eventCheckStat').value,target=Math.max(2,Number(document.getElementById('eventTarget').value||4)),extra=Number(document.getElementById('eventExtra').value||0),mod=eventModifier()+extra,r=die(),total=r+mod,success=r===6?true:r===1?false:total>=target;
+ lastEventRoll={success,roll:r,total,target,stat:k,node:x.node,circuit:x.circuit.title,type:x.type,applied:false};
+ document.getElementById('eventResult').textContent=eventStatNames[k]+': D6 '+r+(mod>=0?' + ':' − ')+Math.abs(mod)+' = '+total+' vs '+target+' · '+(success?'SUCCESS':'FAILURE')+(r===1?' · Natural 1 always fails.':r===6?' · Natural 6 always succeeds.':'');
+ document.getElementById('applyEventResult').disabled=false;
+});
+function applyEventEffect(key,amount){
+ if(!key||!amount)return null;
+ const d=readCharacter(),before=Number(d[key]||0),after=before+amount;
+ d[key]=String(key==='syncBond'||key==='mechShielding'?Math.max(0,after):after);
+ localStorage.setItem(KEY,JSON.stringify(d));
+ const el=document.getElementById(key);if(el)el.value=d[key];
+ updateSummary();
+ return {key,before,after:Number(d[key])};
+}
+document.getElementById('applyEventResult').addEventListener('click',()=>{
+ if(!lastEventRoll||lastEventRoll.applied)return;
+ const success=lastEventRoll.success,prefix=success?'eventSuccess':'eventFailure',key=document.getElementById(prefix+'Effect').value,amount=Number(document.getElementById(prefix+'Amount').value||0),change=applyEventEffect(key,amount);
+ lastEventRoll.applied=true;
+ const outcome=success?'Success':'Failure',changeText=change?' · '+eventStatNames[change.key]+': '+change.before+' → '+change.after:' · No sheet change';
+ const active=story.circuit&&story.circuit.title===lastEventRoll.circuit;
+ if(active){story.entries.push({type:'event',title:lastEventRoll.node,text:outcome+' · D6 '+lastEventRoll.roll+' vs '+lastEventRoll.target+changeText,date:new Date().toLocaleString()});story.events++;saveStory()}
+ else if(story.circuit){story.entries.push({type:'note',title:lastEventRoll.node,text:outcome+' · '+lastEventRoll.circuit+' · D6 '+lastEventRoll.roll+' vs '+lastEventRoll.target+changeText,date:new Date().toLocaleString()});saveStory()}
+ document.getElementById('eventResult').textContent=outcome+' applied'+changeText+(active?' · Circuit progress updated.':' · Character sheet updated.');
+ document.getElementById('applyEventResult').disabled=true;
+});
+document.getElementById('eventCheckStat').addEventListener('change',()=>{lastEventRoll=null;document.getElementById('applyEventResult').disabled=true});
 
 const ruleSearch=document.getElementById('ruleSearch'),ruleCards=[...document.querySelectorAll('.rule-card')],ruleTabs=[...document.querySelectorAll('.rule-tab')];let ruleFilter='all';
 function filterRules(){const q=ruleSearch.value.trim().toLowerCase();let shown=0;ruleCards.forEach(card=>{const matchTopic=ruleFilter==='all'||card.dataset.topic===ruleFilter,matchText=!q||card.textContent.toLowerCase().includes(q);card.hidden=!(matchTopic&&matchText);if(!card.hidden)shown++});document.getElementById('ruleEmpty').hidden=shown!==0}

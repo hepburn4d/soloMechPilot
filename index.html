@@ -205,10 +205,9 @@ document.getElementById('promptCircuit').addEventListener('change',renderPrompt)
 document.getElementById('promptNode').addEventListener('change',showPrompt);
 document.getElementById('rollPromptNode').addEventListener('click',()=>{const ns=document.getElementById('promptNode'),c=promptCurrent().circuit;ns.selectedIndex=Math.floor(Math.random()*c.nodes.length);showPrompt()});
 document.getElementById('usePromptCircuit').addEventListener('click',()=>{const x=promptCurrent();story={circuit:{roll:null,type:x.type,title:x.circuit.title,finale:x.circuit.finale,page:x.circuit.page},events:0,entries:[]};saveStory();document.getElementById('circuitResult').scrollIntoView({behavior:'smooth',block:'center'})});
-renderPrompt();
-
 let lastEventRoll=null;
-const eventStatNames={pilotPresence:'Pilot Presence',pilotBody:'Pilot Body',mechBrawn:'Mech Brawn',mechReflex:'Mech Reflex',custom:'Unmodified D6'};
+const eventStatNames={mechShielding:'Mech Shielding',syncBond:'Sync Bond',pilotPresence:'Pilot Presence',pilotBody:'Pilot Body',mechBrawn:'Mech Brawn',mechReflex:'Mech Reflex',custom:'Unmodified D6'};
+renderPrompt();
 function eventModifier(){const k=document.getElementById('eventCheckStat').value,d=readCharacter();return k==='custom'?0:Number(d[k]||0)}
 document.getElementById('rollEventCheck').addEventListener('click',()=>{
  const x=promptCurrent(),k=document.getElementById('eventCheckStat').value,target=Math.max(2,Number(document.getElementById('eventTarget').value||4)),extra=Number(document.getElementById('eventExtra').value||0),mod=eventModifier()+extra,r=die(),total=r+mod,success=r===6?true:r===1?false:total>=target;

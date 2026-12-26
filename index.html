@@ -297,7 +297,12 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="panel combat-panel" id="combatConsole">
  <h2>Combat console</h2><p class="intro">Resolve attacks, defence and disengagement. Combat is saved on this device.</p>
  <div class="group"><div class="group-head"><h3>01 · Opponent</h3><span>Enemy profile</span></div><div class="fields">
-  <div class="field full"><label for="combatEnemyName">Enemy name</label><input id="combatEnemyName" placeholder="e.g. Zenef Trooper"></div>
+  <div class="field full"><label for="combatEnemyProfile">Enemy catalogue</label><select id="combatEnemyProfile"><option value="">Choose an enemy profile…</option></select></div>
+<div class="field full"><label for="combatEnemyName">Enemy name</label><input id="combatEnemyName" placeholder="e.g. Zenef Trooper"></div>
+<div class="field full"><div id="combatEnemyDescription" class="hint">Select an enemy to load its handbook profile.</div></div>
+<div class="field"><label for="combatPlayerLevel">Pilot level</label><input id="combatPlayerLevel" type="number" min="1" max="10" value="1"></div>
+<div class="field"><label>&nbsp;</label><button type="button" class="action secondary" id="combatGenerateEncounter">Generate encounter</button></div>
+<div class="field full"><div id="combatEncounterResult" class="hint">Encounter suggestions use the handbook's Pilot-level table.</div></div>
   <div class="field"><label for="combatThreat">Threat level</label><select id="combatThreat"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
   <div class="field"><label for="combatEnemyShield">Enemy shielding</label><input id="combatEnemyShield" type="number" min="0" value="12"></div>
   <div class="field"><label for="combatRangedDamage">Ranged damage</label><input id="combatRangedDamage" type="number" min="0" value="4"></div>
@@ -374,7 +379,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.2.0</strong></footer>
+<footer class="footer"><strong>v1.3.0</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -621,6 +626,36 @@ ruleSearch.addEventListener('input',filterRules);ruleTabs.forEach(tab=>tab.addEv
 (()=>{'use strict';
 const $=id=>document.getElementById(id),store='ion-heart-combat-v1';
 const keys=['combatEnemyName','combatThreat','combatEnemyShield','combatRangedDamage','combatMeleeDamage','combatRangedCount','combatMeleeCount','combatWeaponStep'];
+const enemyCatalogue = [
+{name:'Improvised Industrial Unit',threat:1,shield:8,ranged:'None',rd:0,melee:'Steam hammer',md:4,desc:'Old mining unit with crude blunt-force weaponry.'},
+{name:'Mech Track',threat:1,shield:10,ranged:'Flechette carbine',rd:3,melee:'Light axe',md:3,desc:'Light scouting vehicle on a tank-tracked chassis.'},
+{name:'Zenef Trooper',threat:1,shield:12,ranged:'Flechette blaster',rd:4,melee:'Combat axe',md:3,desc:'Mass-produced combat unit popular with mercenaries.'},
+{name:'Zenef Ballast',threat:1,shield:14,ranged:'Plasma rifle',rd:5,melee:'Rifle butt',md:2,desc:'Heavier Zenef model built for long-range engagements.'},
+{name:'Garran Strider',threat:1,shield:10,ranged:'Twin hail-guns',rd:3,melee:'Stomping feet',md:2,desc:'Loping chicken-legged weapons platform; makes two Ranged attacks.',rangedCount:2},
+{name:'Improvised Guerilla Frame',threat:2,shield:24,ranged:'Slug pistol',rd:3,melee:'Vibro machete',md:5,desc:'Improvised custom Mech modded by experienced Pilots.'},
+{name:'Zenef Enforcer',threat:2,shield:26,ranged:'Plasma blaster',rd:4,melee:'Beam sword',md:4,desc:'Reinforced Zenef model used by mercenary lieutenants.'},
+{name:'Garran Agos',threat:2,shield:22,ranged:'Seismic repeller',rd:2,melee:'Pneumatic claws',md:2,desc:'Command variant; other enemy Mechs gain +1 damage while it fights.',aura:true},
+{name:'Arnak Grappler',threat:2,shield:26,ranged:'Dart launcher',rd:2,melee:'Rocket-powered fists',md:6,desc:'Close-quarters fighter.'},
+{name:'Enkhost Grenadier',threat:2,shield:24,ranged:'Grenade launcher',rd:6,melee:'Frantic kick',md:2,desc:'Explosives specialist.'},
+{name:'Heriot Shieldbreaker',threat:3,shield:32,ranged:'Castigation beam',rd:6,melee:'Punisher blade',md:6,desc:'Advanced and feared Heriot-class Mech.'},
+{name:'Heriot Sceptre',threat:3,shield:34,ranged:'Dominator cannon',rd:7,melee:'Dominion blades',md:7,desc:'Fearsome Heriot variant.'},
+{name:'Zenef Hunter',threat:3,shield:32,ranged:'Stalker gun',rd:6,melee:'Hunting blade',md:5,desc:'Dangerous Zenef model developed to compete with Heriots.'},
+{name:'Arnak Pugilist',threat:3,shield:36,ranged:'None',rd:0,melee:'Pummelling fists',md:10,desc:'Heavily armoured close-range Mech.'},
+{name:'Enkhost Sharpshooter',threat:3,shield:30,ranged:'Rail fusil',rd:9,melee:'Hidden blade',md:3,desc:'Exceptional sniper Mech; production is illegal under AU law.'},
+{name:'Nephilim Void Scout',threat:1,shield:12,ranged:'Dart launcher',rd:3,melee:'Synth claws',md:4,desc:'Nephilim Bio-Mech Shielding regenerates by Threat Level after each combat Step.',nephilim:true},
+{name:'Nephilim Abyssal Outrider',threat:2,shield:30,ranged:'Plasm caster',rd:4,melee:'Living-metal blades',md:4,desc:'Nephilim Bio-Mech Shielding regenerates by Threat Level after each combat Step.',nephilim:true},
+{name:'Nephilim Null Vanguard',threat:3,shield:34,ranged:'Psionic roar',rd:4,melee:'Crushing bulk',md:6,desc:'Nephilim Bio-Mech Shielding regenerates by Threat Level after each combat Step.',nephilim:true}
+];
+const encounterByLevel={1:'2 × Threat 1',2:'1 × Threat 1 + 1 × Threat 2',3:'1 × Threat 3',4:'2 × Threat 2',5:'1 × Threat 1 + 1 × Threat 3',6:'1 × Threat 2 + 1 × Threat 3'};
+function loadEnemyProfile(name){
+ const e=enemyCatalogue.find(x=>x.name===name);if(!e)return;
+ $('combatEnemyName').value=e.name;$('combatThreat').value=e.threat;$('combatEnemyShield').value=e.shield;
+ $('combatRangedDamage').value=e.rd;$('combatMeleeDamage').value=e.md;
+ $('combatRangedCount').value=e.rangedCount||e.threat;$('combatMeleeCount').value=e.threat;
+ $('combatEnemyDescription').textContent=e.desc+' Threat '+e.threat+' · Shielding '+e.shield+' · Ranged: '+e.ranged+' ('+e.rd+') · Melee: '+e.melee+' ('+e.md+').';
+ state.combatEnemyProfile=e.name;save();
+}
+
 let state={round:1,log:[],active:false};
 function num(id){return Number($(id).value)||0}
 function sheet(id){return Number(document.getElementById(id)?.value)||0}
@@ -631,6 +666,14 @@ function note(t){state.log.push(t);if(state.log.length>60)state.log.shift();save
 function rollDamage(expr,brawn=0){const m=String(expr||'0').match(/^(\d+)(?:\+D6)?$/i);return (m?Number(m[1]):0)+(String(expr).toUpperCase().includes('D6')?die():0)+brawn}
 function startCheck(){if(!state.active){state.active=true;state.round=1}}
 keys.forEach(k=>$(k).addEventListener('change',save));
+const profileSelect=$('combatEnemyProfile');
+enemyCatalogue.forEach(e=>{const o=document.createElement('option');o.value=e.name;o.textContent='T'+e.threat+' · '+e.name;profileSelect.appendChild(o)});
+profileSelect.addEventListener('change',()=>loadEnemyProfile(profileSelect.value));
+$('combatGenerateEncounter').addEventListener('click',()=>{
+ const level=Math.max(1,Math.min(10,num('combatPlayerLevel'))),table=encounterByLevel[Math.min(level,6)]||encounterByLevel[6];
+ $('combatEncounterResult').textContent='Pilot Level '+level+': '+table+'. Level 6+ uses the Level 6 encounter composition. Choose each opponent from the catalogue to load its profile.';
+});
+
 $('combatAttack').addEventListener('click',()=>{
  startCheck();const step=$('combatWeaponStep').value, ranged=step==='ranged', count=num(ranged?'combatRangedCount':'combatMeleeCount'), total=sheet('attacks');
  if(count<1){$('combatResult').textContent='Assign at least one attack to this step.';return}

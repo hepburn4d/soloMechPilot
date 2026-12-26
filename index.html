@@ -203,6 +203,12 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 /* Logbook form: give each control its own row on phones */
 #storyPlayer #storyRecordSlot{min-width:0}
 #storyPlayer .handbook-reader{margin-top:14px;border:1px solid #e8d8d5;border-radius:13px;background:#fffaf7;overflow:hidden}
+#storyPlayer .finale-panel{margin:16px 0;padding:15px;border:1px solid #e7c9c9;border-radius:16px;background:linear-gradient(145deg,#fff1e9,#f2e8f3)}
+#storyPlayer .finale-panel-title{font-size:18px;font-weight:900;color:var(--ink);margin-bottom:5px}
+#storyPlayer .finale-panel p{font-size:13px;line-height:1.5;color:#6f6874;margin:0 0 12px}
+#storyPlayer #storyFinaleReader{margin:14px 0;padding:14px;border-radius:12px;background:#fffaf7;color:#514e5b;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+#storyPlayer #storyRecordFinale{margin-top:10px}
+
 #storyPlayer .handbook-reader summary{padding:13px 14px;font-weight:850;color:var(--ink);cursor:pointer;list-style:none}
 #storyPlayer .handbook-reader summary::-webkit-details-marker{display:none}
 #storyPlayer .handbook-reader summary:after{content:'＋';float:right;color:#987985}
@@ -287,7 +293,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
  <div class="story-stage" id="storyStageScene" hidden><div class="story-kicker">THE STORY UNFOLDS</div><h3>What happens next?</h3><p>Choose a scene and read its introduction. When you're ready, decide how your Pilot and Mech respond.</p><div id="storySceneSlot"></div><button class="action primary story-next" id="storyToAction">Make your move</button></div>
  <div class="story-stage" id="storyStageAction" hidden><div class="story-kicker">YOUR DECISION</div><h3>How do you respond?</h3><p>Read the scene's instructions. If it calls for a Check, enter the stat and Target given by the handbook. Otherwise, simply decide what your Pilot and Mech do.</p><div id="storyActionSlot"></div><button class="action primary story-next" id="storyToRecord">Continue</button></div>
  <div class="story-stage" id="storyStageRecord" hidden><div class="story-kicker">YOUR JOURNEY</div><h3>Record what happened</h3><p>Capture the outcome in your logbook. Your progress is saved on this device. Complete at least three events to unlock your Circuit Finale.</p><div id="storyRecordSlot"></div><button class="action secondary story-next" id="storyNextScene">Continue journey</button></div>
- <div class="story-stage" id="storyStageComplete" hidden><div class="story-kicker">THE JOURNEY CONTINUES</div><h3>Ready for the next scene?</h3><p>Your story is saved. Choose another scene or return to your logbook.</p><button class="action primary story-next" id="storyChooseNext">Choose next scene</button><button class="action secondary story-next" id="storyViewLog">View logbook</button><button class="action secondary story-next" id="storyExit">Exit to story setup</button></div><button class="action secondary story-next" id="storyFinishCircuit" hidden>Record Finale & finish Circuit</button>
+ <div class="story-stage" id="storyStageComplete" hidden><div class="story-kicker">THE JOURNEY CONTINUES</div><h3 id="journeyHeading">Ready for the next scene?</h3><p id="journeyIntro">Your story is saved. Choose another scene or return to your logbook.</p><div id="storyFinalePanel" class="finale-panel" hidden><div class="finale-panel-title" id="storyFinaleTitle"></div><p id="storyFinaleSummary"></p><button class="action primary story-next" id="storyBeginFinale">Begin Finale</button><div id="storyFinaleReader" hidden></div><button class="action secondary story-next" id="storyRecordFinale" hidden>Record Finale outcome</button></div><button class="action primary story-next" id="storyChooseNext">Choose next scene</button><button class="action secondary story-next" id="storyViewLog">View logbook</button><button class="action secondary story-next" id="storyExit">Exit to story setup</button></div><button class="action secondary story-next" id="storyFinishCircuit" hidden>Record Finale & finish Circuit</button>
  </div>
  <div id="storyLegacy" hidden>
 <div class="group"><span class="step-label">01 · Your story begins</span><div class="group-head"><h3>A signal reaches your cockpit</h3><span>18 circuits</span></div><p class="intro">Your next journey starts with a signal, a problem, or someone in need. Roll to discover what kind of adventure awaits, or choose a story yourself. Each Circuit links several scenes together.</p>
@@ -338,7 +344,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.0.7</strong></footer>
+<footer class="footer"><strong>v1.0.8</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -435,7 +441,7 @@ If you wish to convince the people of Ciochara that you mean no harm, permanentl
 
 If you use force to take the emergency beacon from the people of Ciochara, make a Mech Brawn Check. On a 4+, you crush their primitive weaponry and leave the guards of the city cowering before you. Stride into the tented city and take the beacon. If you fail, you blunder around destroying buildings in your wake and amidst the carnage, catch a guard with a stray, heavy blow. They crumple to the ground, life leaving their fragile body in an instant. You stop, deafening silence surrounding you as you realise what you have done. The oppressive quiet is broken as wails of anguish rise and the dust settles. The people of Ciochara cower in fear as you take the beacon, and leave their home in ruins.`
 };
-function showPrompt(){const x=promptCurrent(),node=x.node,finale=finaleText[x.circuit.finale];document.getElementById('promptCard').innerHTML='<strong>'+escapeText(x.circuit.title)+' · '+escapeText(node||'Choose a node')+'</strong><p>'+escapeText(x.circuit.hook)+'</p><p><b>Selected scene:</b> '+escapeText(node)+'. Use the scene prompts and checks in the handbook while playing.</p><details class="handbook-reader"><summary>Read Finale: '+escapeText(x.circuit.finale)+'</summary><div class="handbook-reader-body">'+(finale?escapeText(finale):'The in-app reading text for this Finale is being added. The printed handbook reference is page '+x.circuit.page+'.')+'</div></details>';document.getElementById('eventResult').textContent='Ready: '+node+'. Use the scene prompts and checks as you play.';document.getElementById('applyEventResult').disabled=true;lastEventRoll=null}
+function showPrompt(){const x=promptCurrent(),node=x.node,finale=finaleText[x.circuit.finale];document.getElementById('promptCard').innerHTML='<strong>'+escapeText(x.circuit.title)+' · '+escapeText(node||'Choose a node')+'</strong><p>'+escapeText(x.circuit.hook)+'</p><p><b>Selected scene:</b> '+escapeText(node)+'. Use the scene prompts and checks in the handbook while playing.</p>';document.getElementById('eventResult').textContent='Ready: '+node+'. Use the scene prompts and checks as you play.';document.getElementById('applyEventResult').disabled=true;lastEventRoll=null}
 document.getElementById('promptType').addEventListener('change',renderPrompt);
 document.getElementById('promptCircuit').addEventListener('change',renderPrompt);
 document.getElementById('promptNode').addEventListener('change',showPrompt);
@@ -506,12 +512,16 @@ function initStoryPlayer(){
 }
 function showStoryStage(n){
  storyStage=Math.max(0,Math.min(4,n));localStorage.setItem('ion-heart-story-stage-v1',String(storyStage));
+ const unlocked=!!story.circuit&&story.events>=3&&!story.completed;
+ const panel=document.getElementById('storyFinalePanel');
+ if(panel){panel.hidden=!unlocked;document.getElementById('journeyHeading').textContent=unlocked?'Your Finale awaits.':'Ready for the next scene?';document.getElementById('journeyIntro').textContent=unlocked?'You have completed three events. The final chapter is ready when you are.':'Your story is saved. Choose another scene or return to your logbook.';document.getElementById('storyFinaleTitle').textContent=story.circuit?.finale||'Circuit Finale';document.getElementById('storyFinaleSummary').textContent='The final chapter of '+(story.circuit?.title||'your Story Circuit')+'.';document.getElementById('storyFinaleReader').hidden=true;document.getElementById('storyRecordFinale').hidden=true;document.getElementById('storyBeginFinale').hidden=false;document.getElementById('storyChooseNext').hidden=false;}
+
  stageIds.forEach((name,i)=>{document.getElementById('storyStage'+name).hidden=i!==storyStage});
  const labels=['BEGIN YOUR JOURNEY','THE SCENE','YOUR DECISION','YOUR JOURNEY','NEXT CHAPTER'];
  document.getElementById('storyStageLabel').textContent=labels[storyStage];
  document.getElementById('storyStageCount').textContent=String(storyStage+1).padStart(2,'0')+' / 05';
  document.getElementById('storyStageBar').style.width=((storyStage+1)*20)+'%';
- const finish=document.getElementById('storyFinishCircuit');if(finish)finish.hidden=story.events<3||!!story.completed;
+ const finish=document.getElementById('storyFinishCircuit');if(finish)finish.hidden=true;
 }
 document.getElementById('storyBegin').addEventListener('click',()=>{if(!story.circuit){document.getElementById('usePromptCircuit').click();}showStoryStage(1)});
 document.getElementById('storyToAction').addEventListener('click',()=>showStoryStage(2));
@@ -520,7 +530,10 @@ document.getElementById('storyNextScene').addEventListener('click',()=>showStory
 document.getElementById('storyChooseNext').addEventListener('click',()=>showStoryStage(1));
 document.getElementById('storyViewLog').addEventListener('click',()=>showStoryStage(3));
 document.getElementById('storyExit').addEventListener('click',()=>showStoryStage(0));
-document.getElementById('storyFinishCircuit').addEventListener('click',()=>{if(story.events<3)return;document.getElementById('entryType').value='finale';document.getElementById('entryTitle').value=story.circuit?.finale||'Circuit Finale';document.getElementById('entryText').focus();showStoryStage(3)});
+
+document.getElementById('storyBeginFinale').addEventListener('click',()=>{const name=story.circuit?.finale||'Circuit Finale',body=finaleText[name],reader=document.getElementById('storyFinaleReader');reader.textContent=body||'The in-app reading text for this Finale is being added. Use the printed handbook page '+(story.circuit?.page||'')+' for the full scene.';reader.hidden=false;document.getElementById('storyBeginFinale').hidden=true;document.getElementById('storyRecordFinale').hidden=false;});
+document.getElementById('storyRecordFinale').addEventListener('click',()=>{document.getElementById('entryType').value='finale';document.getElementById('entryTitle').value=story.circuit?.finale||'Circuit Finale';document.getElementById('entryText').value='';showStoryStage(3);document.getElementById('entryText').focus();});
+
 document.getElementById('rollCircuit').addEventListener('click',()=>{setTimeout(()=>showStoryStage(1),0)});
 document.getElementById('usePromptCircuit').addEventListener('click',()=>{setTimeout(()=>showStoryStage(1),0)});
 document.getElementById('rollPromptNode').addEventListener('click',()=>{showStoryStage(1)});

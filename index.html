@@ -245,6 +245,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 .combat-log p{margin:9px 0;padding-bottom:9px;border-bottom:1px solid var(--line)}
 .combat-panel .summary{margin-top:14px}
 .combat-panel .hint{padding:12px;background:#f8efec;border-radius:12px;margin-top:12px;white-space:pre-wrap}
+.progression-panel{margin-top:16px}.progression-panel .actions{display:flex;gap:9px;margin-top:12px}.progression-panel .actions .action{flex:1}.progression-panel .hint{padding:12px;background:#f8efec;border-radius:12px;margin-top:12px;white-space:pre-wrap;font-size:13px;line-height:1.5}
 </style></head>
 <body><main class="shell">
 
@@ -293,7 +294,19 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="field full"><label for="mechQuirks">Mech quirks</label><textarea id="mechQuirks" name="mechQuirks" placeholder="Record your Mech’s AI idiosyncrasies…"></textarea></div>
 </div></div>
 <div class="actions"><button type="button" class="action primary" id="exportBtn">Export</button><button type="button" class="action secondary" id="importBtn">Import</button><button type="button" class="action danger" id="resetBtn">Reset sheet</button><input id="importFile" type="file" accept="application/json" hidden></div>
-</form><div id="saveStatus" class="save-line" role="status">Saved on this device</div></div>
+</form>
+<div class="panel progression-panel" id="progression">
+<h2>Pilot progression</h2><p class="intro">Every two completed Story Circuits unlocks one level-up when you return to a settlement.</p>
+<div class="summary"><div class="stat"><b id="progressLevel">1</b><small>Level</small></div><div class="stat"><b id="progressCircuits">0</b><small>Circuits</small></div><div class="stat"><b id="progressReady">0</b><small>Level-ups ready</small></div></div>
+<div class="actions"><button type="button" class="action secondary" id="progressCircuit">Record completed Circuit</button></div>
+<div class="group"><div class="group-head"><h3>Level-up</h3><span id="progressStatus">Complete two Circuits</span></div>
+<div class="fields">
+<div class="field"><label for="levelMemory">Memory</label><select id="levelMemory"><option value="random">Roll D6</option><option value="1">Lost someone</option><option value="2">Moment of triumph</option><option value="3">Compassion under duress</option><option value="4">Something you regret</option><option value="5">Euphoric joy</option><option value="6">Formed a lasting bond</option></select></div>
+<div class="field"><label for="levelLocation">Location</label><select id="levelLocation"><option value="random">Roll D6</option><option value="1">Below an eternal, blazing sun</option><option value="2">Murmurations of stargod’s children</option><option value="3">Glittering caves of a mine-world</option><option value="4">Beneath a great void-tree</option><option value="5">Clouds above an endless sea</option><option value="6">Peak of an artificial mountain</option></select></div>
+<div class="field full"><label for="levelInternalisation">Internalisation</label><select id="levelInternalisation"><option value="random">Roll D6</option><option value="1">Value true connections</option><option value="2">Want to become better</option><option value="3">You are changed</option><option value="4">You cannot do this alone</option><option value="5">Growing beyond your design</option><option value="6">Beginning to heal</option></select></div>
+</div><div class="actions"><button type="button" class="action primary" id="applyLevelUp" disabled>Apply level-up</button></div><div id="levelUpResult" class="hint" aria-live="polite">Your first level-up becomes available after two completed Circuits.</div></div>
+<div class="group"><div class="group-head"><h3>Level-up history</h3><span>Saved locally</span></div><div id="levelUpHistory" class="combat-log">No level-ups recorded.</div></div>
+</div><div id="saveStatus" class="save-line" role="status">Saved on this device</div></div>
 <div class="panel combat-panel" id="combatConsole">
  <h2>Combat console</h2><p class="intro">Resolve attacks, defence and disengagement. Combat is saved on this device.</p>
  <div class="group"><div class="group-head"><h3>01 · Opponent</h3><span>Enemy profile</span></div><div class="fields">
@@ -382,7 +395,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.4.1</strong></footer>
+<footer class="footer"><strong>v1.5.0</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -719,5 +732,34 @@ $('combatDisengage').addEventListener('click',()=>{startCheck();const r=die(),to
 $('combatNextRound').addEventListener('click',()=>{startCheck();state.round++;state.initiative=undefined;rollInitiative();$('combatWeaponStep').value='ranged';save();$('combatResult').textContent='Round '+state.round+' · begin with the Ranged Step.'});
 $('combatReset').addEventListener('click',()=>{if(!confirm('End this combat and clear its log?'))return;state={round:1,log:[],active:false};keys.forEach(k=>{if(k==='combatThreat')$(k).value='1';else if(k==='combatEnemyShield')$(k).value='12';else if(k==='combatRangedDamage')$(k).value='4';else if(k==='combatMeleeDamage')$(k).value='3';else if(k==='combatRangedCount')$(k).value='2';else if(k==='combatMeleeCount')$(k).value='1';else $(k).value=''});$('combatWeaponStep').value='ranged';save();$('combatResult').textContent='Combat reset.'});
 try{const d=JSON.parse(localStorage.getItem(store)||'null');if(d){state={...state,...d};keys.forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]})}}catch(e){}render();
+})();
+</script><script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),key='ion-heart-progression-v1';
+const memories={1:'You lost someone…',2:'A moment of triumph…',3:'A moment of compassion under duress…',4:'You did something you regret…',5:'You experienced euphoric joy…',6:'You formed a lasting bond…'};
+const locations={1:'Below an eternal, blazing sun.',2:'Looking upon the murmurations of a stargod’s children.',3:'In the glittering caves of a mine-world.',4:'Beneath a great void-tree.',5:'Cutting through the clouds above an endless sea.',6:'Cresting the peak of an artificial mountain.'};
+const thoughts={1:'You’ve learned to value true connections when they come.',2:'You want to be better, to become more.',3:'You are changed.',4:'You know you can’t do this alone.',5:'You are growing beyond what you were made for.',6:'You are beginning to heal.'};
+let data={circuits:0,levelUps:0,history:[]};
+function rollChoice(id){const v=$(id).value;return v==='random'?Math.floor(Math.random()*6)+1:Number(v)}
+function stat(id){return Number($(id).value)||0}
+function render(){const level=Number($('level').value)||1,ready=Math.max(0,Math.floor(data.circuits/2)-data.levelUps);$('progressLevel').textContent=level;$('progressCircuits').textContent=data.circuits;$('progressReady').textContent=ready;$('progressStatus').textContent=ready?'Level-up available':'Complete '+(2-data.circuits%2)+' more Circuit(s)';$('applyLevelUp').disabled=!ready;$('levelUpHistory').innerHTML=data.history.length?data.history.slice().reverse().map(x=>'<p><b>Level '+x.level+' · '+x.memory+'</b><br>'+x.location+'<br>'+x.thought+'<br><small>'+x.effect+'</small></p>').join(''):'No level-ups recorded.'}
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+$('progressCircuit').addEventListener('click',()=>{data.circuits++;save()});
+$('applyLevelUp').addEventListener('click',()=>{
+ if(Math.floor(data.circuits/2)<=data.levelUps)return;
+ const m=rollChoice('levelMemory'),l=rollChoice('levelLocation'),t=rollChoice('levelInternalisation');let effects=[];
+ if(m===1){const q=prompt('Memory: You lost someone. Gain a Mech Quirk. Enter the new Quirk:','');if(q){$('mechQuirks').value=($('mechQuirks').value?$('mechQuirks').value+'\n':'')+q;effects.push('Mech Quirk recorded')}}
+ if(m===2){$('attacks').value=stat('attacks')+1;effects.push('+1 Attack')}
+ if([3,5,6].includes(m)){$('mechShielding').value=stat('mechShielding')+5;effects.push('+5 Mech Shielding')}
+ if(m===4)effects.push('Weapon slot +1 (maximum 3) — update equipment notes');
+ if(t===1){$('syncBond').value=stat('syncBond')+1;effects.push('Sync Bond +1')}
+ if(t===2){const choices=['pilotBody','pilotPresence'].filter(id=>stat(id)<2);if(choices.length){const id=choices.length===1?choices[0]:prompt('Internalisation: choose stat to increase by +1: 1 = Pilot Body, 2 = Pilot Presence','1')==='2'?'pilotPresence':'pilotBody';if(stat(id)<2){$(id).value=stat(id)+1;effects.push((id==='pilotBody'?'Pilot Body':'Pilot Presence')+' +1')}}else effects.push('No eligible Pilot stat below +2')}
+ if(t===3){const q=prompt('Internalisation: You are changed. Replace an existing Mech Quirk with a new one. Enter replacement Quirk:','');if(q){$('mechQuirks').value=q;effects.push('Mech Quirk replaced')}}
+ if(t===4){$('syncBond').value=stat('syncBond')+1;effects.push('Sync Bond +1')}
+ if(t===5){const choices=['mechBrawn','mechReflex'].filter(id=>stat(id)<2);if(choices.length){const id=choices.length===1?choices[0]:prompt('Choose +1 stat: 1 = Mech Brawn, 2 = Mech Reflex','1')==='2'?'mechReflex':'mechBrawn';if(stat(id)<2){$(id).value=stat(id)+1;effects.push((id==='mechBrawn'?'Mech Brawn':'Mech Reflex')+' +1')}}else effects.push('No eligible Mech stat below +2')}
+ if(t===6){const scars=$('battleScars');if(scars.value){const parts=scars.value.split('\n');parts.pop();scars.value=parts.join('\n');effects.push('Remove one Battle Scar')}else effects.push('No Battle Scar recorded to remove')}
+ $('level').value=stat('level')+1;data.levelUps++;const record={level:stat('level'),memory:memories[m],location:locations[l],thought:thoughts[t],effect:effects.join('; ')||'No additional effect'};data.history.push(record);$('levelUpResult').textContent='Level '+record.level+' · '+record.memory+' '+record.location+' '+record.thought+' Effects: '+record.effect+'.';save();
+});
+try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d)data={...data,...d}}catch(e){}render();
 })();
 </script></body></html>

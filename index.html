@@ -541,7 +541,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.25</strong></footer>
+<footer class="footer"><strong>v1.19.26</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -913,7 +913,7 @@ $('combatAddEnemy').addEventListener('click',()=>{const n=$('combatEnemyProfile'
 });
 
 $('combatAttack').addEventListener('click',()=>{
- startCheck();rollInitiative();const slot=$('combatWeaponStep').value,third=slot==='third',tc=thirdWeaponData(),ranged=third?tc.thirdWeaponType!=='melee':slot==='ranged',step=ranged?'ranged':'melee',count=num(ranged?'combatRangedCount':'combatMeleeCount'),total=sheet('attacks');if(third&&(!tc.thirdWeaponSlot||!tc.thirdWeapon)){$('combatResult').textContent='Unlock and equip a third weapon on the Pilot dashboard first.';return;}
+ startCheck();rollInitiative();const slot=$('combatWeaponStep').value,third=slot==='third',tc=thirdWeaponData(),ranged=third?tc.thirdWeaponType!=='melee':slot==='ranged',step=ranged?'ranged':'melee',count=num(ranged?'combatRangedCount':'combatMeleeCount'),total=sheet('attacks');if(third&&(!tc.thirdWeaponSlot||!tc.thirdWeapon)){$('combatResult').textContent='Unlock and equip a third weapon on the Pilot dashboard first.';return;}const rosterAtStart=state.enemies||[],targetAtStart=$('combatTarget').value,targetIndexAtStart=targetAtStart===''?0:Number(targetAtStart);if(rosterAtStart.length&&(!rosterAtStart[targetIndexAtStart]||rosterAtStart[targetIndexAtStart].shield<=0)){$('combatResult').textContent='Choose an active enemy target before attacking.';return;}
  if(state.ionEvasiveStep===step){$('combatResult').textContent='Evasive manoeuvre: no attacks this step.';state.ionEvasiveStep='';save();return;}
  if(state.ionRoundMode==='I Won’t Miss!'&&!ranged){$('combatResult').textContent='I Won’t Miss!: attacks are restricted to the Ranged Step this round.';return;}
  if(state.ionRoundMode==='Meteoric Thunderstrike!'&&ranged){$('combatResult').textContent='Meteoric Thunderstrike!: this round’s attack must be Melee.';return;}

@@ -590,7 +590,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .creation-guide-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}
 .creation-guide-actions button{min-height:42px}.creation-guide-actions span{font-size:.78rem;color:#c7d6d9;font-variant-numeric:tabular-nums}
 .creation-guide-foot{font-size:.72rem!important;margin-top:10px!important}
-.creation-guide-launch{width:100%;min-height:42px;margin:0 0 12px;border:1px solid var(--line,#ccd4d8);border-radius:12px;background:var(--surface,#fff);color:inherit;font-weight:750}
+.creation-guide-launch{width:100%;min-height:42px;margin:0 0 12px;border:1px solid #39717a;border-radius:12px;background:#203840;color:#f4f7f8;font-weight:750;letter-spacing:.01em}
 .creation-field-help{display:block;color:var(--muted,#64748b);font-size:.78rem;line-height:1.4;margin-top:5px}
 .creation-field-help strong{color:var(--text,#263238)}
 @media(max-width:380px){.creation-guide{padding:13px}.creation-guide-actions{gap:6px}.creation-guide-actions button{padding-inline:10px}}
@@ -612,7 +612,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="creation-guide-actions"><button type="button" class="action secondary" id="creationGuideBack" disabled>Back</button><span id="creationGuideCount">1 / 4</span><button type="button" class="action" id="creationGuideNext">Next</button></div>
  <p class="creation-guide-foot">You can close this guide at any time. Your choices remain on the character sheet.</p>
  </div>
- <button type="button" class="creation-guide-launch" id="creationGuideLaunch">Open character guide</button>
+ <button type="button" class="creation-guide-launch" id="creationGuideLaunch">Character guide</button>
  <div class="pilot-overview" aria-label="Pilot status overview"><div class="pilot-overview-head"><div><span class="eyebrow">PILOT STATUS</span><strong id="overviewPilotName">Unnamed Pilot</strong></div><span class="pilot-overview-level">LV <b id="overviewLevel">1</b></span></div><div class="pilot-overview-grid"><div><b id="overviewShield">40</b><small>Shielding</small></div><div><b id="overviewBond">2</b><small>Sync Bond</small></div><div><b id="overviewXp">0</b><small>Circuits</small></div><div><b id="overviewTemperament">—</b><small>Temperament</small></div></div></div>
 <div class="dashboard-tabs" role="tablist" aria-label="Pilot dashboard sections"><button class="dashboard-tab" type="button" role="tab" id="dashTabPilot" aria-controls="dashPanelPilot" aria-selected="true" data-dashboard-tab="pilot">Pilot</button><button class="dashboard-tab" type="button" role="tab" id="dashTabMech" aria-controls="dashPanelMech" aria-selected="false" data-dashboard-tab="mech">Mech</button><button class="dashboard-tab" type="button" role="tab" id="dashTabStats" aria-controls="dashPanelStats" aria-selected="false" data-dashboard-tab="stats">Stats</button><button class="dashboard-tab" type="button" role="tab" id="dashTabProgression" aria-controls="dashPanelProgression" aria-selected="false" data-dashboard-tab="progression">XP</button></div>
 <form id="sheet" autocomplete="on"><input type="hidden" id="temperamentBasePresence" name="temperamentBasePresence"><input type="hidden" id="temperamentBaseBody" name="temperamentBaseBody">
@@ -811,7 +811,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.91</strong></footer>
+<footer class="footer"><strong>v1.19.92</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

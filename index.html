@@ -564,7 +564,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.72</strong></footer>
+<footer class="footer"><strong>v1.19.73</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -666,7 +666,7 @@ function renderArchives(){
    const q=(search?.value||'').trim().toLowerCase(),kind=type?.value||'all',order=sort?.value||'newest';
    const filtered=entries.filter(e=>(kind==='all'||(e.type||'note')===kind)&&(!q||[a.title,a.type,e.title,e.text,e.type].join(' ').toLowerCase().includes(q)));
    filtered.sort((x,y)=>{const dx=Date.parse(x.date)||0,dy=Date.parse(y.date)||0;return order==='oldest'?dx-dy:dy-dx});
-   detail.innerHTML='<div class="archive-detail-head"><h4>'+escapeText(a.title||'Story Circuit')+'</h4><button class="archive-back" data-archive-back>All adventures</button></div><p class="archive-meta">'+escapeText(a.type||'Story')+' · '+escapeText(a.completedAt||'Saved')+' · '+(Number(a.events)||0)+' events'+(a.active?' · In progress':'')+'</p>'+(a.finale?'<p class="archive-meta">Finale · '+escapeText(a.finale)+'</p>':'')+'<p class="archive-meta">'+filtered.length+' matching entries</p>'+(filtered.length?filtered.map(e=>'<article class="archive-entry"><small>'+escapeText((e.type||'entry').toUpperCase())+' · '+escapeText(e.date||'')+'</small><strong>'+escapeText(e.title||'Untitled')+'</strong>'+(e.text?'<p>'+escapeText(e.text)+'</p>':'')+'</article>').join(''):'<p class="archive-empty">No entries match these filters.</p>');
+   detail.innerHTML='<div class="archive-detail-head"><h4>'+escapeText(a.title||'Story Circuit')+'</h4><button class="archive-back" data-archive-back>All adventures</button></div><p class="archive-meta">'+escapeText(a.status||(a.active?'In progress':'Completed'))+' · '+escapeText(a.type||'Story')+' · '+escapeText(a.completedAt||'Saved')+' · '+(Number(a.events)||0)+' events</p>'+(a.finale?'<p class="archive-meta">Finale · '+escapeText(a.finale)+'</p>':'')+'<p class="archive-meta">'+filtered.length+' matching entries</p>'+(filtered.length?filtered.map(e=>'<article class="archive-entry"><small>'+escapeText((e.type||'entry').toUpperCase())+' · '+escapeText(e.date||'')+'</small><strong>'+escapeText(e.title||'Untitled')+'</strong>'+(e.text?'<p>'+escapeText(e.text)+'</p>':'')+'</article>').join(''):'<p class="archive-empty">No entries match these filters.</p>');
    return;
   }
  }
@@ -677,7 +677,7 @@ function renderArchives(){
   return (!q||[a.title,a.type,a.finale,...entries.flatMap(e=>[e.title,e.text,e.type])].join(' ').toLowerCase().includes(q))&&(kind==='all'||entries.some(e=>(e.type||'note')===kind));
  }).sort((a,b)=>{const da=Date.parse(a.completedAt)||Math.max(0,...(a.entries||[]).map(e=>Date.parse(e.date)||0)),db=Date.parse(b.completedAt)||Math.max(0,...(b.entries||[]).map(e=>Date.parse(e.date)||0));return order==='oldest'?da-db:db-da});
  if(resultCount)resultCount.textContent=visible.length+' of '+records.length+' adventures';
- list.innerHTML=visible.length?visible.map(a=>'<button class="archive-card" data-archive-open="'+escapeText(a.id||a.title||'')+'"><span><strong>'+escapeText(a.title||'Story Circuit')+(a.active?' · In progress':'')+'</strong><small>'+escapeText(a.type||'Story')+' · '+(Number(a.events)||0)+' events · '+escapeText(a.completedAt||'Saved')+'</small></span><span class="archive-arrow">›</span></button>').join(''):'<p class="archive-empty">No matching adventures. Try another search or filter.</p>';
+ list.innerHTML=visible.length?visible.map(a=>'<button class="archive-card" data-archive-open="'+escapeText(a.id||a.title||'')+'"><span><strong>'+escapeText(a.title||'Story Circuit')+'</strong><small>'+escapeText(a.status||(a.active?'In progress':'Completed'))+' · '+escapeText(a.type||'Story')+' · '+(Number(a.events)||0)+' events · '+escapeText(a.completedAt||'Saved')+'</small></span><span class="archive-arrow">›</span></button>').join(''):'<p class="archive-empty">No matching adventures. Try another search or filter.</p>';
 }
 
 let selectedStoryArchive=null;

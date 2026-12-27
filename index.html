@@ -1799,7 +1799,7 @@ function render(){
  try{localStorage.setItem('ionHeartCreationGuideStep',String(current))}catch(e){}
  showTab(x.tab);
 }
-function open(){guide.hidden=false;launch.hidden=true;render();guide.scrollIntoView({behavior:'smooth',block:'start'})}
+function open(){let done=false;try{done=localStorage.getItem('ionHeartCreationGuideComplete')==='1'}catch(e){}if(done)current=0;guide.hidden=false;launch.hidden=true;render();guide.scrollIntoView({behavior:'smooth',block:'start'})}
 function close(){guide.hidden=true;launch.hidden=false}
 $('creationGuideNext').addEventListener('click',()=>{
  if(current<steps.length-1){current++;render();const target=$(steps[current].target);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});}
@@ -1809,7 +1809,8 @@ $('creationGuideBack').addEventListener('click',()=>{if(current>0){current--;ren
 $('creationGuideClose').addEventListener('click',close);
 launch.addEventListener('click',open);
 let complete=false;try{complete=localStorage.getItem('ionHeartCreationGuideComplete')==='1'}catch(e){}
-if(complete){guide.hidden=true;launch.hidden=false;}else{guide.hidden=false;launch.hidden=true;render();}
+const hasExistingCharacter=['pilotName','mechName','pilotOrigin','pilotGoal','pilotTemperament','mechOrigin','mechWeight'].some(id=>{const el=$(id);return el&&String(el.value||'').trim()!=='';});
+if(complete||hasExistingCharacter){guide.hidden=true;launch.hidden=false;}else{guide.hidden=false;launch.hidden=true;render();}
 const help={
  pilotOrigin:'Where your Pilot comes from. This gives them a place and culture in the Astral Union.',
  pilotGoal:'What drives your Pilot to travel so far from settled space. Use it as a story prompt.',

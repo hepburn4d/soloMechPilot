@@ -542,7 +542,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="group"><div class="group-head"><h3>Travelling encounter</h3><span>Handbook · pp.62–64</span></div><div class="actions"><button type="button" class="action primary" id="campRollTravel">Roll travel encounter</button></div><div class="result-box" id="campTravelResult"><strong>On the road</strong><p>Roll once between locations. A 3+ on D6 triggers an encounter.</p></div><div id="campTravelResolve" class="fields" hidden><div class="field"><label for="campTravelCheck">Check</label><select id="campTravelCheck"><option value="presence">Pilot Presence</option><option value="body">Pilot Body</option><option value="brawn">Mech Brawn</option><option value="reflex">Mech Reflex</option></select></div><div class="field"><label for="campTravelRoll">Check roll</label><button type="button" class="action secondary" id="campTravelResolveBtn">Roll check</button></div><div class="field full"><label for="campTravelNote">Decision / outcome</label><textarea id="campTravelNote" placeholder="Record your choice or what happened…"></textarea></div><div class="field full"><button type="button" class="action primary" id="campTravelRecordBtn">Resolve & add to Logbook</button></div></div></div>
 <div class="group"><div class="group-head"><h3>Travelling encounter</h3><span>Quick record</span></div><div class="fields"><div class="field"><label for="campEncounterType">Encounter type</label><select id="campEncounterType"><option>Peaceful</option><option>Protective</option><option>Dangerous</option></select></div><div class="field"><label for="campEncounterName">Encounter name</label><input id="campEncounterName" placeholder="Encounter title"></div><div class="field full"><label for="campEncounterOutcome">Outcome / journal note</label><textarea id="campEncounterOutcome" placeholder="What did you discover?"></textarea></div></div><div class="actions"><button class="action primary" id="campRecordEncounter">Add to Logbook</button></div></div>
 <div class="group campaign-history-group"><div class="group-head"><h3>Journey timeline</h3><span id="campTimelineCount">0 records</span></div><div id="campTimeline" class="campaign-timeline"><div class="campaign-timeline-empty">Your journey will appear here as you travel and explore.</div></div></div>
-<div class="group"><div class="group-head"><h3>Campaign backup</h3><span>All local data</span></div><p class="intro">Export or restore Pilot, Story, progression, combat, daily resources and campaign records together.</p><div class="actions"><button class="action primary" id="campExport">Export campaign</button><button class="action secondary" id="campImport">Restore campaign</button><input id="campImportFile" type="file" accept="application/json" hidden></div><div class="hint" id="campBackupStatus">Your existing local data is not changed until a valid backup is selected.</div></div><div class="group" id="saveAuditPanel"><div class="group-head"><h3>Save &amp; load health</h3><span id="saveAuditSummary">Not checked</span></div><div class="actions"><button type="button" class="action secondary" id="runSaveAudit">Run save audit</button></div><div class="save-audit-list" id="saveAuditResults" aria-live="polite">Check local records and storage access before moving devices.</div></div>
+<div class="group"><div class="group-head"><h3>Campaign backup</h3><span>All local data</span></div><p class="intro">Export or restore Pilot, Story, progression, combat, daily resources and campaign records together.</p><div class="actions"><button class="action primary" id="campExport">Export campaign</button><button class="action secondary" id="campImport">Restore campaign</button><button class="action secondary" id="campRecoveryTest">Test recovery</button><input id="campImportFile" type="file" accept="application/json" hidden></div><div class="hint" id="campBackupStatus">Your existing local data is not changed until a valid backup is selected.</div></div><div class="group" id="saveAuditPanel"><div class="group-head"><h3>Save &amp; load health</h3><span id="saveAuditSummary">Not checked</span></div><div class="actions"><button type="button" class="action secondary" id="runSaveAudit">Run save audit</button></div><div class="save-audit-list" id="saveAuditResults" aria-live="polite">Check local records and storage access before moving devices.</div></div>
 </div>
 <div class="panel" style="margin-top:14px"><h2>Master roadmap</h2><p class="intro">Tick off capabilities as they are implemented and verified. Progress is saved on this device.</p><div class="summary" style="grid-template-columns:1fr 1fr"><div class="stat"><b id="roadmapDone">0</b><small>Complete</small></div><div class="stat"><b id="roadmapTotal">0</b><small>Total</small></div></div><div class="progress-track"><span id="roadmapBar"></span></div><div id="roadmapList"></div></div>
 </section>
@@ -564,7 +564,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.75</strong></footer>
+<footer class="footer"><strong>v1.19.76</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1204,6 +1204,35 @@ function validateCampaignBackup(x){
 }
 $('campExport').addEventListener('click',()=>{try{const storage=campaignStorageSnapshot(),story=campaignStorySummary(storage),all={format:'ION-HEART-CAMPAIGN',version:1,exportedAt:new Date().toISOString(),storage},json=JSON.stringify(all,null,2),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ion-heart-campaign-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('campBackupStatus').textContent='Backup ready · '+Object.keys(storage).length+' records · '+story.active+' active / '+story.archived+' archived Circuits · '+story.entries+' logbook entries · '+(blob.size/1024).toFixed(1)+' KB.'}catch(err){$('campBackupStatus').textContent='Backup failed. Check saved data and available device storage.'}});
 $('campImport').addEventListener('click',()=>$('campImportFile').click());
+function replaceCampaignStorage(target,incoming){
+ const previous={};for(let i=0;i<target.length;i++){const k=target.key(i);if(k&&k.startsWith('ion-heart-'))previous[k]=target.getItem(k)}
+ try{
+  Object.keys(previous).forEach(k=>target.removeItem(k));
+  Object.entries(incoming).forEach(([k,v])=>target.setItem(k,v));
+  return {ok:true,recovered:false};
+ }catch(writeError){
+  try{
+   const partial=[];for(let i=0;i<target.length;i++){const k=target.key(i);if(k&&k.startsWith('ion-heart-'))partial.push(k)}
+   partial.forEach(k=>target.removeItem(k));
+   Object.entries(previous).forEach(([k,v])=>target.setItem(k,v));
+   return {ok:false,recovered:true,error:writeError};
+  }catch(rollbackError){return {ok:false,recovered:false,error:rollbackError}}
+ }
+}
+function campaignRecoverySelfTest(){
+ const makeStore=(seed,failKey)=>{const data=new Map(Object.entries(seed));let shouldFail=!!failKey;return {get length(){return data.size},key(i){return [...data.keys()][i]??null},getItem(k){return data.has(k)?data.get(k):null},removeItem(k){data.delete(k)},setItem(k,v){if(shouldFail&&k===failKey){shouldFail=false;throw Error('Simulated quota exceeded')}data.set(k,String(v))},snapshot(){return Object.fromEntries([...data].filter(([k])=>k.startsWith('ion-heart-')))}}};
+ const original={'ion-heart-character-v1':'pilot-before','ion-heart-story-v1':'story-before','unrelated-setting':'keep'};
+ const incoming={'ion-heart-character-v1':'pilot-after','ion-heart-new-v1':'new-record'};
+ const simulated=makeStore(original,'ion-heart-new-v1'),result=replaceCampaignStorage(simulated,incoming),restored=simulated.snapshot();
+ const rollbackPassed=!result.ok&&result.recovered&&restored['ion-heart-character-v1']==='pilot-before'&&restored['ion-heart-story-v1']==='story-before'&&!('ion-heart-new-v1'in restored);
+ const successStore=makeStore(original),success=replaceCampaignStorage(successStore,incoming),successState=successStore.snapshot();
+ const successPassed=success.ok&&successState['ion-heart-character-v1']==='pilot-after'&&successState['ion-heart-new-v1']==='new-record'&&!('ion-heart-story-v1'in successState);
+ let invalidRejected=false;try{validateCampaignBackup({format:'ION-HEART-CAMPAIGN',version:1,storage:{'ion-heart-character-v1':'{}','ion-heart-story-v1':JSON.stringify({entries:[],archives:[{entries:{}}]})}})}catch(e){invalidRejected=true}
+ let validAccepted=false;try{validateCampaignBackup({format:'ION-HEART-CAMPAIGN',version:1,storage:{'ion-heart-character-v1':'{}','ion-heart-story-v1':JSON.stringify({circuit:null,entries:[],archives:[]})}});validAccepted=true}catch(e){}
+ return {rollbackPassed,successPassed,invalidRejected,validAccepted,passed:[rollbackPassed,successPassed,invalidRejected,validAccepted].filter(Boolean).length,total:4};
+}
+$('campRecoveryTest').addEventListener('click',()=>{const r=campaignRecoverySelfTest();$('campBackupStatus').textContent=r.passed===r.total?'Recovery test passed · '+r.passed+'/'+r.total+' checks · no campaign data changed.':'Recovery test · '+r.passed+'/'+r.total+' checks passed. No campaign data changed.'});
+
 function runSaveAudit(){
  const root=$('saveAuditResults'),summary=$('saveAuditSummary');if(!root||!summary)return;
  const checks=[
@@ -1235,17 +1264,10 @@ $('campImportFile').addEventListener('change',async e=>{const file=e.target.file
  if(file.size>10*1024*1024)throw Error('Backup is larger than the 10 MB safety limit.');
  const x=JSON.parse(await file.text()),info=validateCampaignBackup(x),date=x.exportedAt&& !Number.isNaN(Date.parse(x.exportedAt))?new Date(x.exportedAt).toLocaleString():'Unknown date',storyInfo=info.story.active+' active / '+info.story.archived+' archived Circuits · '+info.story.entries+' logbook entries';
  if(!confirm('Restore '+info.count+' campaign records ('+(info.bytes/1024).toFixed(1)+' KB) from '+date+'?\n'+storyInfo+'\n\nAll current ION Heart data on this device will be replaced. Export a backup of this device first if you may need to undo this.'))return;
- const previous=campaignStorageSnapshot();
- try{
-  Object.keys(previous).forEach(k=>localStorage.removeItem(k));
-  Object.entries(x.storage).forEach(([k,v])=>localStorage.setItem(k,v));
-  status.textContent='Campaign restored · '+info.count+' records · '+storyInfo+'. Reloading…';
-  location.reload();
- }catch(writeError){
-  Object.keys(localStorage).filter(k=>k.startsWith('ion-heart-')).forEach(k=>localStorage.removeItem(k));
-  Object.entries(previous).forEach(([k,v])=>localStorage.setItem(k,v));
-  throw Error('Restore could not be completed. Your previous campaign has been recovered.');
- }
+ const applied=replaceCampaignStorage(localStorage,x.storage);
+ if(!applied.ok){if(applied.recovered)throw Error('Restore could not be completed. Your previous campaign has been recovered.');throw Error('Restore failed and automatic recovery could not be confirmed. Do not close this page; export any remaining data if possible.')}
+ status.textContent='Campaign restored · '+info.count+' records · '+storyInfo+'. Reloading…';
+ location.reload();
  }catch(err){status.textContent=err.message==='Restore could not be completed. Your previous campaign has been recovered.'?err.message:'Restore stopped · '+(err.message||'Invalid or unreadable backup') }finally{e.target.value=''}});
 
 

@@ -579,6 +579,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .creation-guide{background:linear-gradient(145deg,#102b32,#17242d);color:#f4f7f8;border:1px solid #39717a;border-radius:18px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px #0002}
 .creation-guide[hidden],.creation-guide-launch[hidden]{display:none!important}
 .creation-guide-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.creation-guide-top>div:first-child{flex:1;min-width:0}
+.creation-guide-tools{display:flex;gap:7px;align-items:flex-start;flex:0 0 auto}
+.creation-guide-minimise{width:40px;min-width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:1.25rem;line-height:1}
 .creation-guide h2{font-size:1.2rem;margin:4px 0}.creation-guide p{margin:5px 0;color:#c7d6d9;font-size:.88rem;line-height:1.45}
 .creation-guide .eyebrow{color:#8fd0c9;font-size:.68rem;letter-spacing:.12em;font-weight:800}
 .creation-guide-reopen{border:1px solid #648087;background:#203840;color:#fff;border-radius:10px;min-width:40px;min-height:40px;font-size:1.35rem}
@@ -592,20 +595,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .creation-guide-foot{font-size:.72rem!important;margin-top:10px!important}
 .creation-guide-launch{width:100%;min-height:42px;margin:0 0 12px;border:1px solid #39717a;border-radius:12px;background:#203840;color:#f4f7f8;font-weight:750;letter-spacing:.01em}
 .creation-field-help{display:block;color:var(--muted,#64748b);font-size:.78rem;line-height:1.4;margin-top:5px}
+.creation-field-help[hidden]{display:none!important}
  .creation-field-help strong{color:var(--text,#263238)}
-.creation-guide-toolbar{display:flex;gap:8px;align-items:stretch;margin:0 0 12px}
-.creation-guide-toolbar .creation-guide-launch{flex:1;margin:0}
-.guidance-toggle{min-height:42px;padding:8px 12px;border:1px solid var(--border,#cbd5e1);border-radius:12px;background:var(--surface,#fff);color:var(--text,#263238);font-weight:700;white-space:nowrap}
-.creation-guide-tools{display:flex;gap:7px;align-items:flex-start}
-.creation-guide-minimise{min-height:40px;padding:7px 10px;border:1px solid #648087;border-radius:10px;background:#203840;color:#fff;font-size:.78rem}
-.creation-guide.is-floating{position:fixed;z-index:1000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100vw - 24px));max-height:min(44vh,390px);overflow:auto;margin:0;box-shadow:0 12px 38px #0005}
+.guidance-settings{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 8px;padding:12px 14px;border-top:1px solid var(--border,#cbd5e1);color:var(--muted,#64748b);font-size:.82rem}
+.guidance-toggle{min-height:36px;min-width:58px;padding:6px 12px;border:1px solid var(--border,#cbd5e1);border-radius:10px;background:var(--surface,#fff);color:var(--text,#263238);font-weight:700;white-space:nowrap}
+.creation-guide.is-floating{position:fixed;z-index:1000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100vw - 24px));max-height:min(30vh,270px);overflow:auto;margin:0;box-shadow:0 12px 38px #0005}
 #character.guide-active{padding-bottom:calc(46vh + 24px)}
 .creation-guide.is-minimised{max-height:none;padding:10px 13px}
 .creation-guide.is-minimised .creation-guide-progress,.creation-guide.is-minimised .creation-guide-step,.creation-guide.is-minimised .creation-guide-actions,.creation-guide.is-minimised .creation-guide-foot,.creation-guide.is-minimised #creationGuideIntro{display:none}
 .creation-guide.is-minimised .creation-guide-top{align-items:center}
 .creation-guide.is-minimised h2{font-size:.98rem;margin:0}
 .creation-guide.is-minimised .eyebrow{display:none}
-@media(max-width:480px){.creation-guide.is-floating{width:calc(100vw - 16px);bottom:calc(8px + env(safe-area-inset-bottom));max-height:42vh;padding:12px}.creation-guide-toolbar{gap:6px}.guidance-toggle{padding-inline:9px;font-size:.78rem}#character.guide-active{padding-bottom:44vh}}
+@media(max-width:480px){.creation-guide.is-floating{width:calc(100vw - 16px);bottom:calc(8px + env(safe-area-inset-bottom));max-height:30vh;padding:12px}.guidance-toggle{padding-inline:12px;font-size:.78rem}#character.guide-active{padding-bottom:32vh}}
 @media(max-width:380px){.creation-guide{padding:13px}.creation-guide-actions{gap:6px}.creation-guide-actions button{padding-inline:10px}}
 </style>
 </head>
@@ -619,13 +620,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button class="tile" data-view="campaign"><span class="tile-copy"><strong>Mission Control</strong><small>World &amp; logbook</small></span><span class="arrow" aria-hidden="true">›</span></button>
 <button class="tile" data-view="rules"><span class="tile-copy"><strong>Field manual</strong><small>Rules &amp; reference</small></span><span class="arrow" aria-hidden="true">›</span></button></nav></section>
 <section id="character" class="view"><div class="panel"><div class="creation-guide" id="creationGuide" aria-labelledby="creationGuideTitle">
- <div class="creation-guide-top"><div><span class="eyebrow">FIRST-TIME SETUP</span><h2 id="creationGuideTitle">Create your Pilot &amp; Mech</h2><p id="creationGuideIntro">We’ll guide you through the choices. You can change them later.</p></div><div class="creation-guide-tools"><button type="button" class="creation-guide-minimise" id="creationGuideMinimise" aria-expanded="true">Minimise</button><button type="button" class="creation-guide-reopen" id="creationGuideClose" aria-label="Close guide">×</button></div></div>
+ <div class="creation-guide-top"><div><span class="eyebrow">FIRST-TIME SETUP</span><h2 id="creationGuideTitle">Create your Pilot &amp; Mech</h2><p id="creationGuideIntro">We’ll guide you through the choices. You can change them later.</p></div><div class="creation-guide-tools"><button type="button" class="creation-guide-minimise" id="creationGuideMinimise" aria-label="Minimise guide" title="Minimise guide" aria-expanded="true">−</button><button type="button" class="creation-guide-reopen" id="creationGuideClose" aria-label="Close guide">×</button></div></div>
  <div class="creation-guide-progress" aria-label="Creation progress"><span id="creationGuideProgress" style="width:25%"></span></div>
  <div class="creation-guide-step" id="creationGuideStep" aria-live="polite"></div>
  <div class="creation-guide-actions"><button type="button" class="action secondary" id="creationGuideBack" disabled>Back</button><span id="creationGuideCount">1 / 4</span><button type="button" class="action" id="creationGuideNext">Next</button></div>
  <p class="creation-guide-foot">You can close this guide at any time. Your choices remain on the character sheet.</p>
  </div>
- <div class="creation-guide-toolbar"><button type="button" class="creation-guide-launch" id="creationGuideLaunch">Character guide</button><button type="button" class="guidance-toggle" id="guidanceToggle" aria-pressed="true">Guidance: On</button></div>
+ <button type="button" class="creation-guide-launch" id="creationGuideLaunch">Character guide</button>
  <div class="pilot-overview" aria-label="Pilot status overview"><div class="pilot-overview-head"><div><span class="eyebrow">PILOT STATUS</span><strong id="overviewPilotName">Unnamed Pilot</strong></div><span class="pilot-overview-level">LV <b id="overviewLevel">1</b></span></div><div class="pilot-overview-grid"><div><b id="overviewShield">40</b><small>Shielding</small></div><div><b id="overviewBond">2</b><small>Sync Bond</small></div><div><b id="overviewXp">0</b><small>Circuits</small></div><div><b id="overviewTemperament">—</b><small>Temperament</small></div></div></div>
 <div class="dashboard-tabs" role="tablist" aria-label="Pilot dashboard sections"><button class="dashboard-tab" type="button" role="tab" id="dashTabPilot" aria-controls="dashPanelPilot" aria-selected="true" data-dashboard-tab="pilot">Pilot</button><button class="dashboard-tab" type="button" role="tab" id="dashTabMech" aria-controls="dashPanelMech" aria-selected="false" data-dashboard-tab="mech">Mech</button><button class="dashboard-tab" type="button" role="tab" id="dashTabStats" aria-controls="dashPanelStats" aria-selected="false" data-dashboard-tab="stats">Stats</button><button class="dashboard-tab" type="button" role="tab" id="dashTabProgression" aria-controls="dashPanelProgression" aria-selected="false" data-dashboard-tab="progression">XP</button></div>
 <form id="sheet" autocomplete="on"><input type="hidden" id="temperamentBasePresence" name="temperamentBasePresence"><input type="hidden" id="temperamentBaseBody" name="temperamentBaseBody">
@@ -670,6 +671,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="field"><label for="mechReflex">Mech Reflex</label><input id="mechReflex" name="mechReflex" type="number" value="0"></div>
 </div><div class="stat-note">Starting values follow the handbook. You can edit stats later for level-ups and campaign changes.</div><div class="summary" aria-live="polite"><div class="stat"><b id="sumPresence">0</b><small>Presence</small></div><div class="stat"><b id="sumBody">0</b><small>Body</small></div><div class="stat"><b id="sumBrawn">0</b><small>Brawn</small></div><div class="stat"><b id="sumReflex">0</b><small>Reflex</small></div></div></div>
 </div></form>
+<div class="guidance-settings"><span>Field explanations</span><button type="button" class="guidance-toggle" id="guidanceToggle" aria-pressed="true">On</button></div>
 <div class="dashboard-tab-panel" id="dashPanelProgression" role="tabpanel" aria-labelledby="dashTabProgression" hidden><div class="progression-panel" id="progression">
 
 <div class="summary"><div class="stat"><b id="progressLevel">1</b><small>Level</small></div><div class="stat"><b id="progressCircuits">0</b><small>Circuits</small></div><div class="stat"><b id="progressReady">0</b><small>Level-ups ready</small></div></div>
@@ -824,7 +826,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.93</strong></footer>
+<footer class="footer"><strong>v1.19.94</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1801,13 +1803,13 @@ function setFieldGuidance(show){
 }
 let showFieldGuidance=true;try{showFieldGuidance=localStorage.getItem(HINT_KEY)!=='0'}catch(e){}
 if(guidanceToggle)guidanceToggle.addEventListener('click',()=>{showFieldGuidance=!showFieldGuidance;setFieldGuidance(showFieldGuidance)});
-function setMinimised(value){guide.classList.toggle('is-minimised',value);if(minimise){minimise.textContent=value?'Expand':'Minimise';minimise.setAttribute('aria-expanded',String(!value));}}
+function setMinimised(value){guide.classList.toggle('is-minimised',value);if(minimise){minimise.textContent=value?'+':'−';minimise.title=value?'Expand guide':'Minimise guide';minimise.setAttribute('aria-label',minimise.title);minimise.setAttribute('aria-expanded',String(!value));}}
 if(minimise)minimise.addEventListener('click',()=>setMinimised(!guide.classList.contains('is-minimised')));
 const steps=[
- {title:'01 · Your Pilot',copy:'Choose your Pilot’s origin, goal and temperament. These define their background, motivation and personality.',tip:'Pilot name and appearance are optional flavour. Temperament also grants a gameplay benefit, which the app applies for you.',tab:'pilot',target:'pilotOrigin'},
- {title:'02 · Your Mech',copy:'Choose how your Pilot came to own the Mech, its civilian specialisation and its weight class.',tip:'Weight class sets starting Shielding, Brawn and Reflex. Light favours speed, Heavy favours durability, and Medium balances both.',tab:'mech',target:'mechWeight'},
- {title:'03 · Weapons & systems',copy:'Choose a ranged weapon, a melee weapon and an auxiliary system. Each has its own combat rule.',tip:'Weapon damage and special rules are shown when selected. The third weapon slot is a later level-up reward — leave it alone for now.',tab:'mech',target:'rangedWeapon'},
- {title:'04 · Review your stats',copy:'Your starting stats are calculated from your Pilot temperament and Mech weight class. Check the results before heading out.',tip:'Do not manually change stats during initial creation. Level-ups, damage and campaign events will change them later. Sync Bond and Attacks are starting values too.',tab:'stats',target:'sumPresence'}
+ {title:'01 · Your Pilot',copy:'Choose an origin, goal and temperament.',tip:'Name and appearance are optional. Temperament adds a starting benefit.',tab:'pilot',target:'pilotOrigin'},
+ {title:'02 · Your Mech',copy:'Choose its origin, specialisation and weight.',tip:'Weight sets starting Shielding, Brawn and Reflex.',tab:'mech',target:'mechWeight'},
+ {title:'03 · Weapons & systems',copy:'Choose ranged, melee and auxiliary equipment.',tip:'The third weapon slot unlocks at a later level-up.',tab:'mech',target:'rangedWeapon'},
+ {title:'04 · Review your stats',copy:'Check your calculated starting values.',tip:'Leave stats unchanged during setup. Sync Bond and Attacks are calculated too.',tab:'stats',target:'sumPresence'}
 ];
 let current=0;
 try{const saved=Number(localStorage.getItem('ionHeartCreationGuideStep'));if(Number.isInteger(saved)&&saved>=0&&saved<steps.length)current=saved}catch(e){}

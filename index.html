@@ -354,6 +354,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #storyPlayer #storyStageSetup .field select:focus{outline:3px solid #c18ba533;border-color:#b77f96}
 #storyPlayer #storyStageSetup .field.full{grid-column:1/-1}
 @media(max-width:480px){#storyPlayer #storyStageSetup .fields{grid-template-columns:minmax(0,1fr)}#storyPlayer #storyStageSetup .field select{font-size:16px;min-height:56px}}
+#combat #combatAftermathPanel{margin-top:14px;border:1px solid #8ca99b55;background:#ffffff08}#combat #aftermathChoiceField{margin-top:12px}#combat #aftermathChoiceField[hidden]{display:none!important}#combat #aftermathResult{margin-top:10px;line-height:1.5}#combat #resolveBattleScar:disabled{opacity:.45}
 </style></head>
 <body><main class="shell">
 
@@ -460,6 +461,11 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
  <div class="summary"><div class="stat"><b id="combatMyShield">—</b><small>Your Shielding</small></div><div class="stat"><b id="combatTheirShield">12</b><small>Enemy Shielding</small></div><div class="stat"><b id="combatRoundStat">1</b><small>Round</small></div></div>
  <div id="combatResult" class="hint" aria-live="polite">Set the enemy profile, then resolve each combat step.</div>
  </div><div class="combat-stage" data-stage-panel="log"><div id="combatLog" class="combat-log" aria-live="polite"></div>
+ <div class="group" id="combatAftermathPanel"><div class="group-head"><h3>Aftermath</h3><span id="aftermathStatus">Awaiting outcome</span></div>
+ <div class="hint" id="aftermathRule">At 0 Shielding, the Mech is Disabled and takes one Battle Scar. Resolve it here.</div>
+ <div class="field full" id="aftermathChoiceField"><label for="aftermathChoice">Not Dead Yet · choose the loss</label><select id="aftermathChoice"><option value="quirk">Lose one Mech Quirk</option><option value="sync">Lose 1 Synchronisation level</option></select></div>
+ <div class="actions"><button type="button" class="action primary" id="resolveBattleScar" disabled>Roll Battle Scar</button><button type="button" class="action secondary" id="recordCombatAftermath">Record aftermath</button></div>
+ <div class="hint" id="aftermathResult" aria-live="polite">Combat notes are saved in the combat log.</div></div>
  <div class="actions"><button type="button" class="action danger" id="combatReset">End / reset combat</button></div></div>
 </div></section>
 <section id="story" class="view"><div class="panel story-player-panel"><h2>Story</h2>
@@ -556,7 +562,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.57</strong></footer>
+<footer class="footer"><strong>v1.19.58</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1368,4 +1374,42 @@ $('campTravelRecordBtn').addEventListener('click',()=>{
 });
 document.addEventListener('ion-heart-campaign-updated',()=>{try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}render()});load();render();if(data.pendingTrade){tradingStock=data.pendingTrade;attachTradeControls()}
 })();
-</script></body></html>
+</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),CHAR='ion-heart-character-v1',CAM='ion-heart-campaign-v1',AFTER='ion-heart-combat-aftermath-v1';
+const scars={1:'Not Dead Yet',2:'Ocular Misalignment',3:'Ocular Misalignment',4:'Countermeasure Failure',5:'Countermeasure Failure',6:'Core Hardening'};
+let resolved=false,recorded=false;
+function read(){try{return JSON.parse(localStorage.getItem(CHAR)||'{}')}catch(e){return {}}}
+function write(c){localStorage.setItem(CHAR,JSON.stringify(c));['mechShielding','battleScars','mechQuirks','syncBond'].forEach(id=>{const el=$(id);if(el&&c[id]!==undefined)el.value=c[id]});document.dispatchEvent(new Event('ion-heart-character-updated'))}
+function scarLines(c){return String(c.battleScars||'').split(/\n|;/).map(x=>x.trim()).filter(Boolean)}
+function cap(c){const base=({Light:34,Medium:40,Heavy:46}[c.mechWeight]||40)+(c.pilotTemperament==='Reflective'?3:0);const reductions=scarLines(c).filter(x=>/Countermeasure Failure|Core Hardening/.test(x)).length;return Math.max(0,base-5*reductions)}
+function disabled(){return Number($('mechShielding')?.value||0)<=0}
+function refresh(){const panel=$('combatAftermathPanel');if(!panel)return;const can=disabled();$('resolveBattleScar').disabled=!can||resolved;$('aftermathStatus').textContent=resolved?'Scar recorded':can?'Mech Disabled':'Awaiting outcome';$('aftermathChoiceField').hidden=false;if(!can&&!resolved)$('aftermathResult').textContent='Combat notes are saved in the combat log.'}
+$('resolveBattleScar').addEventListener('click',()=>{
+ if(!disabled()||resolved)return;
+ const roll=Math.floor(Math.random()*6)+1,name=scars[roll],c=read();let effect='';
+ if(roll===1){if($('aftermathChoice').value==='sync'){c.syncBond=String(Math.max(0,Number(c.syncBond||0)-1));effect='Synchronisation level −1.'}else{const q=String(c.mechQuirks||'').split(/\n|;/).map(x=>x.trim()).filter(Boolean);if(q.length){const lost=q.pop();c.mechQuirks=q.join('\n');effect='Mech Quirk lost: '+lost+'.'}else{c.syncBond=String(Math.max(0,Number(c.syncBond||0)-1));effect='No Mech Quirk was recorded; Synchronisation level −1 instead.'}}}
+ if(roll===2||roll===3)effect='Apply −1 to hit to one attack die per combat round (choose before rolling).';
+ if(roll===4||roll===5){effect='Maximum Mech Shielding −5.';c.mechShielding='0'}
+ if(roll===6){effect='Maximum Mech Shielding −5; gain the Revenger Mech Quirk.';const q=String(c.mechQuirks||'').split(/\n|;/).map(x=>x.trim()).filter(Boolean);if(!q.some(x=>x.toLowerCase()==='revenger'))q.push('Revenger');c.mechQuirks=q.join('\n');}
+ const line=name+' — '+effect;c.battleScars=[...scarLines(c),line].join('\n');write(c);resolved=true;
+ $('aftermathResult').textContent='D6 '+roll+' · '+name+'. '+effect;
+ $('aftermathStatus').textContent='Scar recorded';$('resolveBattleScar').disabled=true;
+ $('combatResult').textContent='Disabled · '+name+' recorded. Mech cannot fight until repaired.';
+});
+$('recordCombatAftermath').addEventListener('click',()=>{
+ if(recorded)return;
+ const c=read(),shield=Number(c.mechShielding||0),log=Array.isArray((()=>{try{return JSON.parse(localStorage.getItem('ion-heart-combat-v1')||'{}').log||[]}catch(e){return []}})())?JSON.parse(localStorage.getItem('ion-heart-combat-v1')||'{}').log||[]:[];
+ const entry={id:'combat-'+Date.now(),date:new Date().toISOString(),title:'Combat aftermath',shielding:shield,disabled:shield<=0,scar:resolved?String(c.battleScars||'').split(/\n/).slice(-1)[0]:'',log:log.slice(-30)};
+ let history=[];try{history=JSON.parse(localStorage.getItem(AFTER)||'[]')}catch(e){}history.push(entry);localStorage.setItem(AFTER,JSON.stringify(history));
+ let campaign={};try{campaign=JSON.parse(localStorage.getItem(CAM)||'{}')}catch(e){}
+ campaign.timeline=Array.isArray(campaign.timeline)?campaign.timeline:[];
+ campaign.timeline.push({type:'combat',title:'Combat aftermath',date:entry.date,text:'Mech Shielding '+shield+(entry.disabled?' · Disabled':'')+(entry.scar?' · '+entry.scar:'')});
+ localStorage.setItem(CAM,JSON.stringify(campaign));
+ $('aftermathResult').textContent='Aftermath saved to this campaign.';recorded=true;
+});
+const observer=new MutationObserver(refresh);const shield=$('combatMyShield');if(shield)observer.observe(shield,{childList:true,characterData:true,subtree:true});refresh();
+})();
+</script>
+</body></html>

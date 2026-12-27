@@ -359,7 +359,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #combat #combatAftermathPanel{margin-top:14px;border:1px solid #8ca99b55;background:#ffffff08}#combat #aftermathChoiceField{margin-top:12px}#combat #aftermathChoiceField[hidden]{display:none!important}#combat #aftermathResult{margin-top:10px;line-height:1.5}#combat #resolveBattleScar:disabled{opacity:.45}
 #campaign #journeyPlanner .fields{margin-top:10px}#campaign #journeyPlanner .hint{margin-top:10px}
 
-/* v1.19.84 — Combat: high-alert tactical console */
+/* v1.19.85 — Combat: high-alert tactical console */
 #combat{--combat-red:#ff4b43;--combat-red-dark:#8e2427;--combat-amber:#ffc247;--combat-steel:#252a2d;--combat-panel:#171b1e;--combat-edge:#596166;--combat-text:#f4eee4}
 #combat .combat-console{position:relative;overflow:hidden;margin-top:0;padding:0 16px 18px;background:radial-gradient(ellipse at 92% 0%,#7e24252b,transparent 38%),linear-gradient(160deg,#252a2d 0%,#171b1e 65%,#202326 100%);border:1px solid #60676b;border-radius:16px;color:var(--combat-text);box-shadow:0 12px 30px #120f0f30,inset 0 1px #ffffff12}
 #combat .combat-hazard-band{height:10px;margin:0 -16px 13px;background:repeating-linear-gradient( -55deg,#111416 0 10px,#111416 10px 15px,#f4bd36 15px 23px,#f4bd36 23px 28px);border-bottom:1px solid #f4bd3670;box-shadow:0 2px 8px #0008}
@@ -404,6 +404,37 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #combat .combat-stage[data-stage-panel="log"] .action.danger{margin-top:8px}
 #combat .combat-tab:focus-visible,#combat .action:focus-visible{outline:3px solid #ffd16c!important;outline-offset:3px}
 @media(max-width:420px){#combat .combat-console{padding-left:12px;padding-right:12px}#combat .combat-hazard-band{margin-left:-12px;margin-right:-12px}#combat .combat-console>h2{font-size:22px}#combat .combat-tab{font-size:10px;letter-spacing:.03em}#combat .combat-stage .actions .action{min-width:0;padding:9px 7px}}
+
+
+/* v1.19.85 — Campaign Mission Control information architecture */
+#campaign .panel:first-child{padding-top:15px}
+#campaign .mission-control-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;color:#8f7ca3;font-size:9px;font-weight:950;letter-spacing:.14em}
+#campaign .mission-control-heading span:last-child{color:#648c83}
+#campaign .panel:first-child>h2{font-size:25px;letter-spacing:-.025em;margin:0}
+#campaign .panel:first-child>.intro{font-size:12px;margin:5px 0 12px;line-height:1.45}
+#campaign .campaign-location-card{margin:10px 0 12px;padding:14px;border-radius:14px;background:radial-gradient(ellipse at 100% 0%,#c7e58a22,transparent 52%),linear-gradient(145deg,#263b43,#192b33);border-color:#577078}
+#campaign .campaign-location-card>strong{font-size:19px;margin:10px 0 7px}
+#campaign .campaign-location-top{font-size:9px}
+#campaign .campaign-location-route{font-size:11px}
+#campaign .campaign-location-meta span{font-size:9px}
+#campaign .campaign-nav{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px -2px 14px;padding:8px 2px;background:var(--panel);border-bottom:1px solid var(--line)}
+#campaign .campaign-tab{min-width:0;min-height:43px;padding:7px 3px;border:1px solid #d9cde3;border-radius:9px;background:linear-gradient(180deg,#f8f4fb,#eae2f1);color:#5b4b69;font-size:11px;font-weight:900;letter-spacing:.015em;box-shadow:0 2px 0 #d3c5df}
+#campaign .campaign-tab.active{background:linear-gradient(180deg,#344d55,#20363e);border-color:#58747b;color:#eff7e9;box-shadow:inset 0 1px #ffffff20,0 2px 0 #15272d}
+#campaign .campaign-tab:focus-visible{outline:3px solid #b49acb;outline-offset:2px}
+#campaign [data-campaign-area][hidden],#campaign #campaignRoadmapPanel[hidden]{display:none!important}
+#campaign [data-campaign-area]{margin-top:10px}
+#campaign [data-campaign-area]>.group-head h3{font-size:14px;letter-spacing:.01em}
+#campaign [data-campaign-area]>.group-head span{font-size:10px}
+#campaign .campaign-area-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:0 1px 8px;border-bottom:1px solid var(--line)}
+#campaign .campaign-area-label strong{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#88739a}
+#campaign .campaign-area-label span{font-size:10px;color:var(--muted)}
+#campaign #campaignRoadmapPanel{margin-top:12px;padding:15px;border:1px solid #d9cde3;border-radius:15px;background:linear-gradient(145deg,#f8f4fb,#eee7f4)}
+#campaign #campaignRoadmapPanel h2{font-size:18px;margin:0 0 5px}
+#campaign #campaignRoadmapPanel>.intro{font-size:12px;margin:0 0 12px}
+#campaign #campaignRoadmapPanel .summary{margin:10px 0}
+#campaign #campaignRoadmapPanel .stat{background:#fff;border:1px solid #e2d7e9}
+#campaign .campaign-nav[hidden]{display:none!important}
+@media(max-width:420px){#campaign .campaign-nav{gap:4px;margin-left:-4px;margin-right:-4px}#campaign .campaign-tab{font-size:10px;min-height:45px;padding:6px 1px}#campaign .mission-control-heading{font-size:8px}#campaign .campaign-location-card{padding:12px}}
 </style></head>
 <body><main class="shell">
 
@@ -558,11 +589,12 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 
  </div></div></section>
 <section id="campaign" class="view"><div class="panel">
-<h2>Campaign</h2><p class="intro">Your world, your daily journey and the things still to build.</p>
+<div class="mission-control-heading"><span>CAMPAIGN OPERATIONS</span><span>LOCAL SAVE · ACTIVE</span></div><h2>Mission Control</h2><p class="intro">World state, daily operations and campaign records.</p>
 <div class="summary" style="grid-template-columns:repeat(3,1fr)">
 <div class="stat"><b id="campLevel">1</b><small>Level</small></div><div class="stat"><b id="campCircuits">0</b><small>Circuits</small></div><div class="stat"><b id="campEntries">0</b><small>Log entries</small></div>
 </div>
 <div class="campaign-location-card"><div class="campaign-location-top"><span>ACTIVE LOCATION</span><b id="campDayBadge">DAY 1</b></div><strong id="campLocationTitle">Uncharted system</strong><div class="campaign-location-route"><span id="campSystemSummary">Star system not set</span><i>›</i><span id="campPlanetSummary">Planet not set</span></div><div class="campaign-location-meta"><span id="campBiomeSummary">Biome unknown</span><span id="campSettlementSummary">No settlement</span></div></div>
+<nav class="campaign-nav" role="tablist" aria-label="Campaign areas"><button type="button" class="campaign-tab active" data-campaign-tab="world" role="tab" aria-selected="true">World</button><button type="button" class="campaign-tab" data-campaign-tab="daily" role="tab" aria-selected="false">Daily</button><button type="button" class="campaign-tab" data-campaign-tab="journeys" role="tab" aria-selected="false">Journeys</button><button type="button" class="campaign-tab" data-campaign-tab="logbook" role="tab" aria-selected="false">Logbook</button><button type="button" class="campaign-tab" data-campaign-tab="manage" role="tab" aria-selected="false">Manage</button></nav>
 <div class="group"><div class="group-head"><h3>World builder</h3><span>Handbook tables · pp.49–60</span></div>
 <div class="actions"><button type="button" class="action primary" id="campGenerateSystem">Generate system</button><button type="button" class="action secondary" id="campGeneratePlanet">Generate planet</button><button type="button" class="action secondary" id="campGenerateSettlement">Generate settlement</button></div>
 <div class="result-box" id="campWorldResult"><strong>Ready to explore</strong><p>Roll a system, then a planet and settlement. You can edit the generated names and details below.</p></div>
@@ -611,7 +643,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.84</strong></footer>
+<footer class="footer"><strong>v1.19.85</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1534,6 +1566,28 @@ $('recordCombatAftermath').addEventListener('click',()=>{
  $('aftermathResult').textContent='Aftermath saved to this campaign.';recorded=true;
 });
 const observer=new MutationObserver(refresh);const shield=$('combatMyShield');if(shield)observer.observe(shield,{childList:true,characterData:true,subtree:true});refresh();
+})();
+</script>
+
+<script>
+(()=>{'use strict';
+const root=document.getElementById('campaign');if(!root)return;
+const main=root.querySelector('.panel:first-child');if(!main)return;
+const roadmap=root.querySelector('.panel:nth-of-type(2)');if(roadmap)roadmap.id='campaignRoadmapPanel';
+const rules=[
+ ['world',['campGenerateSystem','campSaveLocation']],
+ ['daily',['campAddActivity','campSpecialisationBond']],
+ ['journeys',['journeyPlanner','campRollTravel','campRecordEncounter']],
+ ['logbook',['campTimeline']],
+ ['manage',['campExport','runSaveAudit']]
+];
+const groups=Array.from(main.children).filter(el=>el.classList&&el.classList.contains('group'));
+groups.forEach(group=>{const area=rules.find(([,ids])=>ids.some(id=>group.querySelector('#'+id)));if(area){group.dataset.campaignArea=area[0];group.hidden=area[0]!=='world';}});
+if(roadmap){roadmap.hidden=true;roadmap.dataset.campaignArea='manage';}
+const tabs=Array.from(root.querySelectorAll('[data-campaign-tab]'));
+function activate(area){tabs.forEach(tab=>{const active=tab.dataset.campaignTab===area;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;});root.querySelectorAll('[data-campaign-area]').forEach(panel=>{panel.hidden=panel.dataset.campaignArea!==area;});}
+tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab.dataset.campaignTab));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();let next=index;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;tabs[next].focus();activate(tabs[next].dataset.campaignTab);});});
+activate('world');
 })();
 </script>
 </body></html>

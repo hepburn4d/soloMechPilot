@@ -620,11 +620,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button class="tile" data-view="campaign"><span class="tile-copy"><strong>Mission Control</strong><small>World &amp; logbook</small></span><span class="arrow" aria-hidden="true">›</span></button>
 <button class="tile" data-view="rules"><span class="tile-copy"><strong>Field manual</strong><small>Rules &amp; reference</small></span><span class="arrow" aria-hidden="true">›</span></button></nav></section>
 <section id="character" class="view"><div class="panel"><div class="creation-guide" id="creationGuide" aria-labelledby="creationGuideTitle">
- <div class="creation-guide-top"><div class="creation-guide-tools"><button type="button" class="creation-guide-minimise" id="creationGuideMinimise" aria-label="Minimise guide" title="Minimise guide" aria-expanded="true">−</button><button type="button" class="creation-guide-reopen" id="creationGuideClose" aria-label="Close guide">×</button></div></div>
+ <div class="creation-guide-top"></div>
  <div class="creation-guide-progress" aria-label="Creation progress"><span id="creationGuideProgress" style="width:25%"></span></div>
  <div class="creation-guide-step" id="creationGuideStep" aria-live="polite"></div>
  <div class="creation-guide-actions"><button type="button" class="action secondary" id="creationGuideBack" disabled>Back</button><span id="creationGuideCount">1 / 4</span><button type="button" class="action" id="creationGuideNext">Next</button></div>
- <p class="creation-guide-foot">You can close this guide at any time. Your choices remain on the character sheet.</p>
+
  </div>
  <button type="button" class="creation-guide-launch" id="creationGuideLaunch">Character guide</button>
  <div class="pilot-overview" aria-label="Pilot status overview"><div class="pilot-overview-head"><div><span class="eyebrow">PILOT STATUS</span><strong id="overviewPilotName">Unnamed Pilot</strong></div><span class="pilot-overview-level">LV <b id="overviewLevel">1</b></span></div><div class="pilot-overview-grid"><div><b id="overviewShield">40</b><small>Shielding</small></div><div><b id="overviewBond">2</b><small>Sync Bond</small></div><div><b id="overviewXp">0</b><small>Circuits</small></div><div><b id="overviewTemperament">—</b><small>Temperament</small></div></div></div>
@@ -826,7 +826,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.95</strong></footer>
+<footer class="footer"><strong>v1.19.96</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1793,7 +1793,7 @@ activate('world');
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const guide=$('creationGuide'),stepBox=$('creationGuideStep'),launch=$('creationGuideLaunch'),characterView=$('character'),minimise=$('creationGuideMinimise'),guidanceToggle=$('guidanceToggle');
+const guide=$('creationGuide'),stepBox=$('creationGuideStep'),launch=$('creationGuideLaunch'),characterView=$('character'),guidanceToggle=$('guidanceToggle');
 if(!guide||!stepBox||!launch)return;
 const HINT_KEY='ionHeartShowFieldGuidance';
 function setFieldGuidance(show){
@@ -1803,8 +1803,7 @@ function setFieldGuidance(show){
 }
 let showFieldGuidance=true;try{showFieldGuidance=localStorage.getItem(HINT_KEY)!=='0'}catch(e){}
 if(guidanceToggle)guidanceToggle.addEventListener('click',()=>{showFieldGuidance=!showFieldGuidance;setFieldGuidance(showFieldGuidance)});
-function setMinimised(value){guide.classList.toggle('is-minimised',value);if(minimise){minimise.textContent=value?'+':'−';minimise.title=value?'Expand guide':'Minimise guide';minimise.setAttribute('aria-label',minimise.title);minimise.setAttribute('aria-expanded',String(!value));}}
-if(minimise)minimise.addEventListener('click',()=>setMinimised(!guide.classList.contains('is-minimised')));
+function setMinimised(value){guide.classList.toggle('is-minimised',value);}
 const steps=[
  {title:'01 · Your Pilot',copy:'Choose an origin, goal and temperament.',tip:'Name and appearance are optional. Temperament adds a starting benefit.',tab:'pilot',target:'pilotOrigin'},
  {title:'02 · Your Mech',copy:'Choose its origin, specialisation and weight.',tip:'Weight sets starting Shielding, Brawn and Reflex.',tab:'mech',target:'mechWeight'},
@@ -1819,7 +1818,7 @@ function render(){
  const x=steps[current];stepBox.innerHTML='<strong>'+x.title+'</strong><p>'+x.copy+'</p><div class="guide-tip">'+x.tip+'</div>';
  $('creationGuideProgress').style.width=((current+1)/steps.length*100)+'%';
  $('creationGuideCount').textContent=(current+1)+' / '+steps.length;
- $('creationGuideBack').disabled=current===0;
+ $('creationGuideBack').textContent=current===0?'Close':'Back';
  $('creationGuideNext').textContent=current===steps.length-1?'Finish':'Next';
  try{localStorage.setItem('ionHeartCreationGuideStep',String(current))}catch(e){}
  showTab(x.tab);
@@ -1830,8 +1829,7 @@ $('creationGuideNext').addEventListener('click',()=>{
  if(current<steps.length-1){current++;render();const target=$(steps[current].target);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});}
  else{try{localStorage.setItem('ionHeartCreationGuideComplete','1')}catch(e){}close();showTab('pilot');}
 });
-$('creationGuideBack').addEventListener('click',()=>{if(current>0){current--;render();}});
-$('creationGuideClose').addEventListener('click',close);
+$('creationGuideBack').addEventListener('click',()=>{if(current>0){current--;render();}else{close();}});
 launch.addEventListener('click',open);
 let complete=false;try{complete=localStorage.getItem('ionHeartCreationGuideComplete')==='1'}catch(e){}
 const hasExistingCharacter=['pilotName','mechName','pilotOrigin','pilotGoal','pilotTemperament','mechOrigin','mechWeight'].some(id=>{const el=$(id);return el&&String(el.value||'').trim()!=='';});

@@ -337,7 +337,14 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="field"><label for="meleeBonus">Bonus</label><input id="meleeBonus" name="meleeBonus" placeholder="Optional"></div>
 <div class="field full"><label for="auxSystem">Auxiliary system</label><select id="auxSystem" name="auxSystem"><option value="">Choose system…</option><div id="auxInfo" class="hint">Choose an auxiliary system to see its effect.</div><option>Ablation armour</option><option>Liquid-metal armaments</option><option>Mass accelerator</option><option>Servo balancer</option><option>Thermite flare launchers</option><option>TN Field projector</option></select></div>
 </div></div>
-<div class="group"><div class="group-head"><h3>05 · Campaign notes</h3><span>Ongoing</span></div><div class="fields">
+<div class="group"><div class="group-head"><h3>05 · Third weapon</h3><span id="thirdWeaponSlotStatus">Locked · level-up reward</span></div><div class="fields">
+<div class="field"><label for="thirdWeaponType">Weapon type</label><select id="thirdWeaponType" name="thirdWeaponType"><option value="ranged">Ranged</option><option value="melee">Melee</option></select></div>
+<div class="field"><label for="thirdWeapon">Weapon</label><select id="thirdWeapon" name="thirdWeapon" disabled><option value="">Unlock a third slot first</option></select></div>
+<div class="field"><label for="thirdWeaponDamage">Damage</label><input id="thirdWeaponDamage" name="thirdWeaponDamage" placeholder="e.g. 3+D6" readonly></div>
+<div class="field"><label for="thirdWeaponBonus">Bonus / notes</label><input id="thirdWeaponBonus" name="thirdWeaponBonus" placeholder="Optional"></div>
+<div class="field full"><div class="hint" id="thirdWeaponHint">Unlock this slot through a level-up Memory: “You did something you regret”. The weapon can then be selected in the Combat Console.</div></div>
+</div></div>
+<div class="group"><div class="group-head"><h3>06 · Campaign notes</h3><span>Ongoing</span></div></div><div class="fields">
 <div class="field full"><label for="battleScars">Battle scars</label><textarea id="battleScars" name="battleScars" placeholder="Record damage and lasting marks…"></textarea></div>
 <div class="field full"><label for="mechQuirks">Mech quirks</label><textarea id="mechQuirks" name="mechQuirks" placeholder="Record your Mech’s AI idiosyncrasies…"></textarea></div>
 </div></div>
@@ -379,7 +386,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
  <div class="group"><div class="group-head"><h3>02 · Your attacks</h3><span id="combatRoundLabel">Round 1</span></div><div class="fields">
   <div class="field"><label for="combatRangedCount">Ranged attacks</label><input id="combatRangedCount" type="number" min="0" value="2"></div>
   <div class="field"><label for="combatMeleeCount">Melee attacks</label><input id="combatMeleeCount" type="number" min="0" value="1"></div>
-  <div class="field full"><label for="combatWeaponStep">Weapon for this step</label><select id="combatWeaponStep"><option value="ranged">Ranged weapon</option><option value="melee">Melee weapon</option></select></div>
+  <div class="field full"><label for="combatWeaponStep">Weapon for this step</label><select id="combatWeaponStep"><option value="ranged">Ranged weapon</option><option value="melee">Melee weapon</option><option value="third" id="combatThirdWeaponOption" disabled>Third weapon · locked</option></select></div>
  </div>
  <div class="actions"><button type="button" class="action primary" id="combatAttack">Resolve attacks</button><button type="button" class="action secondary" id="combatDefend">Resolve enemy attacks</button></div>
  <div class="actions"><button type="button" class="action secondary" id="combatDisengage">Disengage</button><button type="button" class="action secondary" id="combatNextRound">Next round</button></div>
@@ -489,7 +496,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.18.3</strong></footer>
+<footer class="footer"><strong>v1.19.0</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -731,6 +738,23 @@ const ruleSearch=document.getElementById('ruleSearch'),ruleCards=[...document.qu
 function filterRules(){const q=ruleSearch.value.trim().toLowerCase();let shown=0;ruleCards.forEach(card=>{const matchTopic=ruleFilter==='all'||card.dataset.topic===ruleFilter,matchText=!q||card.textContent.toLowerCase().includes(q);card.hidden=!(matchTopic&&matchText);if(!card.hidden)shown++});document.getElementById('ruleEmpty').hidden=shown!==0}
 ruleSearch.addEventListener('input',filterRules);ruleTabs.forEach(tab=>tab.addEventListener('click',()=>{ruleFilter=tab.dataset.ruleFilter;ruleTabs.forEach(t=>t.classList.toggle('active',t===tab));filterRules()}));
 
+
+const thirdRanged={'Auto Blaster':'3+D6','Beam Oculus':'5+D6','Scattergun':'3+D6','Railgun':'7+D6','Plasma Launcher':'5+D6','Turbo Laser':'3+D6','Electro Volter':'2+D6','Bolt Thrower':'5+D6','Rocket Pod':'4+D6','Shockwave Suppressor':'4+D6','Mortar Cannon':'4+D6'};
+const thirdMelee={'Thunder Gauntlet':'3+D6','Neutron Lance':'4+D6','Power Blade':'3+D6','Concussion Maul':'3+D6','Roto Saw':'4+D6','Molecular Whip':'4+D6','Martial Staff':'3+D6','Diamond Claws':'4+D6','Forge Hammer':'6+D6','Beam Sword':'4+D6','Fusion Axe':'4+D6'};
+const thirdSelect=document.getElementById('thirdWeapon'),thirdType=document.getElementById('thirdWeaponType');
+function renderThirdWeapon(){
+ let c={};try{c=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ const unlocked=!!c.thirdWeaponSlot,kind=thirdType.value==='melee'?'melee':'ranged',table=kind==='melee'?thirdMelee:thirdRanged,old=thirdSelect.value;
+ thirdSelect.disabled=!unlocked;
+ thirdSelect.innerHTML=unlocked?'<option value="">Choose weapon…</option>'+Object.keys(table).map(n=>'<option>'+n+'</option>').join(''):'<option value="">Unlock a third slot first</option>';
+ if(old&&table[old])thirdSelect.value=old;
+ document.getElementById('thirdWeaponSlotStatus').textContent=unlocked?'Unlocked':'Locked · level-up reward';
+ document.getElementById('thirdWeaponHint').textContent=unlocked?'Choose a ranged or melee weapon. Its special rule is recognised in combat where automated.':'Unlock this slot through a level-up Memory: “You did something you regret”.';
+ document.getElementById('thirdWeaponDamage').value=table[thirdSelect.value]||'';
+}
+thirdType.addEventListener('change',()=>{thirdSelect.value='';renderThirdWeapon();});
+thirdSelect.addEventListener('change',()=>{const table=thirdType.value==='melee'?thirdMelee:thirdRanged;document.getElementById('thirdWeaponDamage').value=table[thirdSelect.value]||'';});
+renderThirdWeapon();
 })();
 </script><script>
 (()=>{'use strict';
@@ -795,8 +819,9 @@ function render(){
 function note(t){state.log.push(t);if(state.log.length>60)state.log.shift();save()}
 function rollDamage(expr,brawn=0){const m=String(expr||'0').match(/^(\d+)(?:\+D6)?$/i);return (m?Number(m[1]):0)+(String(expr).toUpperCase().includes('D6')?die():0)+brawn}
 function startCheck(){if(!state.active){state.active=true;state.round=1}}
-function weaponName(kind){return String($(kind==='ranged'?'rangedWeapon':'meleeWeapon').value||'').toLowerCase()}
-function activeMeleeRule(){const override=String($('liquidOverride')?.value||'').toLowerCase();return auxName()==='liquid-metal armaments'&&override?override:weaponName('melee')}
+function thirdWeaponData(){try{return JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}')}catch(e){return {}}}
+function weaponName(kind){const c=thirdWeaponData();return String(kind==='third'?c.thirdWeapon||'':$(kind==='ranged'?'rangedWeapon':'meleeWeapon').value||'').toLowerCase()}
+function activeMeleeRule(){const override=String($('liquidOverride')?.value||'').toLowerCase(),slot=$('combatWeaponStep')?.value||'melee';return auxName()==='liquid-metal armaments'&&override?override:weaponName(slot==='third'?'third':'melee')}
 function auxName(){return String($('auxSystem')?.value||'').toLowerCase()}
 function abilityStatus(){
  const a=auxName(),parts=[];
@@ -811,6 +836,8 @@ function abilityStatus(){
  const liquid=document.getElementById('liquidOverrideField');if(liquid)liquid.hidden=a!=='liquid-metal armaments';
 }
 
+function refreshThirdCombatOption(){const c=thirdWeaponData(),o=$('combatThirdWeaponOption');if(!o)return;const ok=!!c.thirdWeaponSlot&&!!c.thirdWeapon;o.disabled=!ok;o.textContent=ok?'Third weapon · '+c.thirdWeapon:'Third weapon · locked';}
+refreshThirdCombatOption();
 keys.forEach(k=>$(k).addEventListener('change',save));
 $('auxSystem')?.addEventListener('change',abilityStatus);$('liquidOverride')?.addEventListener('change',abilityStatus);
 const profileSelect=$('combatEnemyProfile');
@@ -826,18 +853,18 @@ $('combatAddEnemy').addEventListener('click',()=>{const n=$('combatEnemyProfile'
 });
 
 $('combatAttack').addEventListener('click',()=>{
- startCheck();rollInitiative();const step=$('combatWeaponStep').value, ranged=step==='ranged', count=num(ranged?'combatRangedCount':'combatMeleeCount'), total=sheet('attacks');
+ startCheck();rollInitiative();const slot=$('combatWeaponStep').value,third=slot==='third',tc=thirdWeaponData(),ranged=third?tc.thirdWeaponType!=='melee':slot==='ranged',step=ranged?'ranged':'melee',count=num(ranged?'combatRangedCount':'combatMeleeCount'),total=sheet('attacks');if(third&&(!tc.thirdWeaponSlot||!tc.thirdWeapon)){$('combatResult').textContent='Unlock and equip a third weapon on the Pilot dashboard first.';return;}
  if(state.ionEvasiveStep===step){$('combatResult').textContent='Evasive manoeuvre: no attacks this step.';state.ionEvasiveStep='';save();return;}
  if(state.ionRoundMode==='I Won’t Miss!'&&!ranged){$('combatResult').textContent='I Won’t Miss!: attacks are restricted to the Ranged Step this round.';return;}
  if(state.ionRoundMode==='Meteoric Thunderstrike!'&&ranged){$('combatResult').textContent='Meteoric Thunderstrike!: this round’s attack must be Melee.';return;}
- if(state.ionRoundMode==='Meteoric Thunderstrike!'&&(!ranged)){const target=selectedIonEnemy();if(!target.enemy&&state.enemies?.length){$('combatResult').textContent='Choose an active enemy target.';return;}const weapon=activeMeleeRule(),expr=$('meleeDamage').value||'3',raw=rollDamage(expr,sheet('mechBrawn')),bonus=(weapon==='forge hammer'||weapon==='crushing smite')?4:0,dmg=raw*3+bonus;applyIonDamage(target,dmg);$('combatResult').textContent='Meteoric Thunderstrike! · automatic hit · '+dmg+' damage'+(bonus?' (includes +4)':'');note('Round '+state.round+' · Meteoric Thunderstrike! · '+dmg+' damage');state.ionRoundMode='';save();return;}
+ if(state.ionRoundMode==='Meteoric Thunderstrike!'&&(!ranged)){const target=selectedIonEnemy();if(!target.enemy&&state.enemies?.length){$('combatResult').textContent='Choose an active enemy target.';return;}const weapon=activeMeleeRule(),tc=thirdWeaponData(),expr=slot==='third'?(tc.thirdWeaponDamage||'3'):($('meleeDamage').value||'3'),raw=rollDamage(expr,sheet('mechBrawn')),bonus=(weapon==='forge hammer'||weapon==='crushing smite')?4:0,dmg=raw*3+bonus;applyIonDamage(target,dmg);$('combatResult').textContent='Meteoric Thunderstrike! · automatic hit · '+dmg+' damage'+(bonus?' (includes +4)':'');note('Round '+state.round+' · Meteoric Thunderstrike! · '+dmg+' damage');state.ionRoundMode='';save();return;}
  if(state.ionRoundMode==='I Won’t Miss!'&&ranged){/* attacks doubled below */}
  if(count<1){$('combatResult').textContent='Assign at least one attack to this step.';return}
  if(num('combatRangedCount')+num('combatMeleeCount')>total){$('combatResult').textContent='Your assigned attacks exceed your Mech’s attacks ('+total+').';return}if(ranged&&String(readMechQuirks()).toLowerCase().includes('noble bearing')&&state.ionRoundMode!=='I Won’t Miss!'&&num('combatRangedCount')>num('combatMeleeCount')){$('combatResult').textContent='Noble Bearing: Ranged attacks cannot exceed Melee attacks this round (except I Won’t Miss!).';return}
- const weapon=$((ranged?'rangedWeapon':'meleeWeapon')).value|| (ranged?'Unarmed ranged':'Mech Fist');
- const expr=$((ranged?'rangedDamage':'meleeDamage')).value||(ranged?'0':'3');
+ const weapon=third?tc.thirdWeapon:($((ranged?'rangedWeapon':'meleeWeapon')).value|| (ranged?'Unarmed ranged':'Mech Fist'));
+ const expr=third?(tc.thirdWeaponDamage||'0'):$((ranged?'rangedDamage':'meleeDamage')).value||(ranged?'0':'3');
  let hits=0,damage=0,lines=[],extraHits=0,chainHits=0;
- const w=ranged?weaponName('ranged'):activeMeleeRule(),a=auxName(),firstRound=state.round===1;
+ const w=third?(ranged?weaponName('third'):activeMeleeRule()):(ranged?weaponName('ranged'):activeMeleeRule()),a=auxName(),firstRound=state.round===1;
  let attempts=count*(state.ionRoundMode==='I Won’t Miss!'?2:1);
  if(ranged&&w==='auto blaster')attempts++;
  if(!ranged&&(w==='roto saw'||w==='buzz blade'))attempts++;if(!ranged&&String(readMechQuirks()).toLowerCase().includes('revenger')&&(state.enemies||[]).some(e=>e.foughtBefore&&e.shield>0))attempts++;
@@ -949,7 +976,7 @@ $('applyLevelUp').addEventListener('click',()=>{
  if(m===1){const q=$('levelQuirk').value.trim();if(!q){$('levelUpResult').textContent='Enter the new Mech Quirk before applying.';return;}$('mechQuirks').value=($('mechQuirks').value?$('mechQuirks').value+'\n':'')+q;effects.push('Mech Quirk recorded')}
  if(m===2){$('attacks').value=stat('attacks')+1;effects.push('+1 Attack')}
  if([3,5,6].includes(m)){$('mechShielding').value=stat('mechShielding')+5;effects.push('+5 Mech Shielding')}
- if(m===4)effects.push('Weapon slot +1 (maximum 3) — update equipment notes');
+ if(m===4){const c=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}');if(c.thirdWeaponSlot){$('levelUpResult').textContent='Your third weapon slot is already unlocked.';return;}c.thirdWeaponSlot=true;localStorage.setItem('ion-heart-character-v1',JSON.stringify(c));$('thirdWeapon').disabled=false;$('thirdWeaponSlotStatus').textContent='Unlocked';$('thirdWeaponHint').textContent='Third weapon slot unlocked. Choose a ranged or melee weapon; it can now be selected in the Combat Console.';effects.push('Third weapon slot unlocked')}
  if(t===1){$('syncBond').value=stat('syncBond')+1;effects.push('Sync Bond +1')}
  if(t===2){const id=$('levelStatChoice').value;if(stat(id)>=2){$('levelUpResult').textContent='That Pilot stat is already +2. Choose the other stat.';return;}$(id).value=stat(id)+1;effects.push((id==='pilotBody'?'Pilot Body':'Pilot Presence')+' +1')}
  if(t===3){const q=$('levelQuirk').value.trim();if(!q){$('levelUpResult').textContent='Enter the replacement Mech Quirk before applying.';return;}if(!$('mechQuirks').value.trim()){$('levelUpResult').textContent='No existing Mech Quirk to replace.';return;}$('mechQuirks').value=q;effects.push('Mech Quirk replaced')}
@@ -1042,7 +1069,7 @@ const amenityInfo={
 };
 
 function character(){try{return JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}')}catch(e){return {}}}
-function writeCharacter(c){localStorage.setItem('ion-heart-character-v1',JSON.stringify(c));['mechShielding','pilotPresence','pilotBody','rangedWeapon','rangedDamage','meleeWeapon','meleeDamage','auxSystem','battleScars'].forEach(id=>{const el=$(id);if(el&&c[id]!==undefined)el.value=c[id]});['input','change'].forEach(type=>{['mechShielding','pilotPresence','pilotBody','rangedWeapon','rangedDamage','meleeWeapon','meleeDamage','auxSystem','battleScars'].forEach(id=>{const el=$(id);if(el)el.dispatchEvent(new Event(type,{bubbles:true}))})})}
+function writeCharacter(c){localStorage.setItem('ion-heart-character-v1',JSON.stringify(c));['mechShielding','pilotPresence','pilotBody','rangedWeapon','rangedDamage','meleeWeapon','meleeDamage','auxSystem','battleScars','thirdWeaponType','thirdWeapon','thirdWeaponDamage','thirdWeaponBonus'].forEach(id=>{const el=$(id);if(el&&c[id]!==undefined)el.value=c[id]});['input','change'].forEach(type=>{['mechShielding','pilotPresence','pilotBody','rangedWeapon','rangedDamage','meleeWeapon','meleeDamage','auxSystem','battleScars','thirdWeaponType','thirdWeapon','thirdWeaponDamage','thirdWeaponBonus'].forEach(id=>{const el=$(id);if(el)el.dispatchEvent(new Event(type,{bubbles:true}))})})}
 function check(stat,modifier=0){const c=character(),daily=JSON.parse(localStorage.getItem('ion-heart-daily-v1')||'{}'),bonus=stat==='pilotPresence'&&Number(daily.libraryPresenceBonus||0)>0?1:0,mod=Number(c[stat]||0)+modifier+bonus;let raw=d6(),total=raw+mod,success=raw===6||(raw!==1&&total>=4),reroll=false;if(bonus){daily.libraryPresenceBonus=0}if(stat==='pilotPresence'&&!success&&c.pilotTemperament==='Intuitive'){daily.intuitiveUses=Number(daily.intuitiveUses||0);if(daily.intuitiveUses<2){const first=raw;raw=d6();total=raw+mod;success=raw===6||(raw!==1&&total>=4);daily.intuitiveUses++;reroll=true;daily.lastIntuitiveRoll=first+' → '+raw;}}localStorage.setItem('ion-heart-daily-v1',JSON.stringify(daily));return {raw,mod,total,bonus,reroll,success}}
 function recordAmenity(name,note,outcome){data.amenities.push({name,note,outcome});data.activities.push({name:'Settlement amenity: '+name,note,cost:2});save();$('campAmenityResult').innerHTML='<strong>'+name+'</strong><p>'+outcome+'</p>'}
 function weaponRoll(table){return d6()+d6()}

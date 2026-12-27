@@ -574,6 +574,26 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #home .tile[data-view="combat"] .arrow{color:#f4c344}
 #home .tile[data-view="combat"]:active{box-shadow:0 2px 8px #211b1550}
 @media(prefers-reduced-motion:reduce){#home .tile[data-view="combat"]{transition:none}}
+
+/* Guided character creation */
+.creation-guide{background:linear-gradient(145deg,#102b32,#17242d);color:#f4f7f8;border:1px solid #39717a;border-radius:18px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px #0002}
+.creation-guide[hidden],.creation-guide-launch[hidden]{display:none!important}
+.creation-guide-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.creation-guide h2{font-size:1.2rem;margin:4px 0}.creation-guide p{margin:5px 0;color:#c7d6d9;font-size:.88rem;line-height:1.45}
+.creation-guide .eyebrow{color:#8fd0c9;font-size:.68rem;letter-spacing:.12em;font-weight:800}
+.creation-guide-reopen{border:1px solid #648087;background:#203840;color:#fff;border-radius:10px;min-width:40px;min-height:40px;font-size:1.35rem}
+.creation-guide-progress{height:5px;background:#38515a;border-radius:9px;overflow:hidden;margin:15px 0}
+.creation-guide-progress span{display:block;height:100%;background:#7dd3c7;transition:width .2s}
+.creation-guide-step strong{display:block;font-size:1rem;margin-bottom:5px;color:#fff}
+.creation-guide-step p{margin:0;color:#d2dfe1}
+.creation-guide-step .guide-tip{margin-top:10px;padding:10px 12px;background:#203941;border-radius:10px;color:#d9ece9;font-size:.82rem}
+.creation-guide-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}
+.creation-guide-actions button{min-height:42px}.creation-guide-actions span{font-size:.78rem;color:#c7d6d9;font-variant-numeric:tabular-nums}
+.creation-guide-foot{font-size:.72rem!important;margin-top:10px!important}
+.creation-guide-launch{width:100%;min-height:42px;margin:0 0 12px;border:1px solid var(--line,#ccd4d8);border-radius:12px;background:var(--surface,#fff);color:inherit;font-weight:750}
+.creation-field-help{display:block;color:var(--muted,#64748b);font-size:.78rem;line-height:1.4;margin-top:5px}
+.creation-field-help strong{color:var(--text,#263238)}
+@media(max-width:380px){.creation-guide{padding:13px}.creation-guide-actions{gap:6px}.creation-guide-actions button{padding-inline:10px}}
 </style>
 </head>
 <body><main class="shell">
@@ -585,7 +605,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button class="tile" data-view="story"><span class="tile-copy"><strong>Story Circuit</strong><small>Scenes &amp; choices</small></span><span class="arrow" aria-hidden="true">›</span></button>
 <button class="tile" data-view="campaign"><span class="tile-copy"><strong>Mission Control</strong><small>World &amp; logbook</small></span><span class="arrow" aria-hidden="true">›</span></button>
 <button class="tile" data-view="rules"><span class="tile-copy"><strong>Field manual</strong><small>Rules &amp; reference</small></span><span class="arrow" aria-hidden="true">›</span></button></nav></section>
-<section id="character" class="view"><div class="panel"><div class="pilot-overview" aria-label="Pilot status overview"><div class="pilot-overview-head"><div><span class="eyebrow">PILOT STATUS</span><strong id="overviewPilotName">Unnamed Pilot</strong></div><span class="pilot-overview-level">LV <b id="overviewLevel">1</b></span></div><div class="pilot-overview-grid"><div><b id="overviewShield">40</b><small>Shielding</small></div><div><b id="overviewBond">2</b><small>Sync Bond</small></div><div><b id="overviewXp">0</b><small>Circuits</small></div><div><b id="overviewTemperament">—</b><small>Temperament</small></div></div></div>
+<section id="character" class="view"><div class="panel"><div class="creation-guide" id="creationGuide" aria-labelledby="creationGuideTitle">
+ <div class="creation-guide-top"><div><span class="eyebrow">FIRST-TIME SETUP</span><h2 id="creationGuideTitle">Create your Pilot &amp; Mech</h2><p id="creationGuideIntro">We’ll guide you through the choices. You can change them later.</p></div><button type="button" class="creation-guide-reopen" id="creationGuideClose" aria-label="Close guide">×</button></div>
+ <div class="creation-guide-progress" aria-label="Creation progress"><span id="creationGuideProgress" style="width:25%"></span></div>
+ <div class="creation-guide-step" id="creationGuideStep" aria-live="polite"></div>
+ <div class="creation-guide-actions"><button type="button" class="action secondary" id="creationGuideBack" disabled>Back</button><span id="creationGuideCount">1 / 4</span><button type="button" class="action" id="creationGuideNext">Next</button></div>
+ <p class="creation-guide-foot">You can close this guide at any time. Your choices remain on the character sheet.</p>
+ </div>
+ <button type="button" class="creation-guide-launch" id="creationGuideLaunch">Open character guide</button>
+ <div class="pilot-overview" aria-label="Pilot status overview"><div class="pilot-overview-head"><div><span class="eyebrow">PILOT STATUS</span><strong id="overviewPilotName">Unnamed Pilot</strong></div><span class="pilot-overview-level">LV <b id="overviewLevel">1</b></span></div><div class="pilot-overview-grid"><div><b id="overviewShield">40</b><small>Shielding</small></div><div><b id="overviewBond">2</b><small>Sync Bond</small></div><div><b id="overviewXp">0</b><small>Circuits</small></div><div><b id="overviewTemperament">—</b><small>Temperament</small></div></div></div>
 <div class="dashboard-tabs" role="tablist" aria-label="Pilot dashboard sections"><button class="dashboard-tab" type="button" role="tab" id="dashTabPilot" aria-controls="dashPanelPilot" aria-selected="true" data-dashboard-tab="pilot">Pilot</button><button class="dashboard-tab" type="button" role="tab" id="dashTabMech" aria-controls="dashPanelMech" aria-selected="false" data-dashboard-tab="mech">Mech</button><button class="dashboard-tab" type="button" role="tab" id="dashTabStats" aria-controls="dashPanelStats" aria-selected="false" data-dashboard-tab="stats">Stats</button><button class="dashboard-tab" type="button" role="tab" id="dashTabProgression" aria-controls="dashPanelProgression" aria-selected="false" data-dashboard-tab="progression">XP</button></div>
 <form id="sheet" autocomplete="on"><input type="hidden" id="temperamentBasePresence" name="temperamentBasePresence"><input type="hidden" id="temperamentBaseBody" name="temperamentBaseBody">
 <div class="dashboard-tab-panel" id="dashPanelPilot" role="tabpanel" aria-labelledby="dashTabPilot"><div class="group" data-identity="pilot"><div class="group-head"><h3>01 · Pilot</h3><span>Who you are</span></div><div class="fields">
@@ -783,7 +811,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.90</strong></footer>
+<footer class="footer"><strong>v1.19.91</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1744,6 +1772,61 @@ activate('world');
  notice.querySelector('#storageFailureOpen').addEventListener('click',()=>{const nav=document.querySelector('[data-view="campaign"]');if(nav)nav.click();const exportButton=document.getElementById('campExport');if(exportButton)exportButton.click();});
  const nativeSet=Storage.prototype.setItem;
  Storage.prototype.setItem=function(key,value){try{return nativeSet.call(this,key,value)}catch(error){if(this===appStorage)show();throw error}};
+})();
+</script>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const guide=$('creationGuide'),stepBox=$('creationGuideStep'),launch=$('creationGuideLaunch');
+if(!guide||!stepBox||!launch)return;
+const steps=[
+ {title:'01 · Your Pilot',copy:'Choose your Pilot’s origin, goal and temperament. These define their background, motivation and personality.',tip:'Pilot name and appearance are optional flavour. Temperament also grants a gameplay benefit, which the app applies for you.',tab:'pilot',target:'pilotOrigin'},
+ {title:'02 · Your Mech',copy:'Choose how your Pilot came to own the Mech, its civilian specialisation and its weight class.',tip:'Weight class sets starting Shielding, Brawn and Reflex. Light favours speed, Heavy favours durability, and Medium balances both.',tab:'mech',target:'mechWeight'},
+ {title:'03 · Weapons & systems',copy:'Choose a ranged weapon, a melee weapon and an auxiliary system. Each has its own combat rule.',tip:'Weapon damage and special rules are shown when selected. The third weapon slot is a later level-up reward — leave it alone for now.',tab:'mech',target:'rangedWeapon'},
+ {title:'04 · Review your stats',copy:'Your starting stats are calculated from your Pilot temperament and Mech weight class. Check the results before heading out.',tip:'Do not manually change stats during initial creation. Level-ups, damage and campaign events will change them later. Sync Bond and Attacks are starting values too.',tab:'stats',target:'sumPresence'}
+];
+let current=0;
+try{const saved=Number(localStorage.getItem('ionHeartCreationGuideStep'));if(Number.isInteger(saved)&&saved>=0&&saved<steps.length)current=saved}catch(e){}
+const tabs={pilot:$('dashTabPilot'),mech:$('dashTabMech'),stats:$('dashTabStats')};
+function showTab(name){if(tabs[name])tabs[name].click()}
+function render(){
+ const x=steps[current];stepBox.innerHTML='<strong>'+x.title+'</strong><p>'+x.copy+'</p><div class="guide-tip">'+x.tip+'</div>';
+ $('creationGuideProgress').style.width=((current+1)/steps.length*100)+'%';
+ $('creationGuideCount').textContent=(current+1)+' / '+steps.length;
+ $('creationGuideBack').disabled=current===0;
+ $('creationGuideNext').textContent=current===steps.length-1?'Finish':'Next';
+ try{localStorage.setItem('ionHeartCreationGuideStep',String(current))}catch(e){}
+ showTab(x.tab);
+}
+function open(){guide.hidden=false;launch.hidden=true;render();guide.scrollIntoView({behavior:'smooth',block:'start'})}
+function close(){guide.hidden=true;launch.hidden=false}
+$('creationGuideNext').addEventListener('click',()=>{
+ if(current<steps.length-1){current++;render();const target=$(steps[current].target);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});}
+ else{try{localStorage.setItem('ionHeartCreationGuideComplete','1')}catch(e){}close();showTab('pilot');}
+});
+$('creationGuideBack').addEventListener('click',()=>{if(current>0){current--;render();}});
+$('creationGuideClose').addEventListener('click',close);
+launch.addEventListener('click',open);
+let complete=false;try{complete=localStorage.getItem('ionHeartCreationGuideComplete')==='1'}catch(e){}
+if(complete){guide.hidden=true;launch.hidden=false;}else{guide.hidden=false;launch.hidden=true;render();}
+const help={
+ pilotOrigin:'Where your Pilot comes from. This gives them a place and culture in the Astral Union.',
+ pilotGoal:'What drives your Pilot to travel so far from settled space. Use it as a story prompt.',
+ pilotTemperament:'How your Pilot behaves day to day. Its listed bonus is applied to your starting character.',
+ mechOrigin:'How your Pilot came into possession of this Mech. Use this to shape their shared history.',
+ mechSpecialisation:'The Mech’s civilian role, such as building, harvesting or helping a settlement.',
+ mechWeight:'Choose Light, Medium or Heavy. This sets starting Shielding, Brawn and Reflex.',
+ rangedWeapon:'A weapon for attacking from a distance. Its special rule can change how it works in combat.',
+ meleeWeapon:'A close-combat weapon. Check its special rule before deciding which style you prefer.',
+ auxSystem:'A support system that provides a defensive or tactical advantage.',
+ pilotName:'Optional for now. Give your Pilot a name or callsign whenever you are ready.',
+ mechName:'Optional for now. Your Mech can be named at any point.',
+ pilotAppearance:'Optional story detail. A few words are enough; you can add more later.',
+ mechAppearance:'Optional story detail. Describe the shape, colours or features that make this Mech distinctive.'
+};
+Object.keys(help).forEach(id=>{const field=$(id);if(!field)return;const wrap=field.closest('.field');if(!wrap||wrap.querySelector('.creation-field-help'))return;const p=document.createElement('small');p.className='creation-field-help';p.textContent=help[id];field.insertAdjacentElement('afterend',p);});
+const later=$('dashPanelStats');if(later){const note=later.querySelector('.stat-note');if(note)note.textContent='Starting values are calculated from your choices. Leave these alone during setup; adjust them later for level-ups and campaign changes.';}
 })();
 </script>
 </body></html>

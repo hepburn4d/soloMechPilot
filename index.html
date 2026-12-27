@@ -333,6 +333,15 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #character .progression-panel>.actions{margin-top:7px;margin-bottom:0;align-items:center}
 #character .progression-panel>.group{margin-top:8px}
 #character .group[data-identity="stats"] .field:has(#level),#character .group[data-identity="stats"] .field:has(#pilotPresence),#character .group[data-identity="stats"] .field:has(#pilotBody),#character .group[data-identity="stats"] .field:has(#syncBond){background:#70d9d010;border-radius:12px;padding:8px}
+
+/* Story setup selectors: full-width, thumb-friendly controls */
+#storyPlayer #storyStageSetup .fields{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;margin-top:15px}
+#storyPlayer #storyStageSetup .field{display:flex;flex-direction:column;align-items:stretch;min-width:0;width:100%}
+#storyPlayer #storyStageSetup .field label{order:0;display:block;margin:0 0 7px;font-size:12px;line-height:1.35;letter-spacing:.08em;color:#806b78}
+#storyPlayer #storyStageSetup .field select{order:1;display:block;width:100%;max-width:100%;min-width:0;min-height:54px;padding:12px 42px 12px 14px;border:1px solid #dfcbd1;border-radius:13px;background-color:#fffdfb;color:#343346;font-size:16px;line-height:1.35;box-sizing:border-box;white-space:normal}
+#storyPlayer #storyStageSetup .field select:focus{outline:3px solid #c18ba533;border-color:#b77f96}
+#storyPlayer #storyStageSetup .field.full{grid-column:1/-1}
+@media(max-width:480px){#storyPlayer #storyStageSetup .fields{grid-template-columns:minmax(0,1fr)}#storyPlayer #storyStageSetup .field select{font-size:16px;min-height:56px}}
 </style></head>
 <body><main class="shell">
 
@@ -532,7 +541,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.18</strong></footer>
+<footer class="footer"><strong>v1.19.19</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

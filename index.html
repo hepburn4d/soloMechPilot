@@ -541,7 +541,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.37</strong></footer>
+<footer class="footer"><strong>v1.19.38</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -856,7 +856,7 @@ function saveDailyTraits(d){localStorage.setItem('ion-heart-daily-v1',JSON.strin
 function pilotTemperament(){try{return JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}').pilotTemperament||''}catch(e){return ''}}
 function rollInitiative(){if(state.initiative!==undefined)return;let r=die(),total=r+sheet('mechReflex'),d=dailyTraits(),rerolled=false;if(total<4&&pilotTemperament()==='Rigid'&&!d.rigidUsed){d.rigidUsed=true;saveDailyTraits(d);const first=r;r=die();total=r+sheet('mechReflex');rerolled=true;note('Rigid · first failed Initiative rerolled ('+first+' → '+r+').');}state.initiative=total>=4?'pilot':'enemy';note('Initiative · D6 '+r+' + Reflex '+sheet('mechReflex')+' = '+total+' · '+(state.initiative==='pilot'?'Pilot acts first':'Enemies act first')+(rerolled?' · Rigid reroll used':''));}
 function livingEnemies(){return (state.enemies||[]).filter(e=>e.shield>0)}
-function regenerateNephilim(step){let gain=0;(state.enemies||[]).forEach(e=>{if(e.nephilim&&e.shield>0){const n=Math.min(e.threat,e.maxShield-e.shield);e.shield+=n;gain+=n;}});if(gain)note('Nephilim regenerate '+gain+' Bio-Mech Shielding after the '+step+' Step.');}
+function regenerateNephilim(step){let total=0,details=[];(state.enemies||[]).forEach(e=>{if(e.nephilim&&e.shield>0){const n=Math.min(e.threat,Math.max(0,e.maxShield-e.shield));if(n>0){e.shield+=n;total+=n;details.push(e.name+' +'+n);}}});if(total)note('Nephilim regeneration after '+step+' Step: '+details.join(', ')+' · '+total+' Bio-Mech Shielding restored.');}
 
 
 let state={round:1,log:[],active:false,enemies:[],initiative:undefined,engaged:false,analyticalUsed:false,ablationUsed:0,servoUsed:0,thermiteUsed:false,plasmaScored:false,whipBonusRound:0,shockwavePassRound:0,ionPoints:null,ionTemp:0,ionSafeUses:null,ionUses:0,ionShieldsUsed:false,ionRoundMode:'',ionEvasiveStep:'',ionNextInitiative:false,ionRetreat:false,ionReflexPending:false,lastDisengageSuccess:false,gallantActive:false};
@@ -875,7 +875,7 @@ function save(){keys.forEach(k=>state[k]=$(k).value);try{localStorage.setItem(st
 function render(){
  const roster=state.enemies||[],target=$('combatTarget');
  if(target){const current=target.value;target.innerHTML='<option value="">Choose active enemy…</option>'+roster.map((e,i)=>e.shield>0?'<option value="'+i+'">'+e.name+' · '+e.shield+' Shielding</option>':'').join('');if(current!==''&&roster[Number(current)]?.shield>0)target.value=current;const it=$('ionTarget');if(it){const iv=it.value;it.innerHTML='<option value="">Use selected target…</option>'+roster.map((e,i)=>e.shield>0?'<option value="'+i+'">'+e.name+'</option>':'').join('');if(iv!==''&&roster[Number(iv)]?.shield>0)it.value=iv;}}
- const list=$('combatRoster');if(list)list.innerHTML=roster.length?roster.map(e=>'<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>'+e.name+'</b> · T'+e.threat+' · '+e.shield+'/'+e.maxShield+' '+(e.nephilim?'· Nephilim':'')+(e.shield===0?' · Disabled':'')+'</div>').join(''):'No encounter roster loaded.';
+ const list=$('combatRoster');if(list)list.innerHTML=roster.length?roster.map(e=>'<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>'+e.name+'</b> · T'+e.threat+' · '+e.shield+'/'+e.maxShield+' '+(e.nephilim?'Bio-Mech Shielding':'Mech Shielding')+(e.nephilim?' · Nephilim':'')+(e.shield===0?' · Disabled':'')+'</div>').join(''):'No encounter roster loaded.';
  $('combatRoundLabel').textContent='Round '+state.round;$('combatRoundStat').textContent=state.round;$('combatMyShield').textContent=sheet('mechShielding');$('combatTheirShield').textContent=num('combatEnemyShield');$('combatLog').innerHTML=state.log.slice().reverse().map(x=>'<p>'+x+'</p>').join('');}
 function note(t){state.log.push(t);if(state.log.length>60)state.log.shift();save()}
 function rollDamage(expr,brawn=0){const m=String(expr||'0').match(/^(\d+)(?:\+D6)?$/i);return (m?Number(m[1]):0)+(String(expr).toUpperCase().includes('D6')?die():0)+brawn}

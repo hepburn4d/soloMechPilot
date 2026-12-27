@@ -324,6 +324,15 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #home .tile[data-view="campaign"] .arrow{color:#9276ad}
 #home .tile[data-view="rules"]{background:linear-gradient(120deg,#fff7e8,#f3e4c9);border-color:#e9d8b7;color:#65543b}
 #home .tile[data-view="rules"] .arrow{color:#ad8b52}
+
+/* Dashboard spacing and consistent stat-field treatment */
+#character .panel{padding-top:12px}
+#character .dashboard-tabs{margin-top:2px;margin-bottom:9px}
+#character .progression-panel{margin-top:0}
+#character #progressAutoNote{margin:0;line-height:1.35}
+#character .progression-panel>.actions{margin-top:7px;margin-bottom:0;align-items:center}
+#character .progression-panel>.group{margin-top:8px}
+#character .group[data-identity="stats"] .field:has(#level),#character .group[data-identity="stats"] .field:has(#pilotPresence),#character .group[data-identity="stats"] .field:has(#pilotBody),#character .group[data-identity="stats"] .field:has(#syncBond){background:#70d9d010;border-radius:12px;padding:8px}
 </style></head>
 <body><main class="shell">
 
@@ -523,7 +532,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.17</strong></footer>
+<footer class="footer"><strong>v1.19.18</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

@@ -554,7 +554,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.49</strong></footer>
+<footer class="footer"><strong>v1.19.50</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1089,7 +1089,7 @@ const roadmap=[
 ['Progression',['Level after every two completed Circuits','Record Memory, Location and Internalisation','Apply stat and ability rewards','Validate stat modifier limits','Track Temperament change opportunities','Progression history']],
 ['Campaign & reliability',['Campaign overview','Whole-campaign export and restore','Local campaign records','Mobile-first navigation','Rules and save/load audit']]
 ];
-const built=new Set(['Pilot identity, Origin, Temperament and Goal','Pilot Presence and Pilot Body','Pilot level and progression','Mech identity, Origin and Specialisation','Mech Weight, Brawn, Reflex and Attacks','Mech Shielding','Weapons, damage and bonuses','Auxiliary System','Battle Scars and Mech Quirks','Permanent and Temporary Sync Bond','Ion Core ability use and daily limits','Temperament ability automation','Choose Peaceful, Protective or Dangerous','Browse Story Circuits and node prompts','Track completed nodes','Require three events before Finale','Present and record the Finale','Record Story Circuit events','Enemy profiles and encounter roster','Initiative and combat rounds','Ranged, Melee and Disengage steps','Attacks, defence and damage','Weapon and Auxiliary special rules','Ion Core combat abilities','Level after every two completed Circuits','Apply stat and ability rewards','Progression history']);
+const built=new Set(['Pilot identity, Origin, Temperament and Goal','Pilot Presence and Pilot Body','Pilot level and progression','Mech identity, Origin and Specialisation','Mech Weight, Brawn, Reflex and Attacks','Mech Shielding','Weapons, damage and bonuses','Auxiliary System','Battle Scars and Mech Quirks','Permanent and Temporary Sync Bond','Ion Core ability use and daily limits','Temperament ability automation','Choose Peaceful, Protective or Dangerous','Browse Story Circuits and node prompts','Track completed nodes','Require three events before Finale','Present and record the Finale','Record Story Circuit events','Resolve Travelling Encounters','Enemy profiles and encounter roster','Initiative and combat rounds','Ranged, Melee and Disengage steps','Attacks, defence and damage','Weapon and Auxiliary special rules','Ion Core combat abilities','Level after every two completed Circuits','Apply stat and ability rewards','Progression history']);
 let data={day:1,system:'',planet:'',biome:'',settlement:'',size:'',notes:'',activities:[],amenities:[],encounters:[]},checks={};
 function load(){try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')};checks=JSON.parse(localStorage.getItem(ROAD)||'{}')}catch(e){}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
@@ -1240,7 +1240,7 @@ $('campRollTravel').addEventListener('click',()=>{
  data.activities.push({name:'Travelling Encounter',note:type,cost:1});
  $('campTravelCheck').value=activeTravelEncounter.check||'presence';
  $('campTravelNote').value='';
- $('campTravelResolve').hidden=!activeTravelEncounter.check;
+ $('campTravelResolve').hidden=false;
  travelCheckResult=null;
  save();
  $('campTravelResult').innerHTML='<strong>'+type+' encounter · D6 '+r+'</strong><p>'+body+'</p><small>Encounter trigger: D6 '+gate+' · Type: D6 '+typeRoll+'</small>';
@@ -1259,10 +1259,9 @@ $('campTravelRecordBtn').addEventListener('click',()=>{
  const checkText=travelCheckResult?'Check '+travelCheckResult.stat+': D6 '+travelCheckResult.roll+(travelCheckResult.modifier>=0?' + ':' − ')+Math.abs(travelCheckResult.modifier)+' = '+travelCheckResult.total+' · '+(travelCheckResult.success?'Success':'Failure'):'';
  let reward='';
  if(activeTravelEncounter.type==='Friendly'&&activeTravelEncounter.roll===1&&travelCheckResult){
-  const c=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}'),combat=JSON.parse(localStorage.getItem('ion-heart-combat-v1')||'{}');
   const heal=travelCheckResult.success?d6()+d6():d6();
-  if(travelCheckResult.success&&note.toLowerCase().includes('scar')){const scars=JSON.parse(localStorage.getItem('ion-heart-scars-v1')||'[]');reward='Choose to heal one Battle Scar in your character record.';}
-  else {const current=Number(combat.shielding??c.mechShielding)||0,max=Number(c.mechShielding)||current;combat.shielding=Math.min(max,current+heal);localStorage.setItem('ion-heart-combat-v1',JSON.stringify(combat));reward='Mech Shielding restored by '+heal+'. Current: '+combat.shielding+'.';}
+  reward=travelCheckResult.success?'Restore 2D6 Mech Shielding or heal one Battle Scar (apply in the Mech record).':'Restore 1D6 Mech Shielding (apply in the Mech record).';
+  reward+=' Restoration roll: '+heal+'.';
  }
  const outcome=[checkText,reward,note].filter(Boolean).join(' · ')||'Encounter recorded; outcome left open for narration.';
  const entry={type:'note',title:activeTravelEncounter.type+' travelling encounter',text:activeTravelEncounter.body+' '+outcome,date:new Date().toLocaleString()};

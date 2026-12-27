@@ -556,7 +556,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.54</strong></footer>
+<footer class="footer"><strong>v1.19.55</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1177,7 +1177,7 @@ function runSaveAudit(){
  try{let total=0,count=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith('ion-heart-')){count++;total+=localStorage.getItem(k)?.length||0}}add('Campaign storage footprint','ok',count+' records · '+(total/1024).toFixed(1)+' KB')}catch(e){add('Campaign storage footprint','fail','Could not inspect local storage')}
  summary.textContent=failed?failed+' issues':warnings?warnings+' not yet saved':'All checks passed';
  summary.style.color=failed?'#b54d4d':warnings?'#9b6a26':'#247b5d';
- root.innerHTML=rows.map(x=>'<div class="save-audit-row"><b>'+escapeText(x.name)+'</b><span class="'+(x.state==='ok'?'audit-ok':x.state==='warn'?'audit-warn':'audit-fail')+'">'+(x.state==='ok'?'OK':x.state==='warn'?'Not yet saved':'Check')+' · '+escapeText(x.detail)+'</span></div>').join('');
+ const safe=x=>String(x).replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]));root.innerHTML=rows.map(x=>'<div class="save-audit-row"><b>'+safe(x.name)+'</b><span class="'+(x.state==='ok'?'audit-ok':x.state==='warn'?'audit-warn':'audit-fail')+'">'+(x.state==='ok'?'OK':x.state==='warn'?'Not yet saved':'Check')+' · '+safe(x.detail)+'</span></div>').join('');
 }
 $('runSaveAudit').addEventListener('click',runSaveAudit);
 $('campImportFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;const status=$('campBackupStatus');try{

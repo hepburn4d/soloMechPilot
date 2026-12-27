@@ -337,7 +337,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="field"><label for="meleeBonus">Bonus</label><input id="meleeBonus" name="meleeBonus" placeholder="Optional"></div>
 <div class="field full"><label for="auxSystem">Auxiliary system</label><select id="auxSystem" name="auxSystem"><option value="">Choose system…</option><div id="auxInfo" class="hint">Choose an auxiliary system to see its effect.</div><option>Ablation armour</option><option>Liquid-metal armaments</option><option>Mass accelerator</option><option>Servo balancer</option><option>Thermite flare launchers</option><option>TN Field projector</option></select></div>
 </div></div>
-<div class="group"><div class="group-head"><h3>05 · Third weapon</h3><span id="thirdWeaponSlotStatus">Locked · level-up reward</span></div><div class="fields">
+<input type="hidden" id="thirdWeaponSlot" name="thirdWeaponSlot" value=""><div class="group"><div class="group-head"><h3>05 · Third weapon</h3><span id="thirdWeaponSlotStatus">Locked · level-up reward</span></div><div class="fields">
 <div class="field"><label for="thirdWeaponType">Weapon type</label><select id="thirdWeaponType" name="thirdWeaponType"><option value="ranged">Ranged</option><option value="melee">Melee</option></select></div>
 <div class="field"><label for="thirdWeapon">Weapon</label><select id="thirdWeapon" name="thirdWeapon" disabled><option value="">Unlock a third slot first</option></select></div>
 <div class="field"><label for="thirdWeaponDamage">Damage</label><input id="thirdWeaponDamage" name="thirdWeaponDamage" placeholder="e.g. 3+D6" readonly></div>
@@ -496,7 +496,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.0</strong></footer>
+<footer class="footer"><strong>v1.19.1</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -752,7 +752,8 @@ function renderThirdWeapon(){
  document.getElementById('thirdWeaponHint').textContent=unlocked?'Choose a ranged or melee weapon. Its special rule is recognised in combat where automated.':'Unlock this slot through a level-up Memory: “You did something you regret”.';
  document.getElementById('thirdWeaponDamage').value=table[thirdSelect.value]||'';
 }
-thirdType.addEventListener('change',()=>{thirdSelect.value='';renderThirdWeapon();});
+thirdType.addEventListener('change',()=>{thirdSelect.value='';renderThirdWeapon();
+document.addEventListener('ion-heart-character-updated',renderThirdWeapon);});
 thirdSelect.addEventListener('change',()=>{const table=thirdType.value==='melee'?thirdMelee:thirdRanged;document.getElementById('thirdWeaponDamage').value=table[thirdSelect.value]||'';});
 renderThirdWeapon();
 })();
@@ -838,6 +839,7 @@ function abilityStatus(){
 
 function refreshThirdCombatOption(){const c=thirdWeaponData(),o=$('combatThirdWeaponOption');if(!o)return;const ok=!!c.thirdWeaponSlot&&!!c.thirdWeapon;o.disabled=!ok;o.textContent=ok?'Third weapon · '+c.thirdWeapon:'Third weapon · locked';}
 refreshThirdCombatOption();
+document.addEventListener('ion-heart-character-updated',refreshThirdCombatOption);
 keys.forEach(k=>$(k).addEventListener('change',save));
 $('auxSystem')?.addEventListener('change',abilityStatus);$('liquidOverride')?.addEventListener('change',abilityStatus);
 const profileSelect=$('combatEnemyProfile');
@@ -976,7 +978,7 @@ $('applyLevelUp').addEventListener('click',()=>{
  if(m===1){const q=$('levelQuirk').value.trim();if(!q){$('levelUpResult').textContent='Enter the new Mech Quirk before applying.';return;}$('mechQuirks').value=($('mechQuirks').value?$('mechQuirks').value+'\n':'')+q;effects.push('Mech Quirk recorded')}
  if(m===2){$('attacks').value=stat('attacks')+1;effects.push('+1 Attack')}
  if([3,5,6].includes(m)){$('mechShielding').value=stat('mechShielding')+5;effects.push('+5 Mech Shielding')}
- if(m===4){const c=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}');if(c.thirdWeaponSlot){$('levelUpResult').textContent='Your third weapon slot is already unlocked.';return;}c.thirdWeaponSlot=true;localStorage.setItem('ion-heart-character-v1',JSON.stringify(c));$('thirdWeapon').disabled=false;$('thirdWeaponSlotStatus').textContent='Unlocked';$('thirdWeaponHint').textContent='Third weapon slot unlocked. Choose a ranged or melee weapon; it can now be selected in the Combat Console.';effects.push('Third weapon slot unlocked')}
+ if(m===4){const c=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}');if(c.thirdWeaponSlot){$('levelUpResult').textContent='Your third weapon slot is already unlocked.';return;}c.thirdWeaponSlot=true;localStorage.setItem('ion-heart-character-v1',JSON.stringify(c));$('thirdWeaponSlot').value='1';document.dispatchEvent(new Event('ion-heart-character-updated'));$('thirdWeapon').disabled=false;$('thirdWeaponSlotStatus').textContent='Unlocked';$('thirdWeaponHint').textContent='Third weapon slot unlocked. Choose a ranged or melee weapon; it can now be selected in the Combat Console.';effects.push('Third weapon slot unlocked')}
  if(t===1){$('syncBond').value=stat('syncBond')+1;effects.push('Sync Bond +1')}
  if(t===2){const id=$('levelStatChoice').value;if(stat(id)>=2){$('levelUpResult').textContent='That Pilot stat is already +2. Choose the other stat.';return;}$(id).value=stat(id)+1;effects.push((id==='pilotBody'?'Pilot Body':'Pilot Presence')+' +1')}
  if(t===3){const q=$('levelQuirk').value.trim();if(!q){$('levelUpResult').textContent='Enter the replacement Mech Quirk before applying.';return;}if(!$('mechQuirks').value.trim()){$('levelUpResult').textContent='No existing Mech Quirk to replace.';return;}$('mechQuirks').value=q;effects.push('Mech Quirk replaced')}

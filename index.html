@@ -489,7 +489,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.18.0</strong></footer>
+<footer class="footer"><strong>v1.18.1</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -766,7 +766,7 @@ function loadEnemyProfile(name){
  state.combatEnemyProfile=e.name;save();
 }
 function enemyFromProfile(name){const p=enemyCatalogue.find(x=>x.name===name);return p?{name:p.name,threat:p.threat,shield:p.shield,maxShield:p.shield,rd:p.rd,md:p.md,ranged:p.ranged,melee:p.melee,nephilim:!!p.nephilim,aura:!!p.aura,rangedCount:p.rangedCount||p.threat}:null}
-function addEnemy(name){const e=enemyFromProfile(name);if(!e)return false;state.enemies=state.enemies||[];if(e.nephilim&&state.enemies.some(x=>!x.nephilim))return false;if(!e.nephilim&&state.enemies.some(x=>x.nephilim))return false;state.enemies.push(e);return true}
+function addEnemy(name){const e=enemyFromProfile(name);if(!e)return false;state.enemies=state.enemies||[];if(e.nephilim&&state.enemies.some(x=>!x.nephilim))return false;if(!e.nephilim&&state.enemies.some(x=>x.nephilim))return false;let history=[];try{history=JSON.parse(localStorage.getItem('ion-heart-enemy-history-v1')||'[]')}catch(err){}e.foughtBefore=history.includes(e.name);if(!history.includes(e.name)){history.push(e.name);localStorage.setItem('ion-heart-enemy-history-v1',JSON.stringify(history))}state.enemies.push(e);return true}
 function dailyTraits(){try{return JSON.parse(localStorage.getItem('ion-heart-daily-v1')||'{}')}catch(e){return {}}}
 function saveDailyTraits(d){localStorage.setItem('ion-heart-daily-v1',JSON.stringify(d))}
 function pilotTemperament(){try{return JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}').pilotTemperament||''}catch(e){return ''}}
@@ -833,14 +833,14 @@ $('combatAttack').addEventListener('click',()=>{
  if(state.ionRoundMode==='Meteoric Thunderstrike!'&&(!ranged)){const target=selectedIonEnemy();if(!target.enemy&&state.enemies?.length){$('combatResult').textContent='Choose an active enemy target.';return;}const weapon=activeMeleeRule(),expr=$('meleeDamage').value||'3',raw=rollDamage(expr,sheet('mechBrawn')),bonus=(weapon==='forge hammer'||weapon==='crushing smite')?4:0,dmg=raw*3+bonus;applyIonDamage(target,dmg);$('combatResult').textContent='Meteoric Thunderstrike! · automatic hit · '+dmg+' damage'+(bonus?' (includes +4)':'');note('Round '+state.round+' · Meteoric Thunderstrike! · '+dmg+' damage');state.ionRoundMode='';save();return;}
  if(state.ionRoundMode==='I Won’t Miss!'&&ranged){/* attacks doubled below */}
  if(count<1){$('combatResult').textContent='Assign at least one attack to this step.';return}
- if(num('combatRangedCount')+num('combatMeleeCount')>total){$('combatResult').textContent='Your assigned attacks exceed your Mech’s attacks ('+total+').';return}
+ if(num('combatRangedCount')+num('combatMeleeCount')>total){$('combatResult').textContent='Your assigned attacks exceed your Mech’s attacks ('+total+').';return}if(ranged&&String(readMechQuirks()).toLowerCase().includes('noble bearing')&&state.ionRoundMode!=='I Won’t Miss!'&&num('combatRangedCount')>num('combatMeleeCount')){$('combatResult').textContent='Noble Bearing: Ranged attacks cannot exceed Melee attacks this round (except I Won’t Miss!).';return}
  const weapon=$((ranged?'rangedWeapon':'meleeWeapon')).value|| (ranged?'Unarmed ranged':'Mech Fist');
  const expr=$((ranged?'rangedDamage':'meleeDamage')).value||(ranged?'0':'3');
  let hits=0,damage=0,lines=[],extraHits=0,chainHits=0;
  const w=ranged?weaponName('ranged'):activeMeleeRule(),a=auxName(),firstRound=state.round===1;
  let attempts=count*(state.ionRoundMode==='I Won’t Miss!'?2:1);
  if(ranged&&w==='auto blaster')attempts++;
- if(!ranged&&(w==='roto saw'||w==='buzz blade'))attempts++;
+ if(!ranged&&(w==='roto saw'||w==='buzz blade'))attempts++;if(!ranged&&String(readMechQuirks()).toLowerCase().includes('revenger')&&(state.enemies||[]).some(e=>e.foughtBefore&&e.shield>0))attempts++;
  if(ranged&&w==='mortar cannon')attempts=count*2;
  const analyticalBonusActive=ranged&&pilotTemperament()==='Analytical'&&!state.analyticalUsed;
  if(analyticalBonusActive){state.analyticalUsed=true;note('Analytical · +1 to hit applied throughout the first Ranged Step.');}
@@ -905,7 +905,7 @@ $('combatDefend').addEventListener('click',()=>{
  save();$('combatResult').textContent='Enemy '+(ranged?'Ranged':'Melee')+' step: '+lost+' Shielding damage taken · '+deflected+' damage deflected. Your Shielding '+before+' → '+after;
  note('Round '+state.round+' · Enemy '+(ranged?'Ranged':'Melee')+' · '+lines.join(' · '));abilityStatus();
 });
-$('combatDisengage').addEventListener('click',()=>{startCheck();const a=auxName(),w=weaponName('ranged');let r=die(),total=r+sheet('mechReflex')+(state.whipBonusRound===state.round?1:0),rerolled=false;
+$('combatDisengage').addEventListener('click',()=>{startCheck();const a=auxName(),w=weaponName('ranged');let r=die(),revengerPenalty=String(readMechQuirks()).toLowerCase().includes('revenger')&&(state.enemies||[]).some(e=>e.foughtBefore&&e.shield>0)?-1:0,total=r+sheet('mechReflex')+(state.whipBonusRound===state.round?1:0)+revengerPenalty,rerolled=false;
  if(state.shockwavePassRound===state.round){r=6;total=6+sheet('mechReflex');}
  else if(total<4&&a==='servo balancer'&&(state.servoUsed||0)<2){const rr=die();state.servoUsed=(state.servoUsed||0)+1;rerolled=true;r=rr;total=r+sheet('mechReflex')+(state.whipBonusRound===state.round?1:0);}
  if(total<4&&w==='bolt thrower'&&!rerolled){r=die();total=r+sheet('mechReflex')+(state.whipBonusRound===state.round?1:0);rerolled=true;}

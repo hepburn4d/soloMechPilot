@@ -541,7 +541,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.29</strong></footer>
+<footer class="footer"><strong>v1.19.30</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1037,8 +1037,8 @@ $('applyLevelUp').addEventListener('click',()=>{
  const chosenPilotStat=$('levelStatChoice').value,chosenMechStat=$('levelMechStatChoice').value,scarIndex=$('levelScarChoice').value,quirkText=$('levelQuirk').value.trim(),existingQuirks=$('mechQuirks').value.trim(),characterSave=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}');
  if((m===1||t===3)&&!quirkText){$('levelUpResult').textContent=m===1?'Enter the new Mech Quirk before applying.':'Enter the replacement Mech Quirk before applying.';return;}
  if(t===3&&!existingQuirks){$('levelUpResult').textContent='No existing Mech Quirk to replace.';return;}
- if(t===2&&stat(chosenPilotStat)>=2){$('levelUpResult').textContent='That Pilot stat is already +2. Choose the other stat or a different Internalisation.';return;}
- if(t===5&&stat(chosenMechStat)>=2){$('levelUpResult').textContent='That Mech stat is already +2. Choose the other stat or a different Internalisation.';return;}
+ if(t===2&&(stat(chosenPilotStat)>=2||['pilotPresence','pilotBody','mechBrawn','mechReflex'].some(id=>id!==chosenPilotStat&&stat(id)>=2))){$('levelUpResult').textContent='Only one core stat may have a +2 modifier. Choose a stat that will not create a second +2.';return;}
+ if(t===5&&(stat(chosenMechStat)>=2||['pilotPresence','pilotBody','mechBrawn','mechReflex'].some(id=>id!==chosenMechStat&&stat(id)>=2))){$('levelUpResult').textContent='Only one core stat may have a +2 modifier. Choose a stat that will not create a second +2.';return;}
  if(t===6&&(scarIndex===''||!$('battleScars').value.split('\\n').filter(Boolean)[Number(scarIndex)])){$('levelUpResult').textContent='Choose a Battle Scar to remove.';return;}
  if(m===4&&characterSave.thirdWeaponSlot){$('levelUpResult').textContent='Your third weapon slot is already unlocked. Choose a different Memory.';return;}
  let effects=[];

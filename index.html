@@ -541,7 +541,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.40</strong></footer>
+<footer class="footer"><strong>v1.19.41</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -908,7 +908,7 @@ profileSelect.addEventListener('change',()=>loadEnemyProfile(profileSelect.value
 $('combatAddEnemy').addEventListener('click',()=>{const n=$('combatEnemyProfile').value;if(!n){$('combatResult').textContent='Choose an enemy profile first.';return;}if(!addEnemy(n)){$('combatResult').textContent='Nephilim can only fight alongside other Nephilim; choose a matching enemy group.';return;}save();});$('combatGenerateEncounter').addEventListener('click',()=>{
  const level=Math.max(1,Math.min(10,num('combatPlayerLevel'))),table=encounterByLevel[Math.min(level,6)]||encounterByLevel[6];
  const specs={1:[1,1],2:[1,2],3:[3],4:[2,2],5:[1,3],6:[2,3]}[Math.min(level,6)];
- state.enemies=[];const pool=enemyCatalogue.filter(e=>!e.nephilim);specs.forEach(t=>{const choices=pool.filter(e=>e.threat===t);const chosen=choices[die()-1]||choices[0];addEnemy(chosen.name)});
+ state.enemies=[];state.log=[];state.active=false;state.round=1;state.initiative=undefined;state.engaged=false;state.analyticalUsed=false;state.ablationUsed=0;state.servoUsed=0;state.thermiteUsed=false;state.plasmaScored=false;state.whipBonusRound=0;state.shockwavePassRound=0;state.concussionTarget=undefined;state.ionRoundMode='';state.ionEvasiveStep='';state.ionNextInitiative=false;state.ionRetreat=false;state.ionReflexPending=false;state.lastDisengageSuccess=false;state.gallantActive=false;$('combatTarget').value='';$('ionTarget').value='';const pool=enemyCatalogue.filter(e=>!e.nephilim);specs.forEach(t=>{const choices=pool.filter(e=>e.threat===t);const chosen=choices[die()-1]||choices[0];addEnemy(chosen.name)});
  state.round=1;state.active=false;state.initiative=undefined;state.engaged=false;state.analyticalUsed=false;
  $('combatEncounterResult').textContent='Pilot Level '+level+': '+table+'. Random enemies selected from the matching Threat Levels.';
  const first=state.enemies[0];if(first){$('combatEnemyProfile').value=first.name;loadEnemyProfile(first.name)}else save();

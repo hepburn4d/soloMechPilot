@@ -307,16 +307,33 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #character .group[data-identity="stats"] .field:has(#mechShielding),#character .group[data-identity="stats"] .field:has(#attacks),#character .group[data-identity="stats"] .field:has(#mechBrawn),#character .group[data-identity="stats"] .field:has(#mechReflex){background:#ffbd7810;border-radius:12px;padding:8px}
 #character .progression-panel{margin-top:0}
 @media(max-width:380px){#character .dashboard-tab{font-size:11px}}
+
+/* Home navigation: clear breathing room and destination-led colour */
+#home .dashboard{margin-top:16px;gap:10px}
+#home .tile{min-height:62px;padding:14px 18px;border-radius:17px;gap:12px;justify-content:space-between}
+#home .tile-copy{padding-left:2px}
+#home .tile-copy strong{font-size:17px;letter-spacing:.01em}
+#home .tile .arrow{font-size:23px;opacity:.8}
+#home .tile[data-view="character"]{background:linear-gradient(120deg,#182a37,#2b4b55);border-color:#476571;color:#eff8f1;box-shadow:0 6px 16px #152a3625}
+#home .tile[data-view="character"] .arrow{color:#70d9d0}
+#home .tile[data-view="combat"]{background:linear-gradient(120deg,#fff0ed,#f3cbd1);border-color:#e8b8c2;color:#633c50}
+#home .tile[data-view="combat"] .arrow{color:#bd758a}
+#home .tile[data-view="story"]{background:linear-gradient(120deg,#edf8f8,#cce7eb);border-color:#b8dce2;color:#244957}
+#home .tile[data-view="story"] .arrow{color:#5c9cad}
+#home .tile[data-view="campaign"]{background:linear-gradient(120deg,#f4eff9,#e3d8ef);border-color:#d5c6e4;color:#51415f}
+#home .tile[data-view="campaign"] .arrow{color:#9276ad}
+#home .tile[data-view="rules"]{background:linear-gradient(120deg,#fff7e8,#f3e4c9);border-color:#e9d8b7;color:#65543b}
+#home .tile[data-view="rules"] .arrow{color:#ad8b52}
 </style></head>
 <body><main class="shell">
 
 <section id="home" class="view active"><div class="hero"><div class="eyebrow">SOLO MECH EXPLORATION RPG</div><h1>ION<br>HEART</h1><div class="orbit" aria-hidden="true"><span>✧</span></div></div>
 <nav class="dashboard">
-<button class="tile" data-view="character"><span class="tile-icon">▤</span><span class="tile-copy"><strong>Pilot dashboard</strong></span><span class="arrow">›</span></button>
-<button class="tile" data-view="combat"><span class="tile-icon">⚔</span><span class="tile-copy"><strong>Combat</strong></span><span class="arrow">›</span></button>
-<button class="tile" data-view="story"><span class="tile-icon">✧</span><span class="tile-copy"><strong>Story</strong></span><span class="arrow">›</span></button>
-<button class="tile" data-view="campaign"><span class="tile-icon">◈</span><span class="tile-copy"><strong>Campaign</strong></span><span class="arrow">›</span></button>
-<button class="tile" data-view="rules"><span class="tile-icon">⌘</span><span class="tile-copy"><strong>Rules</strong></span><span class="arrow">›</span></button></nav></section>
+<button class="tile" data-view="character"><span class="tile-copy"><strong>Pilot dashboard</strong></span><span class="arrow">›</span></button>
+<button class="tile" data-view="combat"><span class="tile-copy"><strong>Combat</strong></span><span class="arrow">›</span></button>
+<button class="tile" data-view="story"><span class="tile-copy"><strong>Story</strong></span><span class="arrow">›</span></button>
+<button class="tile" data-view="campaign"><span class="tile-copy"><strong>Campaign</strong></span><span class="arrow">›</span></button>
+<button class="tile" data-view="rules"><span class="tile-copy"><strong>Rules</strong></span><span class="arrow">›</span></button></nav></section>
 <section id="character" class="view"><div class="panel"><div class="panel-screws" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h2>Pilot dashboard</h2><div class="dashboard-tabs" role="tablist" aria-label="Pilot dashboard sections"><button class="dashboard-tab" type="button" role="tab" id="dashTabPilot" aria-controls="dashPanelPilot" aria-selected="true" data-dashboard-tab="pilot">Pilot</button><button class="dashboard-tab" type="button" role="tab" id="dashTabMech" aria-controls="dashPanelMech" aria-selected="false" data-dashboard-tab="mech">Mech</button><button class="dashboard-tab" type="button" role="tab" id="dashTabStats" aria-controls="dashPanelStats" aria-selected="false" data-dashboard-tab="stats">Stats</button><button class="dashboard-tab" type="button" role="tab" id="dashTabProgression" aria-controls="dashPanelProgression" aria-selected="false" data-dashboard-tab="progression">Progression</button></div>
 <form id="sheet" autocomplete="on">
 <div class="dashboard-tab-panel" id="dashPanelPilot" role="tabpanel" aria-labelledby="dashTabPilot"><div class="group" data-identity="pilot"><div class="group-head"><h3>01 · Pilot</h3><span>Who you are</span></div><div class="fields">
@@ -511,7 +528,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.14</strong></footer>
+<footer class="footer"><strong>v1.19.15</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

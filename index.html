@@ -541,7 +541,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.42</strong></footer>
+<footer class="footer"><strong>v1.19.43</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -959,10 +959,11 @@ $('combatAttack').addEventListener('click',()=>{
   }
  }
  const roster=state.enemies||[],targetIndex=$('combatTarget').value;let before,after;
- if(roster.length){const ix=targetIndex===''?0:Number(targetIndex),enemy=roster[ix];if(!enemy||enemy.shield<=0){$('combatResult').textContent='Choose an active enemy target.';return;}before=enemy.shield;after=Math.max(0,before-damage);enemy.shield=after;$('combatEnemyShield').value=after;let arcs=0;roster.forEach((other,j)=>{if(j!==ix&&other.shield>0&&arcs<chainHits){other.shield=Math.max(0,other.shield-2);arcs++;}});if(arcs)lines.push('Chain lightning struck '+arcs+' other enemy/enemies for 2 damage each');}
- else{before=num('combatEnemyShield');after=Math.max(0,before-damage);$('combatEnemyShield').value=after;}
- $('combatResult').textContent=weapon+': '+hits+'/'+attempts+' attacks · '+damage+' damage. '+((state.enemies||[]).length?(state.enemies[Number($('combatTarget').value||0)]?.name||'Enemy'):'Enemy')+' Shielding '+before+' → '+after+(after===0?' · Enemy Disabled.':'');
- note('Round '+state.round+' · '+(ranged?'Ranged':'Melee')+' · '+lines.join(' · ')+' · '+damage+' damage.');if(state.ionRoundMode==='I Won’t Miss!')state.ionRoundMode='';abilityStatus();save();
+ if(roster.length){const ix=targetIndex===''?0:Number(targetIndex),enemy=roster[ix];if(!enemy||enemy.shield<=0){$('combatResult').textContent='Choose an active enemy target.';return;}before=enemy.shield;after=Math.max(0,before-damage);enemy.shield=after;$('combatEnemyShield').value=after;let arcs=0;roster.forEach((other,j)=>{if(j!==ix&&other.shield>0&&arcs<chainHits){other.shield=Math.max(0,other.shield-2);arcs++;}});if(arcs)lines.push('Chain lightning struck '+arcs+' other enemy/enemies for 2 damage each');var chainDamage=arcs*2;}
+ else{before=num('combatEnemyShield');after=Math.max(0,before-damage);$('combatEnemyShield').value=after;var chainDamage=0;}
+ const totalDamage=damage+chainDamage;
+ $('combatResult').textContent=weapon+': '+hits+'/'+attempts+' attacks · '+totalDamage+' total damage. '+((state.enemies||[]).length?(state.enemies[Number($('combatTarget').value||0)]?.name||'Enemy'):'Enemy')+' Shielding '+before+' → '+after+(after===0?' · Enemy Disabled.':'');
+ note('Round '+state.round+' · '+(ranged?'Ranged':'Melee')+' · '+lines.join(' · ')+' · '+totalDamage+' total damage.');if(state.ionRoundMode==='I Won’t Miss!')state.ionRoundMode='';abilityStatus();save();
 });
 $('combatDefend').addEventListener('click',()=>{
  startCheck();rollInitiative();const step=$('combatWeaponStep').value,ranged=step==='ranged';if(ranged&&state.engaged){$('combatResult').textContent='Engagement Range: skip the Ranged Step until you successfully Disengage.';return;}if(state.ionEvasiveStep===step){/* Evasive defence threshold handled below */}const enemies=livingEnemies();const targets=enemies.length?enemies:[{name:$('combatEnemyName').value||'Enemy',threat:num('combatThreat'),rd:num('combatRangedDamage'),md:num('combatMeleeDamage'),nephilim:false}];

@@ -592,7 +592,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .creation-guide-foot{font-size:.72rem!important;margin-top:10px!important}
 .creation-guide-launch{width:100%;min-height:42px;margin:0 0 12px;border:1px solid #39717a;border-radius:12px;background:#203840;color:#f4f7f8;font-weight:750;letter-spacing:.01em}
 .creation-field-help{display:block;color:var(--muted,#64748b);font-size:.78rem;line-height:1.4;margin-top:5px}
-.creation-field-help strong{color:var(--text,#263238)}
+ .creation-field-help strong{color:var(--text,#263238)}
+.creation-guide-toolbar{display:flex;gap:8px;align-items:stretch;margin:0 0 12px}
+.creation-guide-toolbar .creation-guide-launch{flex:1;margin:0}
+.guidance-toggle{min-height:42px;padding:8px 12px;border:1px solid var(--border,#cbd5e1);border-radius:12px;background:var(--surface,#fff);color:var(--text,#263238);font-weight:700;white-space:nowrap}
+.creation-guide-tools{display:flex;gap:7px;align-items:flex-start}
+.creation-guide-minimise{min-height:40px;padding:7px 10px;border:1px solid #648087;border-radius:10px;background:#203840;color:#fff;font-size:.78rem}
+.creation-guide.is-floating{position:fixed;z-index:1000;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100vw - 24px));max-height:min(44vh,390px);overflow:auto;margin:0;box-shadow:0 12px 38px #0005}
+#character.guide-active{padding-bottom:calc(46vh + 24px)}
+.creation-guide.is-minimised{max-height:none;padding:10px 13px}
+.creation-guide.is-minimised .creation-guide-progress,.creation-guide.is-minimised .creation-guide-step,.creation-guide.is-minimised .creation-guide-actions,.creation-guide.is-minimised .creation-guide-foot,#creationGuideIntro{display:none}
+.creation-guide.is-minimised .creation-guide-top{align-items:center}
+.creation-guide.is-minimised h2{font-size:.98rem;margin:0}
+.creation-guide.is-minimised .eyebrow{display:none}
+@media(max-width:480px){.creation-guide.is-floating{width:calc(100vw - 16px);bottom:calc(8px + env(safe-area-inset-bottom));max-height:42vh;padding:12px}.creation-guide-toolbar{gap:6px}.guidance-toggle{padding-inline:9px;font-size:.78rem}#character.guide-active{padding-bottom:44vh}}
 @media(max-width:380px){.creation-guide{padding:13px}.creation-guide-actions{gap:6px}.creation-guide-actions button{padding-inline:10px}}
 </style>
 </head>
@@ -606,13 +619,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button class="tile" data-view="campaign"><span class="tile-copy"><strong>Mission Control</strong><small>World &amp; logbook</small></span><span class="arrow" aria-hidden="true">›</span></button>
 <button class="tile" data-view="rules"><span class="tile-copy"><strong>Field manual</strong><small>Rules &amp; reference</small></span><span class="arrow" aria-hidden="true">›</span></button></nav></section>
 <section id="character" class="view"><div class="panel"><div class="creation-guide" id="creationGuide" aria-labelledby="creationGuideTitle">
- <div class="creation-guide-top"><div><span class="eyebrow">FIRST-TIME SETUP</span><h2 id="creationGuideTitle">Create your Pilot &amp; Mech</h2><p id="creationGuideIntro">We’ll guide you through the choices. You can change them later.</p></div><button type="button" class="creation-guide-reopen" id="creationGuideClose" aria-label="Close guide">×</button></div>
+ <div class="creation-guide-top"><div><span class="eyebrow">FIRST-TIME SETUP</span><h2 id="creationGuideTitle">Create your Pilot &amp; Mech</h2><p id="creationGuideIntro">We’ll guide you through the choices. You can change them later.</p></div><div class="creation-guide-tools"><button type="button" class="creation-guide-minimise" id="creationGuideMinimise" aria-expanded="true">Minimise</button><button type="button" class="creation-guide-reopen" id="creationGuideClose" aria-label="Close guide">×</button></div></div>
  <div class="creation-guide-progress" aria-label="Creation progress"><span id="creationGuideProgress" style="width:25%"></span></div>
  <div class="creation-guide-step" id="creationGuideStep" aria-live="polite"></div>
  <div class="creation-guide-actions"><button type="button" class="action secondary" id="creationGuideBack" disabled>Back</button><span id="creationGuideCount">1 / 4</span><button type="button" class="action" id="creationGuideNext">Next</button></div>
  <p class="creation-guide-foot">You can close this guide at any time. Your choices remain on the character sheet.</p>
  </div>
- <button type="button" class="creation-guide-launch" id="creationGuideLaunch">Character guide</button>
+ <div class="creation-guide-toolbar"><button type="button" class="creation-guide-launch" id="creationGuideLaunch">Character guide</button><button type="button" class="guidance-toggle" id="guidanceToggle" aria-pressed="true">Guidance: On</button></div>
  <div class="pilot-overview" aria-label="Pilot status overview"><div class="pilot-overview-head"><div><span class="eyebrow">PILOT STATUS</span><strong id="overviewPilotName">Unnamed Pilot</strong></div><span class="pilot-overview-level">LV <b id="overviewLevel">1</b></span></div><div class="pilot-overview-grid"><div><b id="overviewShield">40</b><small>Shielding</small></div><div><b id="overviewBond">2</b><small>Sync Bond</small></div><div><b id="overviewXp">0</b><small>Circuits</small></div><div><b id="overviewTemperament">—</b><small>Temperament</small></div></div></div>
 <div class="dashboard-tabs" role="tablist" aria-label="Pilot dashboard sections"><button class="dashboard-tab" type="button" role="tab" id="dashTabPilot" aria-controls="dashPanelPilot" aria-selected="true" data-dashboard-tab="pilot">Pilot</button><button class="dashboard-tab" type="button" role="tab" id="dashTabMech" aria-controls="dashPanelMech" aria-selected="false" data-dashboard-tab="mech">Mech</button><button class="dashboard-tab" type="button" role="tab" id="dashTabStats" aria-controls="dashPanelStats" aria-selected="false" data-dashboard-tab="stats">Stats</button><button class="dashboard-tab" type="button" role="tab" id="dashTabProgression" aria-controls="dashPanelProgression" aria-selected="false" data-dashboard-tab="progression">XP</button></div>
 <form id="sheet" autocomplete="on"><input type="hidden" id="temperamentBasePresence" name="temperamentBasePresence"><input type="hidden" id="temperamentBaseBody" name="temperamentBaseBody">
@@ -811,7 +824,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.92</strong></footer>
+<footer class="footer"><strong>v1.19.93</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1778,8 +1791,18 @@ activate('world');
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const guide=$('creationGuide'),stepBox=$('creationGuideStep'),launch=$('creationGuideLaunch');
+const guide=$('creationGuide'),stepBox=$('creationGuideStep'),launch=$('creationGuideLaunch'),characterView=$('character'),minimise=$('creationGuideMinimise'),guidanceToggle=$('guidanceToggle');
 if(!guide||!stepBox||!launch)return;
+const HINT_KEY='ionHeartShowFieldGuidance';
+function setFieldGuidance(show){
+ document.querySelectorAll('.creation-field-help').forEach(el=>el.hidden=!show);
+ if(guidanceToggle){guidanceToggle.textContent='Guidance: '+(show?'On':'Off');guidanceToggle.setAttribute('aria-pressed',String(show));}
+ try{localStorage.setItem(HINT_KEY,show?'1':'0')}catch(e){}
+}
+let showFieldGuidance=true;try{showFieldGuidance=localStorage.getItem(HINT_KEY)!=='0'}catch(e){}
+if(guidanceToggle)guidanceToggle.addEventListener('click',()=>{showFieldGuidance=!showFieldGuidance;setFieldGuidance(showFieldGuidance)});
+function setMinimised(value){guide.classList.toggle('is-minimised',value);if(minimise){minimise.textContent=value?'Expand':'Minimise';minimise.setAttribute('aria-expanded',String(!value));}}
+if(minimise)minimise.addEventListener('click',()=>setMinimised(!guide.classList.contains('is-minimised')));
 const steps=[
  {title:'01 · Your Pilot',copy:'Choose your Pilot’s origin, goal and temperament. These define their background, motivation and personality.',tip:'Pilot name and appearance are optional flavour. Temperament also grants a gameplay benefit, which the app applies for you.',tab:'pilot',target:'pilotOrigin'},
  {title:'02 · Your Mech',copy:'Choose how your Pilot came to own the Mech, its civilian specialisation and its weight class.',tip:'Weight class sets starting Shielding, Brawn and Reflex. Light favours speed, Heavy favours durability, and Medium balances both.',tab:'mech',target:'mechWeight'},
@@ -1799,8 +1822,8 @@ function render(){
  try{localStorage.setItem('ionHeartCreationGuideStep',String(current))}catch(e){}
  showTab(x.tab);
 }
-function open(){let done=false;try{done=localStorage.getItem('ionHeartCreationGuideComplete')==='1'}catch(e){}if(done)current=0;guide.hidden=false;launch.hidden=true;render();guide.scrollIntoView({behavior:'smooth',block:'start'})}
-function close(){guide.hidden=true;launch.hidden=false}
+function open(){let done=false;try{done=localStorage.getItem('ionHeartCreationGuideComplete')==='1'}catch(e){}if(done)current=0;guide.hidden=false;launch.hidden=true;guide.classList.add('is-floating');characterView.classList.add('guide-active');setMinimised(false);render();const target=$(steps[current].target);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});}
+function close(){guide.hidden=true;launch.hidden=false;guide.classList.remove('is-floating','is-minimised');characterView.classList.remove('guide-active');}
 $('creationGuideNext').addEventListener('click',()=>{
  if(current<steps.length-1){current++;render();const target=$(steps[current].target);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});}
  else{try{localStorage.setItem('ionHeartCreationGuideComplete','1')}catch(e){}close();showTab('pilot');}
@@ -1810,7 +1833,7 @@ $('creationGuideClose').addEventListener('click',close);
 launch.addEventListener('click',open);
 let complete=false;try{complete=localStorage.getItem('ionHeartCreationGuideComplete')==='1'}catch(e){}
 const hasExistingCharacter=['pilotName','mechName','pilotOrigin','pilotGoal','pilotTemperament','mechOrigin','mechWeight'].some(id=>{const el=$(id);return el&&String(el.value||'').trim()!=='';});
-if(complete||hasExistingCharacter){guide.hidden=true;launch.hidden=false;}else{guide.hidden=false;launch.hidden=true;render();}
+if(complete||hasExistingCharacter){guide.hidden=true;launch.hidden=false;}else{guide.hidden=false;launch.hidden=true;guide.classList.add('is-floating');characterView.classList.add('guide-active');render();}
 const help={
  pilotOrigin:'Where your Pilot comes from. This gives them a place and culture in the Astral Union.',
  pilotGoal:'What drives your Pilot to travel so far from settled space. Use it as a story prompt.',
@@ -1827,6 +1850,7 @@ const help={
  mechAppearance:'Optional story detail. Describe the shape, colours or features that make this Mech distinctive.'
 };
 Object.keys(help).forEach(id=>{const field=$(id);if(!field)return;const wrap=field.closest('.field');if(!wrap||wrap.querySelector('.creation-field-help'))return;const p=document.createElement('small');p.className='creation-field-help';p.textContent=help[id];field.insertAdjacentElement('afterend',p);});
+setFieldGuidance(showFieldGuidance);
 const later=$('dashPanelStats');if(later){const note=later.querySelector('.stat-note');if(note)note.textContent='Starting values are calculated from your choices. Leave these alone during setup; adjust them later for level-ups and campaign changes.';}
 })();
 </script>

@@ -359,7 +359,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #combat #combatAftermathPanel{margin-top:14px;border:1px solid #8ca99b55;background:#ffffff08}#combat #aftermathChoiceField{margin-top:12px}#combat #aftermathChoiceField[hidden]{display:none!important}#combat #aftermathResult{margin-top:10px;line-height:1.5}#combat #resolveBattleScar:disabled{opacity:.45}
 #campaign #journeyPlanner .fields{margin-top:10px}#campaign #journeyPlanner .hint{margin-top:10px}
 
-/* v1.19.86 — Combat: high-alert tactical console */
+/* v1.19.87 — Combat: high-alert tactical console */
 #combat{--combat-red:#ff4b43;--combat-red-dark:#8e2427;--combat-amber:#ffc247;--combat-steel:#252a2d;--combat-panel:#171b1e;--combat-edge:#596166;--combat-text:#f4eee4}
 #combat .combat-console{position:relative;overflow:hidden;margin-top:0;padding:0 16px 18px;background:radial-gradient(ellipse at 92% 0%,#7e24252b,transparent 38%),linear-gradient(160deg,#252a2d 0%,#171b1e 65%,#202326 100%);border:1px solid #60676b;border-radius:16px;color:var(--combat-text);box-shadow:0 12px 30px #120f0f30,inset 0 1px #ffffff12}
 #combat .combat-hazard-band{height:10px;margin:0 -16px 13px;background:repeating-linear-gradient( -55deg,#111416 0 10px,#111416 10px 15px,#f4bd36 15px 23px,#f4bd36 23px 28px);border-bottom:1px solid #f4bd3670;box-shadow:0 2px 8px #0008}
@@ -406,7 +406,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 @media(max-width:420px){#combat .combat-console{padding-left:12px;padding-right:12px}#combat .combat-hazard-band{margin-left:-12px;margin-right:-12px}#combat .combat-console>h2{font-size:22px}#combat .combat-tab{font-size:10px;letter-spacing:.03em}#combat .combat-stage .actions .action{min-width:0;padding:9px 7px}}
 
 
-/* v1.19.86 — Campaign Mission Control information architecture */
+/* v1.19.87 — Campaign Mission Control information architecture */
 #campaign .panel:first-child{padding-top:15px}
 #campaign .mission-control-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;color:#8f7ca3;font-size:9px;font-weight:950;letter-spacing:.14em}
 #campaign .mission-control-heading span:last-child{color:#648c83}
@@ -437,7 +437,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 @media(max-width:420px){#campaign .campaign-nav{gap:4px;margin-left:-4px;margin-right:-4px}#campaign .campaign-tab{font-size:10px;min-height:45px;padding:6px 1px}#campaign .mission-control-heading{font-size:8px}#campaign .campaign-location-card{padding:12px}}
 
 
-/* v1.19.86 — Rules field manual */
+/* v1.19.87 — Rules field manual */
 #rules .panel{padding-top:15px;background:linear-gradient(160deg,#252a2c,#1c2225);border:1px solid #596166;color:#eee9df;box-shadow:0 10px 28px #15191b20}
 #rules .field-manual-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;color:#e7bd69;font-size:9px;font-weight:950;letter-spacing:.14em}
 #rules .field-manual-kicker span:last-child{color:#aab4b1}
@@ -473,6 +473,65 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #rules #ruleEmpty{margin-top:12px;background:#30383b;border:1px dashed #8a7770;color:#f2dfca}
 #rules .rule-tab:focus-visible,#rules .rule-clear:focus-visible,#rules .rule-card summary:focus-visible{outline:3px solid #f0ca75;outline-offset:2px}
 @media(max-width:420px){#rules .panel{padding-left:13px;padding-right:13px}#rules .rule-tab{font-size:9px;min-height:44px}#rules .rule-card summary{font-size:12px;padding-left:11px}#rules .rule-body{font-size:12px;padding:11px 12px}}
+
+
+/* v1.19.87 — Mobile-wide usability and touch-target pass */
+:root{scroll-behavior:smooth;--tap-min:44px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+.shell{width:min(100%,720px);padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.view{min-width:0;scroll-margin-top:12px}
+.view .panel{min-width:0;overflow-wrap:anywhere}
+button,[role=button],summary{touch-action:manipulation}
+button{ -webkit-appearance:none }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline-offset:3px}
+.field input,.field select,.field textarea{min-height:48px;font-size:16px;max-width:100%}
+.field textarea{min-height:88px}
+.action,.rule-tab,.dashboard-tab,.combat-tab,.campaign-tab,.archive-back,.home-fab{min-height:44px}
+.actions{align-items:stretch}
+.actions .action{flex:1 1 135px;min-width:0;overflow-wrap:anywhere}
+.fields,.summary,.check-layout{min-width:0}
+.fields>.field,.summary>.stat{min-width:0}
+.summary .stat{overflow-wrap:anywhere}
+.group,.rule-card,.event-resolver,.result-box,.campaign-location-card{min-width:0;max-width:100%}
+.rule-tabs{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#character .dashboard-tabs{position:sticky;top:0;z-index:6;padding:7px 0;background:var(--panel)}
+#combat .combat-tabs,#campaign .campaign-nav{top:0;scroll-margin-top:0}
+#story .story-progress{scroll-margin-top:8px}
+#campaign .campaign-nav{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#campaign .campaign-tab{white-space:normal;overflow-wrap:anywhere}
+#rules .rule-card summary{min-height:50px;align-items:center}
+#rules .rule-body,#story .story-stage,#campaign .campaign-timeline-item{overflow-wrap:anywhere;word-break:normal}
+#combat .combat-stage .actions .action{min-height:48px}
+#home .tile{min-height:62px}
+.home-fab{width:54px;height:54px;right:max(14px,env(safe-area-inset-right));bottom:max(14px,calc(14px + env(safe-area-inset-bottom)))}
+.footer{padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+@media(max-width:480px){
+ .shell{padding-left:12px;padding-right:12px}
+ .panel{padding:15px 12px;border-radius:17px}
+ .group{padding:12px;border-radius:14px}
+ .fields{gap:10px}
+ .actions{gap:8px}
+ .actions .action{flex-basis:calc(50% - 4px);padding:10px 9px}
+ .summary{gap:6px}
+ .stat{padding:8px 4px}
+ #character .dashboard-tabs{gap:5px}
+ #character .dashboard-tab{padding:7px 3px}
+ #story .story-player-panel{padding:0}
+ #story .story-stage{padding:14px 12px}
+ #campaign .campaign-nav{margin-left:-2px;margin-right:-2px}
+}
+@media(max-width:360px){
+ .shell{padding-left:10px;padding-right:10px}
+ .panel{padding-left:10px;padding-right:10px}
+ .fields{grid-template-columns:minmax(0,1fr)}
+ .field.full{grid-column:1/-1}
+ .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #campaign .campaign-nav{grid-template-columns:repeat(5,minmax(62px,1fr))}
+ #character .dashboard-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #character .dashboard-tab{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style></head>
 <body><main class="shell">
 
@@ -681,7 +740,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.86</strong></footer>
+<footer class="footer"><strong>v1.19.87</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

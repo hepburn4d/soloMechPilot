@@ -564,7 +564,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.78</strong></footer>
+<footer class="footer"><strong>v1.19.79</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1284,7 +1284,7 @@ function renderWorldState(){
  const parts=[];
  if(data.systemData){const x=data.systemData;parts.push('System · '+[x.territory,x.star,x.planets+' planets','Corporate interest: '+x.corp,'Anomaly: '+x.anomaly].filter(Boolean).join(' · '))}
  if(data.planetData){const x=data.planetData;parts.push('Planet · '+[x.type,x.species,'Biomes: '+(x.biomes||[]).join(', ')].filter(Boolean).join(' · '))}
- if(data.settlementData){const x=data.settlementData;parts.push('Settlement · '+[x.name||data.settlement,x.name,'Buildings: '+x.buildings,'Population: '+x.people,'Core amenities: 4','Additional: '+(x.amenities||[]).join(', ')].filter(Boolean).join(' · '))}
+ if(data.settlementData){const x=data.settlementData;parts.push('Settlement · '+[x.name||data.settlement,'Buildings: '+x.buildings,'Population: '+x.people,'Core amenities: 4','Additional: '+(x.amenities||[]).join(', ')].filter(Boolean).join(' · '))}
  if(parts.length)worldLog('Saved world details',parts.join('. '));else worldLog('Ready to explore','Generate a system, then a planet and settlement. Generated details are saved with your campaign.');
 }
 $('campGenerateSystem').addEventListener('click',()=>{
@@ -1300,7 +1300,7 @@ $('campGenerateSystem').addEventListener('click',()=>{
  worldLog(systemName,territory+' · '+star+' · '+count+' planets · Corporate interest: '+corp+' · Galactic anomaly: '+anomaly+'.');
 });
 $('campGeneratePlanet').addEventListener('click',()=>{
- if(!(data.system||$('campSystem').value.trim())){$('campWorldResult').innerHTML='<strong>Generate a system first</strong><p>A planet belongs to a star system.</p>';return}
+ if(!data.system){$('campWorldResult').innerHTML='<strong>Generate a system first</strong><p>A planet belongs to a star system.</p>';return}
  data.settlement='';data.size='';data.settlementData=null;data.amenities=[];
 
  const types=['Ice Planet','Superhabitable Planet','Desert Planet','Iron/metal Planet','Hycean Planet','Chthonian Planet'];
@@ -1312,7 +1312,7 @@ $('campGeneratePlanet').addEventListener('click',()=>{
  worldLog(name,type+' · '+species+' · Biomes: '+chosen.join(', ')+'.');
 });
 $('campGenerateSettlement').addEventListener('click',()=>{
- if(!(data.planet||$('campPlanet').value.trim())){$('campWorldResult').innerHTML='<strong>Generate a planet first</strong><p>A settlement belongs to a planet.</p>';return}
+ if(!data.planet){$('campWorldResult').innerHTML='<strong>Generate a planet first</strong><p>A settlement belongs to a planet.</p>';return}
 
  const r=d6(),types={1:{name:'Fledgling Hamlet',buildings:'10–20',people:'10–60',extras:1},2:{name:'Burgeoning Village',buildings:'20–50',people:'60–200',extras:2},3:{name:'Burgeoning Village',buildings:'20–50',people:'60–200',extras:2},4:{name:'Bustling Town',buildings:'50–200',people:'200–1,000',extras:3},5:{name:'Bustling Town',buildings:'50–200',people:'200–1,000',extras:3},6:{name:'Sprawling Municipality',buildings:'200+',people:'1,000+',extras:4}};
  const x=types[r],names=['New Horizon','Ciochara','Wayfarer’s Rest','Aster Reach','Morrowgate','Brightwater'];const name=names[d6()-1],extra=['Watering hole','Rest and relaxation','Gymnasia','Library','Cultural curiosity'],chosen=[];

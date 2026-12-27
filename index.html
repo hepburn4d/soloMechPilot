@@ -541,7 +541,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.36</strong></footer>
+<footer class="footer"><strong>v1.19.37</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -849,7 +849,7 @@ function loadEnemyProfile(name){
  $('combatEnemyDescription').textContent=e.desc+' Threat '+e.threat+' · Shielding '+e.shield+' · Ranged: '+e.ranged+' ('+e.rd+') · Melee: '+e.melee+' ('+e.md+').';
  state.combatEnemyProfile=e.name;save();
 }
-function enemyFromProfile(name){const p=enemyCatalogue.find(x=>x.name===name);return p?{name:p.name,threat:p.threat,shield:p.shield,maxShield:p.shield,rd:p.rd,md:p.md,ranged:p.ranged,melee:p.melee,nephilim:!!p.nephilim,aura:!!p.aura,rangedCount:p.rangedCount||p.threat}:null}
+function enemyFromProfile(name){const p=enemyCatalogue.find(x=>x.name===name);return p?{name:p.name,threat:p.threat,shield:p.shield,maxShield:p.shield,rd:p.rd,md:p.md,ranged:p.ranged,melee:p.melee,nephilim:!!p.nephilim,aura:!!p.aura,rangedCount:p.ranged==='None'?0:(p.rangedCount??p.threat)}:null}
 function addEnemy(name){const e=enemyFromProfile(name);if(!e)return false;state.enemies=state.enemies||[];if(e.nephilim&&state.enemies.some(x=>!x.nephilim))return false;if(!e.nephilim&&state.enemies.some(x=>x.nephilim))return false;let history=[];try{history=JSON.parse(localStorage.getItem('ion-heart-enemy-history-v1')||'[]')}catch(err){}e.foughtBefore=history.includes(e.name);if(!history.includes(e.name)){history.push(e.name);localStorage.setItem('ion-heart-enemy-history-v1',JSON.stringify(history))}state.enemies.push(e);return true}
 function dailyTraits(){try{return JSON.parse(localStorage.getItem('ion-heart-daily-v1')||'{}')}catch(e){return {}}}
 function saveDailyTraits(d){localStorage.setItem('ion-heart-daily-v1',JSON.stringify(d))}
@@ -971,7 +971,7 @@ $('combatDefend').addEventListener('click',()=>{
  targets.forEach(enemy=>{
   let incoming=(ranged?enemy.rd:enemy.md)+((state.enemies||[]).some(e=>e.aura&&e.shield>0)&&!enemy.aura?1:0);
   if(ranged&&state.plasmaScored)incoming=Math.max(0,incoming-2);
-  for(let i=0;i<(ranged?(enemy.rangedCount||enemy.threat):enemy.threat);i++){
+  for(let i=0;i<(ranged?(enemy.rangedCount??enemy.threat):enemy.threat);i++){
    let damageTaken=incoming;
    if(ranged&&damageTaken>0&&a==='thermite flare launchers'&&!state.thermiteUsed){damageTaken=Math.max(0,damageTaken-3);state.thermiteUsed=true;lines.push('Thermite flare launchers: first Ranged hit reduced by 3');}
    if(state.round<=2&&a==='tn field projector')damageTaken=Math.max(0,damageTaken-1);

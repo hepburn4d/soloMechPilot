@@ -489,7 +489,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.14.1</strong></footer>
+<footer class="footer"><strong>v1.15.0</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1038,16 +1038,50 @@ const amenityInfo={
 'Library':'Add +1 to one Pilot Presence Check of your choice.',
 'Cultural curiosity':'Gain one free Heroic Action without spending a Sync Bond Point.'
 };
+
+function character(){try{return JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}')}catch(e){return {}}}
+function writeCharacter(c){localStorage.setItem('ion-heart-character-v1',JSON.stringify(c));['mechShielding','pilotPresence','pilotBody','rangedWeapon','rangedDamage','meleeWeapon','meleeDamage','auxSystem','battleScars'].forEach(id=>{const el=$(id);if(el&&c[id]!==undefined)el.value=c[id]});['input','change'].forEach(type=>{['mechShielding','pilotPresence','pilotBody','rangedWeapon','rangedDamage','meleeWeapon','meleeDamage','auxSystem','battleScars'].forEach(id=>{const el=$(id);if(el)el.dispatchEvent(new Event(type,{bubbles:true}))})})}
+function check(stat,modifier=0){const c=character(),raw=d6(),mod=Number(c[stat]||0)+modifier,total=raw+mod;return {raw,mod,total,success:raw===6||(raw!==1&&total>=4)}}
+function recordAmenity(name,note,outcome){data.amenities.push({name,note,outcome});data.activities.push({name:'Settlement amenity: '+name,note,cost:2});save();$('campAmenityResult').innerHTML='<strong>'+name+'</strong><p>'+outcome+'</p>'}
+function weaponRoll(table){return d6()+d6()}
+const rangedStock=['Auto Blaster','Beam Oculus','Scattergun','Railgun','Plasma Launcher','Turbo Laser','Electro Volter','Bolt Thrower','Rocket Pod','Shockwave Suppressor','Mortar Cannon'];
+const meleeStock=['Thunder Gauntlet','Neutron Lance','Power Blade','Concussion Maul','Roto Saw','Molecular Whip','Martial Staff','Diamond Claws','Forge Hammer','Beam Sword','Fusion Axe'];
+const rangedDamage={'Auto Blaster':'3+D6','Beam Oculus':'5+D6','Scattergun':'3+D6','Railgun':'7+D6','Plasma Launcher':'5+D6','Turbo Laser':'3+D6','Electro Volter':'2+D6','Bolt Thrower':'5+D6','Rocket Pod':'4+D6','Shockwave Suppressor':'4+D6','Mortar Cannon':'4+D6'};
+const meleeDamage={'Thunder Gauntlet':'3+D6','Neutron Lance':'4+D6','Power Blade':'3+D6','Concussion Maul':'3+D6','Roto Saw':'4+D6','Molecular Whip':'4+D6','Martial Staff':'3+D6','Diamond Claws':'4+D6','Forge Hammer':'6+D6','Beam Sword':'4+D6','Fusion Axe':'4+D6'};
+const auxStock=['Ablation armour','Liquid-metal armaments','Mass accelerator','Servo balancer','Thermite flare launchers','TN Field projector'];
+let tradingStock=null;
 $('campUseAmenity').addEventListener('click',()=>{
  const name=$('campAmenity').value,used=data.activities.reduce((n,x)=>n+(Number(x.cost)||1),0);
  if(data.amenities.length>=2||used+2>7){$('campAmenityResult').innerHTML='<strong>Daily limit reached</strong><p>Up to two amenities and seven activities per day.</p>';return}
- const note=$('campAmenityNote').value.trim();data.amenities.push({name,note});data.activities.push({name:'Settlement amenity: '+name,note,cost:2});
- let outcome=amenityInfo[name];
- if(name==='Mech Workshop'){const heal=d6()+d6()+d6(),c=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}');const current=Number(c.mechShielding||0);const cap=Number(c.maxMechShielding||current+heal);c.mechShielding=String(Math.min(cap,current+heal));localStorage.setItem('ion-heart-character-v1',JSON.stringify(c));const el=$('mechShielding');if(el)el.value=c.mechShielding;outcome+=' Applied workshop repair: +'+(Number(c.mechShielding)-current)+' Shielding ('+heal+' rolled, maximum '+cap+').';}
- if(name==='Rest and relaxation'){const c=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}');c.ionTemp=Number(c.ionTemp||0)+1;localStorage.setItem('ion-heart-character-v1',JSON.stringify(c));outcome+=' +1 Temporary Sync Bond recorded.';}
- if(name==='Library'){outcome+=' Keep this +1 for a single chosen Pilot Presence Check.'}
- save();$('campAmenityResult').innerHTML='<strong>'+name+'</strong><p>'+outcome+'</p>';
+ const note=$('campAmenityNote').value.trim(),c=character();let outcome=amenityInfo[name],detail='';
+ if(name==='Mech Workshop'){
+  const heal=d6()+d6()+d6(),weight=c.mechWeight||'Medium',base={Light:34,Medium:40,Heavy:46}[weight]||40,cap=base+(c.pilotTemperament==='Reflective'?3:0),before=Number(c.mechShielding||0),after=Math.min(cap,before+heal);
+  c.mechShielding=String(after);writeCharacter(c);detail='Repair roll '+heal+' (3D6): Shielding '+before+' → '+after+' / '+cap+'. ';
+  const scar=String(c.battleScars||'').trim();
+  if(scar){const result=check('pilotPresence',-1);detail+='Scar removal check: D6 '+result.raw+(result.mod>=0?' +':' ')+result.mod+' = '+result.total+'. '+(result.success?'Success — remove one recorded Battle Scar.':'Failure — no scar removed.');if(result.success){const lines=scar.split(/\n|;/).map(x=>x.trim()).filter(Boolean);c.battleScars=lines.length>1?lines.slice(1).join('\n'):'';writeCharacter(c)}}else detail+='No Battle Scars recorded to remove.';
+  outcome=detail;
+ }else if(name==='Settlement Hall'){
+  const r=check('pilotPresence');outcome='Pilot Presence: D6 '+r.raw+(r.mod>=0?' +':' ')+r.mod+' = '+r.total+'. '+(r.success?'Success — you may begin a Story Circuit from the Story tab.':'Failure — the Hall offers leads, but no Circuit is started.');
+ }else if(name==='Gymnasia'){
+  const a=check('pilotBody',-1),b=check('pilotBody',-1),pass=a.success&&b.success;outcome='Pilot Body checks at −1: '+a.raw+(a.mod>=0?' +':' ')+a.mod+' = '+a.total+' ('+(a.success?'pass':'fail')+'); '+b.raw+(b.mod>=0?' +':' ')+b.mod+' = '+b.total+' ('+(b.success?'pass':'fail')+'). '+(pass?'Both pass: Pilot Body increases by +1.':'Both checks must pass; no increase.');if(pass){c.pilotBody=String(Number(c.pilotBody||0)+1);writeCharacter(c)}
+ }else if(name==='Watering hole'){
+  const r=check('pilotBody');outcome='Competition: Pilot Body D6 '+r.raw+(r.mod>=0?' +':' ')+r.mod+' = '+r.total+'. '+(r.success?'Success — the locals are impressed; decide what opportunity or favour follows.':'Failure — a memorable, if ill-advised, defeat.');
+ }else if(name==='Rest and relaxation'){
+  const daily=JSON.parse(localStorage.getItem('ion-heart-daily-v1')||'{}');daily.temporaryBond=Number(daily.temporaryBond||0)+1;localStorage.setItem('ion-heart-daily-v1',JSON.stringify(daily));outcome='Gain 1 Temporary Sync Bond Point. Daily total: '+daily.temporaryBond+'.';
+ }else if(name==='Library'){
+  const daily=JSON.parse(localStorage.getItem('ion-heart-daily-v1')||'{}');daily.libraryPresenceBonus=1;localStorage.setItem('ion-heart-daily-v1',JSON.stringify(daily));outcome='A +1 bonus is ready for one Pilot Presence Check today. Apply it manually when rolling that check.';
+ }else if(name==='Cultural curiosity'){
+  const daily=JSON.parse(localStorage.getItem('ion-heart-daily-v1')||'{}');daily.freeHeroicAction=true;localStorage.setItem('ion-heart-daily-v1',JSON.stringify(daily));outcome='Gain one free Heroic Action today. It does not spend a Sync Bond Point.';
+ }else if(name==='Trading Post'){
+  const rr=weaponRoll(),mr=weaponRoll(),ar=d6(),ri=Math.max(0,Math.min(10,rr-2)),mi=Math.max(0,Math.min(10,mr-2));
+  tradingStock={ranged:rangedStock[ri],melee:meleeStock[mi],aux:auxStock[ar-1],rangedRoll:rr,meleeRoll:mr,auxRoll:ar};
+  outcome='Stock generated: Ranged '+tradingStock.ranged+' (2D6 '+rr+'); Melee '+tradingStock.melee+' (2D6 '+mr+'); Auxiliary '+tradingStock.aux+' (D6 '+ar+'). Choose one category to exchange below.';
+  detail='<div class="field"><label for="campTradeSlot">Exchange slot</label><select id="campTradeSlot"><option value="ranged">Ranged weapon</option><option value="melee">Melee weapon</option><option value="aux">Auxiliary system</option></select></div><button type="button" class="action primary" id="campApplyTrade">Apply selected stock</button>';
+ }
+ recordAmenity(name,note,outcome);
+ if(detail){$('campAmenityResult').innerHTML+='<div class="hint">'+detail+'</div>';if(name==='Trading Post')$('campApplyTrade').addEventListener('click',()=>{const slot=$('campTradeSlot').value,c=character();if(slot==='ranged'){c.rangedWeapon=tradingStock.ranged;c.rangedDamage=rangedDamage[tradingStock.ranged];}else if(slot==='melee'){c.meleeWeapon=tradingStock.melee;c.meleeDamage=meleeDamage[tradingStock.melee];}else c.auxSystem=tradingStock.aux;writeCharacter(c);$('campAmenityResult').innerHTML='<strong>Trade complete</strong><p>Installed '+(slot==='ranged'?tradingStock.ranged:slot==='melee'?tradingStock.melee:tradingStock.aux)+'. Previous equipment replaced.</p>';});}
 });
+
 $('campRollTravel').addEventListener('click',()=>{
  const gate=d6();if(gate<3){$('campTravelResult').innerHTML='<strong>No encounter</strong><p>Travel roll: '+gate+'. The journey passes quietly.</p>';return}
  const typeRoll=d6(),type=typeRoll<=2?'Friendly':typeRoll<=4?'Mysterious':'Hostile',r=d6();

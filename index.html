@@ -564,7 +564,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.74</strong></footer>
+<footer class="footer"><strong>v1.19.75</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1189,15 +1189,20 @@ $('campAddAmenity').addEventListener('click',()=>{const name=$('campAmenity').va
 $('campNewDay').addEventListener('click',()=>{if(!confirm('Start a new campaign day? Daily activities, amenities and daily abilities will reset. Unused Temporary Sync Bond Points remain.'))return;resetDailyResources(1,false);save();$('campLocationStatus').textContent='Day '+data.day+' started. Daily activities and amenities reset.'});
 $('campRecordEncounter').addEventListener('click',()=>{if(data.activities.reduce((n,x)=>n+(Number(x.cost)||1),0)>=7){$('campBackupStatus').textContent='Daily activity limit reached. Start a new day before recording another encounter.';return;}const title=$('campEncounterName').value.trim()||'Travelling encounter';const text=$('campEncounterType').value+' encounter. '+$('campEncounterOutcome').value.trim();let story={circuit:null,events:0,entries:[]};try{story=JSON.parse(localStorage.getItem('ion-heart-story-v1')||'null')||story}catch(e){}story.entries=story.entries||[];story.entries.push({type:'note',title,text,date:new Date().toLocaleString()});localStorage.setItem('ion-heart-story-v1',JSON.stringify(story));data.encounters.push({title,type:$('campEncounterType').value});data.activities.push({name:'Travelling Encounter',note:title,cost:1});save();$('campEncounterName').value='';$('campEncounterOutcome').value='';});
 function campaignStorageSnapshot(){const storage={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ion-heart-'))storage[k]=localStorage.getItem(k)}return storage}
+function campaignStorySummary(storage){
+ const raw=storage['ion-heart-story-v1'];if(!raw)return {active:0,archived:0,entries:0};
+ const story=JSON.parse(raw);return {active:story.circuit&&!story.completed?1:0,archived:Array.isArray(story.archives)?story.archives.length:0,entries:Array.isArray(story.entries)?story.entries.length:0};
+}
 function validateCampaignBackup(x){
  if(!x||x.format!=='ION-HEART-CAMPAIGN'||x.version!==1||!x.storage||typeof x.storage!=='object'||Array.isArray(x.storage))throw Error('This is not a supported ION Heart backup.');
  const entries=Object.entries(x.storage);if(!entries.length)throw Error('The backup contains no campaign data.');
  if(entries.length>200)throw Error('The backup contains too many records.');
  let bytes=0;for(const [k,v] of entries){if(typeof k!=='string'||!k.startsWith('ion-heart-')||typeof v!=='string')throw Error('The backup contains an invalid record.');bytes+=k.length+v.length;if(bytes>10*1024*1024)throw Error('The backup is larger than the 10 MB safety limit.');}
  if(!Object.prototype.hasOwnProperty.call(x.storage,'ion-heart-character-v1'))throw Error('The backup is missing the Pilot and Mech record.');
- return {count:entries.length,bytes};
+ let story={active:0,archived:0,entries:0};if(Object.prototype.hasOwnProperty.call(x.storage,'ion-heart-story-v1')){let saved;try{saved=JSON.parse(x.storage['ion-heart-story-v1'])}catch(e){throw Error('The Story Circuit record contains unreadable data.')}if(!saved||typeof saved!=='object'||Array.isArray(saved)||!Array.isArray(saved.entries)||('archives'in saved&&!Array.isArray(saved.archives))||(saved.circuit!==null&&saved.circuit!==undefined&&(typeof saved.circuit!=='object'||Array.isArray(saved.circuit))))throw Error('The Story Circuit record has an unexpected structure.');if(Array.isArray(saved.archives)&&saved.archives.some(a=>!a||typeof a!=='object'||Array.isArray(a)||('entries'in a&&!Array.isArray(a.entries))))throw Error('A Story Circuit archive has an unexpected structure.');story=campaignStorySummary(x.storage)}
+ return {count:entries.length,bytes,story};
 }
-$('campExport').addEventListener('click',()=>{try{const storage=campaignStorageSnapshot(),all={format:'ION-HEART-CAMPAIGN',version:1,exportedAt:new Date().toISOString(),storage},json=JSON.stringify(all,null,2),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ion-heart-campaign-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('campBackupStatus').textContent='Backup ready · '+Object.keys(storage).length+' records · '+(blob.size/1024).toFixed(1)+' KB.'}catch(err){$('campBackupStatus').textContent='Backup failed. Check available device storage and try again.'}});
+$('campExport').addEventListener('click',()=>{try{const storage=campaignStorageSnapshot(),story=campaignStorySummary(storage),all={format:'ION-HEART-CAMPAIGN',version:1,exportedAt:new Date().toISOString(),storage},json=JSON.stringify(all,null,2),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ion-heart-campaign-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('campBackupStatus').textContent='Backup ready · '+Object.keys(storage).length+' records · '+story.active+' active / '+story.archived+' archived Circuits · '+story.entries+' logbook entries · '+(blob.size/1024).toFixed(1)+' KB.'}catch(err){$('campBackupStatus').textContent='Backup failed. Check saved data and available device storage.'}});
 $('campImport').addEventListener('click',()=>$('campImportFile').click());
 function runSaveAudit(){
  const root=$('saveAuditResults'),summary=$('saveAuditSummary');if(!root||!summary)return;
@@ -1228,13 +1233,13 @@ function runSaveAudit(){
 $('runSaveAudit').addEventListener('click',runSaveAudit);
 $('campImportFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;const status=$('campBackupStatus');try{
  if(file.size>10*1024*1024)throw Error('Backup is larger than the 10 MB safety limit.');
- const x=JSON.parse(await file.text()),info=validateCampaignBackup(x),date=x.exportedAt&& !Number.isNaN(Date.parse(x.exportedAt))?new Date(x.exportedAt).toLocaleString():'Unknown date';
- if(!confirm('Restore '+info.count+' campaign records ('+(info.bytes/1024).toFixed(1)+' KB) from '+date+'?\n\nAll current ION Heart data on this device will be replaced. Export a backup of this device first if you may need to undo this.'))return;
+ const x=JSON.parse(await file.text()),info=validateCampaignBackup(x),date=x.exportedAt&& !Number.isNaN(Date.parse(x.exportedAt))?new Date(x.exportedAt).toLocaleString():'Unknown date',storyInfo=info.story.active+' active / '+info.story.archived+' archived Circuits · '+info.story.entries+' logbook entries';
+ if(!confirm('Restore '+info.count+' campaign records ('+(info.bytes/1024).toFixed(1)+' KB) from '+date+'?\n'+storyInfo+'\n\nAll current ION Heart data on this device will be replaced. Export a backup of this device first if you may need to undo this.'))return;
  const previous=campaignStorageSnapshot();
  try{
   Object.keys(previous).forEach(k=>localStorage.removeItem(k));
   Object.entries(x.storage).forEach(([k,v])=>localStorage.setItem(k,v));
-  status.textContent='Campaign restored · '+info.count+' records. Reloading…';
+  status.textContent='Campaign restored · '+info.count+' records · '+storyInfo+'. Reloading…';
   location.reload();
  }catch(writeError){
   Object.keys(localStorage).filter(k=>k.startsWith('ion-heart-')).forEach(k=>localStorage.removeItem(k));

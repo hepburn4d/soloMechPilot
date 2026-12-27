@@ -357,7 +357,54 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #storyPlayer #storyStageSetup .field.full{grid-column:1/-1}
 @media(max-width:480px){#storyPlayer #storyStageSetup .fields{grid-template-columns:minmax(0,1fr)}#storyPlayer #storyStageSetup .field select{font-size:16px;min-height:56px}}
 #combat #combatAftermathPanel{margin-top:14px;border:1px solid #8ca99b55;background:#ffffff08}#combat #aftermathChoiceField{margin-top:12px}#combat #aftermathChoiceField[hidden]{display:none!important}#combat #aftermathResult{margin-top:10px;line-height:1.5}#combat #resolveBattleScar:disabled{opacity:.45}
-#campaign #journeyPlanner .fields{margin-top:10px}#campaign #journeyPlanner .hint{margin-top:10px}</style></head>
+#campaign #journeyPlanner .fields{margin-top:10px}#campaign #journeyPlanner .hint{margin-top:10px}
+
+/* v1.19.84 — Combat: high-alert tactical console */
+#combat{--combat-red:#ff4b43;--combat-red-dark:#8e2427;--combat-amber:#ffc247;--combat-steel:#252a2d;--combat-panel:#171b1e;--combat-edge:#596166;--combat-text:#f4eee4}
+#combat .combat-console{position:relative;overflow:hidden;margin-top:0;padding:0 16px 18px;background:radial-gradient(ellipse at 92% 0%,#7e24252b,transparent 38%),linear-gradient(160deg,#252a2d 0%,#171b1e 65%,#202326 100%);border:1px solid #60676b;border-radius:16px;color:var(--combat-text);box-shadow:0 12px 30px #120f0f30,inset 0 1px #ffffff12}
+#combat .combat-hazard-band{height:10px;margin:0 -16px 13px;background:repeating-linear-gradient( -55deg,#111416 0 10px,#111416 10px 15px,#f4bd36 15px 23px,#f4bd36 23px 28px);border-bottom:1px solid #f4bd3670;box-shadow:0 2px 8px #0008}
+#combat .combat-console-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 5px;color:#ffcc69;font-size:9px;font-weight:950;letter-spacing:.17em}
+#combat .combat-console-kicker span:last-child{color:#c2c8c7}
+#combat .combat-console>h2{display:flex;align-items:center;gap:9px;margin:0;color:#fff4e7;font-size:25px;letter-spacing:.015em;text-transform:uppercase}
+#combat .combat-console>h2:before{content:"";width:5px;height:25px;flex:none;background:var(--combat-red);box-shadow:0 0 12px #ff4b4388}
+#combat .combat-console>.intro{margin:7px 0 13px;color:#c2c8c7;font-size:12px;line-height:1.45}
+#combat .combat-tabs{background:#171b1e;border-bottom:1px solid #596166;padding:8px 0 10px;gap:6px}
+#combat .combat-tab{position:relative;border:1px solid #646c70;border-radius:5px;background:linear-gradient(180deg,#41484c,#292e31);color:#e0e0d9;font-size:11px;font-weight:950;letter-spacing:.07em;text-transform:uppercase;box-shadow:inset 0 1px #ffffff20,0 3px 0 #0c0e0f;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%)}
+#combat .combat-tab.active{background:linear-gradient(180deg,#ffcf66,#d99b2d);border-color:#ffe09a;color:#211b12;box-shadow:inset 0 1px #fff5cf,0 3px 0 #80571b,0 0 13px #ffbe3c35}
+#combat .combat-stage>.group,#combat .combat-stage .group{background:linear-gradient(145deg,#292f33,#1e2326);border:1px solid #535c60;border-radius:9px;box-shadow:inset 0 1px #ffffff0a,0 5px 13px #0002}
+#combat .group-head{border-bottom:1px solid #ffffff16}
+#combat .group-head h3,#combat #ionCorePanel>h3{color:#ffca62!important;font-size:12px!important;letter-spacing:.12em;text-transform:uppercase}
+#combat .group-head span{color:#aeb8b7!important}
+#combat .field label{color:#cbd0cb!important;font-size:10px!important;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+#combat .field input,#combat .field select,#combat .field textarea{background:linear-gradient(180deg,#101416,#1b2023)!important;border:1px solid #626b6e!important;border-radius:5px!important;color:#fff5e7!important;box-shadow:inset 0 2px 5px #0008!important;color-scheme:dark}
+#combat .field input:focus,#combat .field select:focus,#combat .field textarea:focus{outline:2px solid #ffc247!important;border-color:#ffc247!important}
+#combat .hint{background:linear-gradient(145deg,#202629,#191e21)!important;border:1px solid #535e62!important;border-left:3px solid #d49b35!important;border-radius:5px!important;color:#e0e2dc!important}
+#combat .summary{gap:7px}
+#combat .stat{position:relative;background:linear-gradient(155deg,#353d40,#242a2d)!important;border:1px solid #727b7c!important;border-radius:6px!important;color:#fff0d8!important;box-shadow:inset 0 1px #ffffff12,0 3px 0 #0d1011}
+#combat .stat b{color:#ffcf6c!important;font-variant-numeric:tabular-nums}
+#combat .stat small{color:#c2c9c5!important;font-size:9px!important;letter-spacing:.08em;text-transform:uppercase}
+#combat .action{position:relative;border-radius:5px!important;border:1px solid #70797b!important;background:linear-gradient(180deg,#50585c,#303639)!important;color:#f5f0e6!important;font-size:11px!important;font-weight:950!important;letter-spacing:.035em;text-transform:uppercase;box-shadow:inset 0 1px #ffffff28,0 4px 0 #101315,0 5px 8px #0003;transition:transform .08s ease,filter .08s ease}
+#combat .action:active{transform:translateY(3px);box-shadow:inset 0 1px #ffffff20,0 1px 0 #101315;filter:brightness(1.12)}
+#combat .action.primary{background:linear-gradient(180deg,#ff6257,#b92c2c)!important;border-color:#ff8b78!important;color:#fff!important;box-shadow:inset 0 1px #ffffff40,0 4px 0 #681b20,0 5px 10px #0004}
+#combat .action.secondary{background:linear-gradient(180deg,#596267,#343b3f)!important;border-color:#778184!important;color:#f3f0e8!important}
+#combat .action.danger{background:repeating-linear-gradient(-55deg,#181a1b 0 8px,#181a1b 8px 12px,#b42d2d 12px 20px,#b42d2d 20px 24px)!important;border:1px solid #ff7770!important;color:#fff!important;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px #ffffff35,0 4px 0 #4d1719}
+#combat #combatAttack{box-shadow:inset 0 1px #ffffff40,0 4px 0 #681b20,0 0 15px #ff4b4330}
+#combat #combatDefend{border-color:#d4a94e!important}
+#combat .combat-enemy-card{background:linear-gradient(145deg,#30373a,#1b2023)!important;border:1px solid #6a7476!important;border-radius:7px!important}
+#combat .combat-enemy-threat{color:#ffca62!important;border-color:#d49b3580!important}
+#combat .combat-enemy-shield-label b{color:#ff766c!important}
+#combat .combat-shield-track{border-radius:2px!important}
+#combat .combat-shield-track span{background:linear-gradient(90deg,#b52f30,#ff6658)!important}
+#combat #combatAftermathPanel{border:1px solid #b94a42!important;background:linear-gradient(145deg,#332526,#242123)!important}
+#combat #combatAftermathPanel .group-head h3{color:#ff8176!important}
+#combat #combatAftermathPanel .hint{border-left-color:#e64c43!important}
+#combat .combat-log{border-color:#535c60!important;color:#e6e8e2!important}
+#combat .combat-log p{border-color:#424a4d!important}
+#combat #combatLog:empty:after{color:#aab3b2}
+#combat .combat-stage[data-stage-panel="log"] .action.danger{margin-top:8px}
+#combat .combat-tab:focus-visible,#combat .action:focus-visible{outline:3px solid #ffd16c!important;outline-offset:3px}
+@media(max-width:420px){#combat .combat-console{padding-left:12px;padding-right:12px}#combat .combat-hazard-band{margin-left:-12px;margin-right:-12px}#combat .combat-console>h2{font-size:22px}#combat .combat-tab{font-size:10px;letter-spacing:.03em}#combat .combat-stage .actions .action{min-width:0;padding:9px 7px}}
+</style></head>
 <body><main class="shell">
 
 <section id="home" class="view active"><div class="hero"><div class="eyebrow">SOLO MECH EXPLORATION RPG</div><h1>ION<br>HEART</h1><div class="orbit" aria-hidden="true"><span>✧</span></div></div>
@@ -424,8 +471,8 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="group"><div class="group-head"><h3>Level-up history</h3><span>Saved locally</span></div><div id="levelUpHistory" class="combat-log">No level-ups recorded.</div></div>
 </div><div id="saveStatus" class="save-line" role="status">Saved on this device</div><div class="actions progression-tools"><button type="button" class="action primary" id="exportBtn">Export</button><button type="button" class="action secondary" id="importBtn">Import</button><button type="button" class="action danger" id="resetBtn">Reset</button><input id="importFile" type="file" accept="application/json" hidden></div></div>
 </div></div></section>
-<section id="combat" class="view"><div class="panel combat-panel" id="combatConsole">
- <h2>Combat console</h2><p class="intro">Resolve attacks, defence and disengagement. Combat is saved on this device.</p>
+<section id="combat" class="view"><div class="panel combat-panel combat-console" id="combatConsole">
+ <div class="combat-hazard-band" aria-hidden="true"></div><div class="combat-console-kicker"><span>TACTICAL SYSTEM</span><span>FIELD OPERATIONS</span></div><h2>Combat console</h2><p class="intro">Resolve attacks, defence and disengagement. Combat is saved on this device.</p>
  <div class="combat-tabs" role="tablist" aria-label="Combat stages"><button type="button" class="combat-tab active" data-combat-stage="setup">01 Setup</button><button type="button" class="combat-tab" data-combat-stage="fight">02 Fight</button><button type="button" class="combat-tab" data-combat-stage="log">03 Log</button></div>
  <div class="combat-stage" data-stage-panel="setup">
  <div class="group"><div class="group-head"><h3>01 · Opponent</h3><span>Enemy profile</span></div><div class="fields">
@@ -564,7 +611,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.83</strong></footer>
+<footer class="footer"><strong>v1.19.84</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

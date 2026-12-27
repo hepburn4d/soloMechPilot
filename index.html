@@ -359,7 +359,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #combat #combatAftermathPanel{margin-top:14px;border:1px solid #8ca99b55;background:#ffffff08}#combat #aftermathChoiceField{margin-top:12px}#combat #aftermathChoiceField[hidden]{display:none!important}#combat #aftermathResult{margin-top:10px;line-height:1.5}#combat #resolveBattleScar:disabled{opacity:.45}
 #campaign #journeyPlanner .fields{margin-top:10px}#campaign #journeyPlanner .hint{margin-top:10px}
 
-/* v1.19.85 — Combat: high-alert tactical console */
+/* v1.19.86 — Combat: high-alert tactical console */
 #combat{--combat-red:#ff4b43;--combat-red-dark:#8e2427;--combat-amber:#ffc247;--combat-steel:#252a2d;--combat-panel:#171b1e;--combat-edge:#596166;--combat-text:#f4eee4}
 #combat .combat-console{position:relative;overflow:hidden;margin-top:0;padding:0 16px 18px;background:radial-gradient(ellipse at 92% 0%,#7e24252b,transparent 38%),linear-gradient(160deg,#252a2d 0%,#171b1e 65%,#202326 100%);border:1px solid #60676b;border-radius:16px;color:var(--combat-text);box-shadow:0 12px 30px #120f0f30,inset 0 1px #ffffff12}
 #combat .combat-hazard-band{height:10px;margin:0 -16px 13px;background:repeating-linear-gradient( -55deg,#111416 0 10px,#111416 10px 15px,#f4bd36 15px 23px,#f4bd36 23px 28px);border-bottom:1px solid #f4bd3670;box-shadow:0 2px 8px #0008}
@@ -406,7 +406,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 @media(max-width:420px){#combat .combat-console{padding-left:12px;padding-right:12px}#combat .combat-hazard-band{margin-left:-12px;margin-right:-12px}#combat .combat-console>h2{font-size:22px}#combat .combat-tab{font-size:10px;letter-spacing:.03em}#combat .combat-stage .actions .action{min-width:0;padding:9px 7px}}
 
 
-/* v1.19.85 — Campaign Mission Control information architecture */
+/* v1.19.86 — Campaign Mission Control information architecture */
 #campaign .panel:first-child{padding-top:15px}
 #campaign .mission-control-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;color:#8f7ca3;font-size:9px;font-weight:950;letter-spacing:.14em}
 #campaign .mission-control-heading span:last-child{color:#648c83}
@@ -435,6 +435,44 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 #campaign #campaignRoadmapPanel .stat{background:#fff;border:1px solid #e2d7e9}
 #campaign .campaign-nav[hidden]{display:none!important}
 @media(max-width:420px){#campaign .campaign-nav{gap:4px;margin-left:-4px;margin-right:-4px}#campaign .campaign-tab{font-size:10px;min-height:45px;padding:6px 1px}#campaign .mission-control-heading{font-size:8px}#campaign .campaign-location-card{padding:12px}}
+
+
+/* v1.19.86 — Rules field manual */
+#rules .panel{padding-top:15px;background:linear-gradient(160deg,#252a2c,#1c2225);border:1px solid #596166;color:#eee9df;box-shadow:0 10px 28px #15191b20}
+#rules .field-manual-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;color:#e7bd69;font-size:9px;font-weight:950;letter-spacing:.14em}
+#rules .field-manual-kicker span:last-child{color:#aab4b1}
+#rules .panel>h2{margin:0;color:#fff2dc;font-size:25px;letter-spacing:-.02em;text-transform:uppercase}
+#rules .panel>.intro{margin:5px 0 14px;color:#bbc4bf;font-size:12px;line-height:1.45}
+#rules .rule-search-console{padding:12px;border:1px solid #5c6668;border-radius:9px;background:linear-gradient(145deg,#30383b,#22282b);box-shadow:inset 0 1px #ffffff10}
+#rules .rule-search-console .field{margin:0}
+#rules .rule-search-console .field label{color:#e7bd69;font-size:10px;font-weight:950;letter-spacing:.12em}
+#rules .rule-search-console input{min-height:49px;border:1px solid #687578;border-radius:5px;background:#121719;color:#f7f0e4;font-size:16px;box-shadow:inset 0 2px 5px #0008}
+#rules .rule-search-console input::placeholder{color:#899794}
+#rules .rule-search-console input:focus{outline:2px solid #e7bd69;border-color:#e7bd69}
+#rules .rule-search-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+#rules #ruleResultCount{font-size:9px;font-weight:950;letter-spacing:.12em;color:#bdc7c2}
+#rules .rule-clear{min-height:35px;padding:6px 10px;border:1px solid #77817f;border-radius:4px;background:linear-gradient(180deg,#485154,#30383b);color:#f1e9dc;font-size:9px;font-weight:950;letter-spacing:.08em}
+#rules .rule-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px 0;padding:0 0 10px;border-bottom:1px solid #566064}
+#rules .rule-tab{min-width:0;min-height:42px;padding:6px 3px;border:1px solid #596367;border-radius:5px;background:#30383b;color:#cbd2cc;font-size:10px;font-weight:900;box-shadow:0 2px 0 #111618}
+#rules .rule-tab.active{background:linear-gradient(180deg,#e8c36e,#c49a43);border-color:#f5d995;color:#27231b;box-shadow:inset 0 1px #fff4ce,0 2px 0 #80612c}
+#rules #ruleList{display:grid;gap:8px}
+#rules .rule-card{overflow:hidden;border:1px solid #525e61;border-radius:7px;background:linear-gradient(145deg,#30383b,#22282b);box-shadow:inset 0 1px #ffffff0b,0 3px 8px #0002}
+#rules .rule-card[hidden]{display:none!important}
+#rules .rule-card summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:53px;padding:12px 38px 12px 13px;color:#f2eee4;font-size:13px;font-weight:900;list-style:none;cursor:pointer}
+#rules .rule-card summary::-webkit-details-marker{display:none}
+#rules .rule-card summary:after{content:"+";position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#e7bd69;font-size:20px;font-weight:500}
+#rules .rule-card[open] summary:after{content:"−"}
+#rules .rule-card summary span{flex:none;color:#e7bd69;font-size:9px;font-weight:850;letter-spacing:.04em}
+#rules .rule-card[open] summary{border-bottom:1px solid #ffffff18;background:#ffffff05}
+#rules .rule-body{padding:12px 14px 14px;color:#d4dcd5;font-size:12px;line-height:1.6}
+#rules .rule-body p{margin:0 0 10px}
+#rules .rule-body p:last-child{margin-bottom:0}
+#rules .rule-body ul,#rules .rule-body ol{padding-left:19px;margin:7px 0 10px}
+#rules .rule-body li{padding:2px 0}
+#rules .rule-body b{color:#f1cd7c}
+#rules #ruleEmpty{margin-top:12px;background:#30383b;border:1px dashed #8a7770;color:#f2dfca}
+#rules .rule-tab:focus-visible,#rules .rule-clear:focus-visible,#rules .rule-card summary:focus-visible{outline:3px solid #f0ca75;outline-offset:2px}
+@media(max-width:420px){#rules .panel{padding-left:13px;padding-right:13px}#rules .rule-tab{font-size:9px;min-height:44px}#rules .rule-card summary{font-size:12px;padding-left:11px}#rules .rule-body{font-size:12px;padding:11px 12px}}
 </style></head>
 <body><main class="shell">
 
@@ -625,8 +663,8 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 </div>
 <div class="panel" style="margin-top:14px"><h2>Master roadmap</h2><p class="intro">Tick off capabilities as they are implemented and verified. Progress is saved on this device.</p><div class="summary" style="grid-template-columns:1fr 1fr"><div class="stat"><b id="roadmapDone">0</b><small>Complete</small></div><div class="stat"><b id="roadmapTotal">0</b><small>Total</small></div></div><div class="progress-track"><span id="roadmapBar"></span></div><div id="roadmapList"></div></div>
 </section>
-<section id="rules" class="view"><div class="panel"><h2>Rules reference</h2><p class="intro">Quick answers at the table. Search a term or open a topic.</p>
-<div class="field"><label for="ruleSearch">Find a rule</label><input id="ruleSearch" type="search" placeholder="e.g. critical hit, Sync Bond, activities"></div>
+<section id="rules" class="view"><div class="panel"><div class="field-manual-kicker"><span>ION HEART · FIELD MANUAL</span><span>REFERENCE / 01</span></div><h2>Field manual</h2><p class="intro">Search the rules or filter by operation.</p>
+<div class="rule-search-console"><div class="field"><label for="ruleSearch">SEARCH INDEX</label><input id="ruleSearch" type="search" placeholder="Critical hit, Sync Bond, activities…"></div><div class="rule-search-meta"><span id="ruleResultCount" aria-live="polite">12 REFERENCES</span><button type="button" id="ruleClearSearch" class="rule-clear">CLEAR SEARCH</button></div></div>
 <div class="rule-tabs" role="group" aria-label="Rule topics"><button class="rule-tab active" data-rule-filter="all">All</button><button class="rule-tab" data-rule-filter="play">Play</button><button class="rule-tab" data-rule-filter="combat">Combat</button><button class="rule-tab" data-rule-filter="core">Ion Core</button><button class="rule-tab" data-rule-filter="journey">Journey</button></div>
 <div id="ruleList">
 <details class="rule-card" id="rule-checks" data-topic="play"><summary>Checks <span>pp. 44–47</span></summary><div class="rule-body"><p>Roll 1D6 + the relevant modifier. Usually, 4+ succeeds unless the prompt sets another target.</p><ul><li>Natural 1: automatic failure.</li><li>Natural 6: automatic success.</li><li><b>Pilot Presence:</b> persuade, intimidate, perceive or reason.</li><li><b>Pilot Body:</b> physical feats.</li><li><b>Mech Brawn:</b> strength or toughness.</li><li><b>Mech Reflex:</b> quick reactions and agility.</li></ul><p>A failed check is part of the story; describe what happens next.</p></div></details>
@@ -643,7 +681,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.85</strong></footer>
+<footer class="footer"><strong>v1.19.86</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -942,8 +980,8 @@ document.getElementById('rollPromptNode').addEventListener('click',()=>{showStor
 document.getElementById('addEntry').addEventListener('click',()=>{setTimeout(()=>showStoryStage(4),0)});
 initStoryPlayer();
 const ruleSearch=document.getElementById('ruleSearch'),ruleCards=[...document.querySelectorAll('.rule-card')],ruleTabs=[...document.querySelectorAll('.rule-tab')];let ruleFilter='all';
-function filterRules(){const q=ruleSearch.value.trim().toLowerCase();let shown=0;ruleCards.forEach(card=>{const matchTopic=ruleFilter==='all'||card.dataset.topic===ruleFilter,matchText=!q||card.textContent.toLowerCase().includes(q);card.hidden=!(matchTopic&&matchText);if(!card.hidden)shown++});document.getElementById('ruleEmpty').hidden=shown!==0}
-ruleSearch.addEventListener('input',filterRules);ruleTabs.forEach(tab=>tab.addEventListener('click',()=>{ruleFilter=tab.dataset.ruleFilter;ruleTabs.forEach(t=>t.classList.toggle('active',t===tab));filterRules()}));
+function filterRules(){const q=ruleSearch.value.trim().toLowerCase();let shown=0;ruleCards.forEach(card=>{const matchTopic=ruleFilter==='all'||card.dataset.topic===ruleFilter,matchText=!q||card.textContent.toLowerCase().includes(q);card.hidden=!(matchTopic&&matchText);if(!card.hidden)shown++});document.getElementById('ruleEmpty').hidden=shown!==0;const count=document.getElementById('ruleResultCount');if(count)count.textContent=shown+' / '+ruleCards.length+' REFERENCES'}
+ruleSearch.addEventListener('input',filterRules);ruleTabs.forEach(tab=>tab.addEventListener('click',()=>{ruleFilter=tab.dataset.ruleFilter;ruleTabs.forEach(t=>t.classList.toggle('active',t===tab));filterRules()}));document.getElementById('ruleClearSearch').addEventListener('click',()=>{ruleSearch.value='';ruleSearch.focus();filterRules()});filterRules();
 
 
 const thirdRanged={'Auto Blaster':'3+D6','Beam Oculus':'5+D6','Scattergun':'3+D6','Railgun':'7+D6','Plasma Launcher':'5+D6','Turbo Laser':'3+D6','Electro Volter':'2+D6','Bolt Thrower':'5+D6','Rocket Pod':'4+D6','Shockwave Suppressor':'4+D6','Mortar Cannon':'4+D6'};

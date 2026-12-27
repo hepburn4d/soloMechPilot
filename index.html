@@ -532,7 +532,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  #character .dashboard-tab{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-</style></head>
+</style>
+<style>
+/* v1.19.88 — Storage write failure guard */
+#storageFailureNotice{position:fixed;z-index:9999;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));max-width:680px;margin:0 auto;padding:13px 14px;border:1px solid #d69a42;border-radius:14px;background:#fff5df;color:#51360f;box-shadow:0 8px 28px #241a1026;display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4}
+#storageFailureNotice[hidden]{display:none}
+#storageFailureNotice .storage-failure-copy{flex:1;min-width:0}
+#storageFailureNotice strong{display:block;margin-bottom:2px}
+#storageFailureNotice button{min-height:40px;border:1px solid #a9792e;border-radius:9px;background:#fff;color:#51360f;padding:7px 11px;font:inherit;font-weight:650;white-space:nowrap}
+#storageFailureNotice .storage-failure-close{min-width:40px;padding:5px;font-size:20px}
+@media(max-width:380px){#storageFailureNotice{left:8px;right:8px;padding:10px;gap:8px;font-size:12px}#storageFailureNotice button{padding:6px 8px}}
+</style>
+</head>
 <body><main class="shell">
 
 <section id="home" class="view active"><div class="hero"><div class="eyebrow">SOLO MECH EXPLORATION RPG</div><h1>ION<br>HEART</h1><div class="orbit" aria-hidden="true"><span>✧</span></div></div>
@@ -740,7 +751,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.87</strong></footer>
+<footer class="footer"><strong>v1.19.88</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1685,6 +1696,22 @@ const tabs=Array.from(root.querySelectorAll('[data-campaign-tab]'));
 function activate(area){tabs.forEach(tab=>{const active=tab.dataset.campaignTab===area;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;});root.querySelectorAll('[data-campaign-area]').forEach(panel=>{panel.hidden=panel.dataset.campaignArea!==area;});}
 tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab.dataset.campaignTab));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();let next=index;if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;if(event.key==='ArrowRight')next=(index+1)%tabs.length;if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;tabs[next].focus();activate(tabs[next].dataset.campaignTab);});});
 activate('world');
+})();
+</script>
+
+<script>
+(()=>{
+ 'use strict';
+ let appStorage;try{appStorage=window.localStorage}catch(e){}
+ if(!appStorage||!window.Storage)return;
+ const notice=document.createElement('aside');notice.id='storageFailureNotice';notice.hidden=true;notice.setAttribute('role','alert');notice.setAttribute('aria-live','assertive');
+ notice.innerHTML='<div class="storage-failure-copy"><strong>Campaign data could not be saved</strong><span>Your latest change may be missing. Open Mission Control and export a backup before refreshing or closing this page.</span></div><button type="button" id="storageFailureOpen">Backup</button><button type="button" class="storage-failure-close" aria-label="Dismiss warning">×</button>';
+ document.body.appendChild(notice);
+ const show=()=>{notice.hidden=false};
+ notice.querySelector('.storage-failure-close').addEventListener('click',()=>{notice.hidden=true});
+ notice.querySelector('#storageFailureOpen').addEventListener('click',()=>{const nav=document.querySelector('[data-view="campaign"]');if(nav)nav.click();const exportButton=document.getElementById('campExport');if(exportButton)exportButton.click();});
+ const nativeSet=Storage.prototype.setItem;
+ Storage.prototype.setItem=function(key,value){try{return nativeSet.call(this,key,value)}catch(error){if(this===appStorage)show();throw error}};
 })();
 </script>
 </body></html>

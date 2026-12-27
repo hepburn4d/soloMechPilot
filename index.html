@@ -541,7 +541,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.28</strong></footer>
+<footer class="footer"><strong>v1.19.29</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1030,6 +1030,7 @@ function render(){const level=Number($('level').value)||1,ready=Math.max(0,Math.
 $('progressCircuit').addEventListener('click',()=>{data.circuits++;save()});
 $('applyLevelUp').addEventListener('click',()=>{
  if(Math.floor(data.circuits/2)<=data.levelUps)return;
+ const campaign=JSON.parse(localStorage.getItem('ion-heart-campaign-v1')||'{}');if(!String(campaign.settlement||'').trim()){$('levelUpResult').textContent='Return to a settlement and record its name on the Campaign tab before levelling up.';return;}
  const m=rollChoice('levelMemory'),l=rollChoice('levelLocation'),t=rollChoice('levelInternalisation'),pair=m+'-'+t;
  if((data.usedPairs||[]).includes(pair)){$('levelUpResult').textContent='That Memory and Internalisation combination has already occurred. Choose a different combination.';return;}
  // Validate every selected reward before changing any character data.
@@ -1052,6 +1053,7 @@ $('applyLevelUp').addEventListener('click',()=>{
  if(t===5){const id=$('levelMechStatChoice').value;if(stat(id)>=2){$('levelUpResult').textContent='That Mech stat is already +2. Choose the other stat.';return;}$(id).value=stat(id)+1;effects.push((id==='mechBrawn'?'Mech Brawn':'Mech Reflex')+' +1')}
  if(t===6){const idx=$('levelScarChoice').value;if(idx===''){$('levelUpResult').textContent='Choose a Battle Scar to remove.';return;}const parts=$('battleScars').value.split('\n').filter(Boolean);parts.splice(Number(idx),1);$('battleScars').value=parts.join('\n');effects.push('Battle Scar removed')}
  const nextLevel=stat('level')+1,temperament=$('levelTemperament').value;
+ if(temperament&&(data.levelUps+1)%4!==0){$('levelUpResult').textContent='Temperament may only change on every fourth level-up. Keep your current Temperament for this level.';return;}
  if(temperament){const old=$('pilotTemperament').value;if(old==='Outgoing')$('pilotPresence').value=stat('pilotPresence')-1;if(old==='Reflective'){$('pilotBody').value=stat('pilotBody')-1;$('mechShielding').value=Math.max(0,stat('mechShielding')-3);}if(temperament==='Outgoing')$('pilotPresence').value=stat('pilotPresence')+1;if(temperament==='Reflective'){$('pilotBody').value=stat('pilotBody')+1;$('mechShielding').value=stat('mechShielding')+3;}$('pilotTemperament').value=temperament;effects.push('Temperament: '+(old||'none')+' → '+temperament+' ('+temperamentBonus[temperament]+')')}
  $('level').value=nextLevel;data.levelUps++;data.usedPairs=data.usedPairs||[];data.usedPairs.push(pair);const record={level:nextLevel,memory:memories[m],location:locations[l],thought:thoughts[t],effect:effects.join('; ')||'No additional effect'};data.history.push(record);$('levelUpResult').textContent='Level '+record.level+' · '+record.memory+' '+record.location+' '+record.thought+' Effects: '+record.effect+'.';$('levelQuirk').value='';save();
 });

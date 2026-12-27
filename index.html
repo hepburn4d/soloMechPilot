@@ -563,16 +563,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:380px){#home .tile{min-height:70px;padding:10px 11px;gap:10px}#home .tile .tile-icon{width:41px;height:41px;border-radius:12px;font-size:22px}#home .tile-copy strong{font-size:15px}#home .tile-copy small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#home .tile{transition:none}}
 </style>
+
+<style>
+/* v1.19.90 — Combat alert tile and icon-free main menu */
+#home .tile .tile-icon{display:none}
+#home .tile{gap:10px}
+#home .tile[data-view="combat"]{border:3px solid transparent;border-radius:17px;background:linear-gradient(145deg,#282d32,#171b20) padding-box,repeating-linear-gradient(135deg,#f4c344 0 9px,#252a30 9px 18px) border-box;color:#fff7e7;box-shadow:0 5px 15px #211b1530}
+#home .tile[data-view="combat"] .tile-copy strong{text-transform:uppercase;letter-spacing:.075em;font-weight:850}
+#home .tile[data-view="combat"] .tile-copy small{color:#f3d78f;opacity:1;text-transform:uppercase;letter-spacing:.09em;font-weight:650}
+#home .tile[data-view="combat"] .arrow{color:#f4c344}
+#home .tile[data-view="combat"]:active{box-shadow:0 2px 8px #211b1550}
+@media(prefers-reduced-motion:reduce){#home .tile[data-view="combat"]{transition:none}}
+</style>
 </head>
 <body><main class="shell">
 
 <section id="home" class="view active"><div class="hero"><div class="eyebrow">SOLO MECH EXPLORATION RPG</div><h1>ION<br>HEART</h1><div class="orbit" aria-hidden="true"><span>✧</span></div></div>
 <nav class="dashboard" aria-label="ION Heart main menu">
-<button class="tile" data-view="character"><span class="tile-icon menu-icon-pilot" aria-hidden="true">◈</span><span class="tile-copy"><strong>Pilot dashboard</strong><small>Pilot &amp; Mech</small></span><span class="arrow" aria-hidden="true">›</span></button>
-<button class="tile" data-view="combat"><span class="tile-icon menu-icon-combat" aria-hidden="true">⚔</span><span class="tile-copy"><strong>Combat console</strong><small>Tactical operations</small></span><span class="arrow" aria-hidden="true">›</span></button>
-<button class="tile" data-view="story"><span class="tile-icon menu-icon-story" aria-hidden="true">✧</span><span class="tile-copy"><strong>Story Circuit</strong><small>Scenes &amp; choices</small></span><span class="arrow" aria-hidden="true">›</span></button>
-<button class="tile" data-view="campaign"><span class="tile-icon menu-icon-campaign" aria-hidden="true">⌖</span><span class="tile-copy"><strong>Mission Control</strong><small>World &amp; logbook</small></span><span class="arrow" aria-hidden="true">›</span></button>
-<button class="tile" data-view="rules"><span class="tile-icon menu-icon-rules" aria-hidden="true">▤</span><span class="tile-copy"><strong>Field manual</strong><small>Rules &amp; reference</small></span><span class="arrow" aria-hidden="true">›</span></button></nav></section>
+<button class="tile" data-view="character"><span class="tile-copy"><strong>Pilot dashboard</strong><small>Pilot &amp; Mech</small></span><span class="arrow" aria-hidden="true">›</span></button>
+<button class="tile" data-view="combat"><span class="tile-copy"><strong>Combat console</strong><small>Tactical operations</small></span><span class="arrow" aria-hidden="true">›</span></button>
+<button class="tile" data-view="story"><span class="tile-copy"><strong>Story Circuit</strong><small>Scenes &amp; choices</small></span><span class="arrow" aria-hidden="true">›</span></button>
+<button class="tile" data-view="campaign"><span class="tile-copy"><strong>Mission Control</strong><small>World &amp; logbook</small></span><span class="arrow" aria-hidden="true">›</span></button>
+<button class="tile" data-view="rules"><span class="tile-copy"><strong>Field manual</strong><small>Rules &amp; reference</small></span><span class="arrow" aria-hidden="true">›</span></button></nav></section>
 <section id="character" class="view"><div class="panel"><div class="pilot-overview" aria-label="Pilot status overview"><div class="pilot-overview-head"><div><span class="eyebrow">PILOT STATUS</span><strong id="overviewPilotName">Unnamed Pilot</strong></div><span class="pilot-overview-level">LV <b id="overviewLevel">1</b></span></div><div class="pilot-overview-grid"><div><b id="overviewShield">40</b><small>Shielding</small></div><div><b id="overviewBond">2</b><small>Sync Bond</small></div><div><b id="overviewXp">0</b><small>Circuits</small></div><div><b id="overviewTemperament">—</b><small>Temperament</small></div></div></div>
 <div class="dashboard-tabs" role="tablist" aria-label="Pilot dashboard sections"><button class="dashboard-tab" type="button" role="tab" id="dashTabPilot" aria-controls="dashPanelPilot" aria-selected="true" data-dashboard-tab="pilot">Pilot</button><button class="dashboard-tab" type="button" role="tab" id="dashTabMech" aria-controls="dashPanelMech" aria-selected="false" data-dashboard-tab="mech">Mech</button><button class="dashboard-tab" type="button" role="tab" id="dashTabStats" aria-controls="dashPanelStats" aria-selected="false" data-dashboard-tab="stats">Stats</button><button class="dashboard-tab" type="button" role="tab" id="dashTabProgression" aria-controls="dashPanelProgression" aria-selected="false" data-dashboard-tab="progression">XP</button></div>
 <form id="sheet" autocomplete="on"><input type="hidden" id="temperamentBasePresence" name="temperamentBasePresence"><input type="hidden" id="temperamentBaseBody" name="temperamentBaseBody">
@@ -771,7 +783,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.89</strong></footer>
+<footer class="footer"><strong>v1.19.90</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';

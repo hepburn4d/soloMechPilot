@@ -529,7 +529,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="actions"><button type="button" class="action primary" id="campUseAmenity">Use amenity</button><button type="button" class="action secondary" id="campAddAmenity">Record only</button></div>
 <div class="result-box" id="campAmenityResult"><strong>Settlement services</strong><p>Every settlement has a Hall, Workshop, Space Port and Trading Post. Additional amenities are generated with the settlement.</p></div>
 </div>
-<div class="group"><div class="group-head"><h3>Travelling encounter</h3><span>Handbook · pp.62–64</span></div><div class="actions"><button type="button" class="action primary" id="campRollTravel">Roll travel encounter</button></div><div class="result-box" id="campTravelResult"><strong>On the road</strong><p>Roll once between locations. A 3+ on D6 triggers an encounter.</p></div></div>
+<div class="group"><div class="group-head"><h3>Travelling encounter</h3><span>Handbook · pp.62–64</span></div><div class="actions"><button type="button" class="action primary" id="campRollTravel">Roll travel encounter</button></div><div class="result-box" id="campTravelResult"><strong>On the road</strong><p>Roll once between locations. A 3+ on D6 triggers an encounter.</p></div><div id="campTravelResolve" class="fields" hidden><div class="field"><label for="campTravelCheck">Check</label><select id="campTravelCheck"><option value="presence">Pilot Presence</option><option value="body">Pilot Body</option><option value="brawn">Mech Brawn</option><option value="reflex">Mech Reflex</option></select></div><div class="field"><label for="campTravelRoll">Check roll</label><button type="button" class="action secondary" id="campTravelResolveBtn">Roll check</button></div><div class="field full"><label for="campTravelNote">Decision / outcome</label><textarea id="campTravelNote" placeholder="Record your choice or what happened…"></textarea></div><div class="field full"><button type="button" class="action primary" id="campTravelRecordBtn">Resolve & add to Logbook</button></div></div></div>
 <div class="group"><div class="group-head"><h3>Travelling encounter</h3><span>Quick record</span></div><div class="fields"><div class="field"><label for="campEncounterType">Encounter type</label><select id="campEncounterType"><option>Peaceful</option><option>Protective</option><option>Dangerous</option></select></div><div class="field"><label for="campEncounterName">Encounter name</label><input id="campEncounterName" placeholder="Encounter title"></div><div class="field full"><label for="campEncounterOutcome">Outcome / journal note</label><textarea id="campEncounterOutcome" placeholder="What did you discover?"></textarea></div></div><div class="actions"><button class="action primary" id="campRecordEncounter">Add to Logbook</button></div></div>
 <div class="group campaign-history-group"><div class="group-head"><h3>Journey timeline</h3><span id="campTimelineCount">0 records</span></div><div id="campTimeline" class="campaign-timeline"><div class="campaign-timeline-empty">Your journey will appear here as you travel and explore.</div></div></div>
 <div class="group"><div class="group-head"><h3>Campaign backup</h3><span>All local data</span></div><p class="intro">Export or restore Pilot, Story, progression, combat, daily resources and campaign records together.</p><div class="actions"><button class="action primary" id="campExport">Export campaign</button><button class="action secondary" id="campImport">Restore campaign</button><input id="campImportFile" type="file" accept="application/json" hidden></div><div class="hint" id="campBackupStatus">Your existing local data is not changed until a valid backup is selected.</div></div>
@@ -554,7 +554,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.19.48</strong></footer>
+<footer class="footer"><strong>v1.19.49</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -1217,17 +1217,59 @@ $('campUseAmenity').addEventListener('click',()=>{
  if(name==='Trading Post')attachTradeControls();
 });
 
+let activeTravelEncounter=null,travelCheckResult=null;
 $('campRollTravel').addEventListener('click',()=>{
- const used=data.activities.reduce((n,x)=>n+(Number(x.cost)||1),0);if(!data.pendingTravelEncounter){$('campTravelResult').innerHTML='<strong>No journey recorded</strong><p>Record travel between locations first. You can roll once for each journey.</p>';return}if(used+1>7){$('campTravelResult').innerHTML='<strong>No activities remaining</strong><p>Start a new day before rolling another travelling encounter.</p>';return}const gate=d6();data.pendingTravelEncounter=false;if(data.lastTravel)data.lastTravel.encounterPending=false;if(gate<3){data.activities.push({name:'Travel encounter roll',note:'No encounter · D6 '+gate,cost:1});save();$('campTravelResult').innerHTML='<strong>No encounter</strong><p>Travel roll: '+gate+'. The journey passes quietly.</p>';return}
+ const used=data.activities.reduce((n,x)=>n+(Number(x.cost)||1),0);
+ if(!data.pendingTravelEncounter){$('campTravelResult').innerHTML='<strong>No journey recorded</strong><p>Record travel between locations first. You can roll once for each journey.</p>';return}
+ if(used+1>7){$('campTravelResult').innerHTML='<strong>No activities remaining</strong><p>Start a new day before rolling another travelling encounter.</p>';return}
+ const gate=d6();data.pendingTravelEncounter=false;if(data.lastTravel)data.lastTravel.encounterPending=false;
+ if(gate<3){data.activities.push({name:'Travel encounter roll',note:'No encounter · D6 '+gate,cost:1});activeTravelEncounter=null;$('campTravelResolve').hidden=true;save();$('campTravelResult').innerHTML='<strong>No encounter</strong><p>Travel roll: '+gate+'. The journey passes quietly.</p>';return}
  const typeRoll=d6(),type=typeRoll<=2?'Friendly':typeRoll<=4?'Mysterious':'Hostile',r=d6();
  const tables={
- Friendly:['A travelling mechanic with a mobile workshop. Pilot Presence: failure restores 1D6 Shielding; success restores 2D6 Shielding or heals one Battle Scar.','Surveyors or scientists at an excavation. Pass a Mech Brawn Check to help. What do you unearth?','A Pilot with a Courier Mech laden with parcels. A successful Pilot Presence Check may earn information or a message.','A peaceful nomad train. Pass Pilot Body or Mech Reflex to prove your skills and travel with them.','A herd of slow-moving animals. Pass Mech Brawn or Reflex to guide them.','Refugees fleeing an attack. Ferry them to a settlement, continue, or investigate the attack.'],
- Mysterious:['An adventurer with unclear intentions. Pass Pilot Presence to learn who they are.','Mechs claiming to be local law enforcement. Pass Pilot Presence or they attack.','A static Mech that is online but does not communicate. Pass Pilot Presence to converse.','People trapped under rubble. Pass Mech Brawn to rescue them.','A stand-off between two groups. Pick a side or try Pilot Presence / Mech Brawn to talk them down.','A heavily armed caravan eyes you warily. Will you join them?'],
+ Friendly:['A travelling mechanic with a mobile workshop. Haggle by passing a Pilot Presence Check. Failure: restore 1D6 Mech Shielding. Success: restore 2D6 Shielding or heal one Battle Scar.','Surveyors or scientists at an excavation site. Pass a Mech Brawn Check to help with their excavation. What do you unearth?','A Pilot with a Courier Mech laden with parcels. A successful Pilot Presence Check may earn information or a message.','A peaceful nomad train. Pass a Pilot Body or Mech Reflex Check to prove your skills and travel with them.','A herd of slow-moving animals. Pass a Mech Brawn or Reflex Check to guide them.','Refugees fleeing an attack. Ferry them to the nearest settlement, carry on, or head to the attack (roll on Hostile).'],
+ Mysterious:['An adventurer with unclear intentions. Pass a Pilot Presence Check to learn who they are; use the character generator.','Mechs claiming to be local law enforcement. Pass a Pilot Presence Check or they attack (roll on Enemies Table).','A static Mech is online and watches without communicating. Pass a Pilot Presence Check to converse.','People are trapped under rubble. Pass a Mech Brawn Check to rescue them. What happened?','A stand-off between two groups. Pick a side or talk them down with Pilot Presence or Mech Brawn.','A heavily armed caravan eyes you warily. Will you join them? Where are they travelling and what are they transporting?'],
  Hostile:['Automated combat drones: 3 Mech Tracks piloted by hostile AI.','Bored private security forces looking for a fight. Roll on the Enemies Table.','Raiders: roll D6; 1–3 face 2 Zenef Ballasts, 4–6 face 3 Garran Striders.','A frenzied Pilot who has seen something. 1 Zenef Enforcer.','A hardened mercenary company: 1 Zenef Trooper and 1 Zenef Enforcer.','Hunter-destroyer mission: bounty hunters have tracked you. Roll on the Enemies Table; if you leave, they track you in 1D6 days.']
  };
- const body=tables[type][r-1];data.encounters.push({type,roll:r,body});data.activities.push({name:'Travelling Encounter',note:type,cost:1});
- let s={circuit:null,events:0,entries:[]};try{s=JSON.parse(localStorage.getItem('ion-heart-story-v1')||'null')||s}catch(e){}s.entries=s.entries||[];s.entries.push({type:'note',title:type+' travelling encounter',text:'D6 '+r+' · '+body,date:new Date().toLocaleString()});localStorage.setItem('ion-heart-story-v1',JSON.stringify(s));save();
- $('campTravelResult').innerHTML='<strong>'+type+' encounter · D6 '+r+'</strong><p>'+body+'</p>';
+ const body=tables[type][r-1],defaults={
+ Friendly:['presence','brawn','presence','body','brawn','presence'],
+ Mysterious:['presence','presence','presence','brawn','presence','presence'],
+ Hostile:['','', '', '', '', '']
+ };
+ activeTravelEncounter={type,roll:r,body,gate,typeRoll,check:defaults[type][r-1]||'',resolved:false};
+ data.encounters.push({type,roll:r,body,date:new Date().toISOString()});
+ data.activities.push({name:'Travelling Encounter',note:type,cost:1});
+ $('campTravelCheck').value=activeTravelEncounter.check||'presence';
+ $('campTravelNote').value='';
+ $('campTravelResolve').hidden=!activeTravelEncounter.check;
+ travelCheckResult=null;
+ save();
+ $('campTravelResult').innerHTML='<strong>'+type+' encounter · D6 '+r+'</strong><p>'+body+'</p><small>Encounter trigger: D6 '+gate+' · Type: D6 '+typeRoll+'</small>';
+});
+$('campTravelResolveBtn').addEventListener('click',()=>{
+ if(!activeTravelEncounter)return;
+ const stat=$('campTravelCheck').value,c=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}');
+ const mods={presence:Number(c.pilotPresence)||0,body:Number(c.pilotBody)||0,brawn:Number(c.mechBrawn)||0,reflex:Number(c.mechReflex)||0};
+ const roll=d6(),total=roll+mods[stat],success=roll===6||(roll!==1&&total>=4);
+ travelCheckResult={stat,roll,modifier:mods[stat],total,success};
+ $('campTravelResult').innerHTML+='<p><strong>'+(success?'Check passed':'Check failed')+'</strong> · D6 '+roll+(mods[stat]>=0?' + ':' − ')+Math.abs(mods[stat])+' = '+total+'. '+(roll===1?'Natural 1 fails.':roll===6?'Natural 6 succeeds.':'')+'</p>';
+});
+$('campTravelRecordBtn').addEventListener('click',()=>{
+ if(!activeTravelEncounter)return;
+ const note=$('campTravelNote').value.trim();
+ const checkText=travelCheckResult?'Check '+travelCheckResult.stat+': D6 '+travelCheckResult.roll+(travelCheckResult.modifier>=0?' + ':' − ')+Math.abs(travelCheckResult.modifier)+' = '+travelCheckResult.total+' · '+(travelCheckResult.success?'Success':'Failure'):'';
+ let reward='';
+ if(activeTravelEncounter.type==='Friendly'&&activeTravelEncounter.roll===1&&travelCheckResult){
+  const c=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}'),combat=JSON.parse(localStorage.getItem('ion-heart-combat-v1')||'{}');
+  const heal=travelCheckResult.success?d6()+d6():d6();
+  if(travelCheckResult.success&&note.toLowerCase().includes('scar')){const scars=JSON.parse(localStorage.getItem('ion-heart-scars-v1')||'[]');reward='Choose to heal one Battle Scar in your character record.';}
+  else {const current=Number(combat.shielding??c.mechShielding)||0,max=Number(c.mechShielding)||current;combat.shielding=Math.min(max,current+heal);localStorage.setItem('ion-heart-combat-v1',JSON.stringify(combat));reward='Mech Shielding restored by '+heal+'. Current: '+combat.shielding+'.';}
+ }
+ const outcome=[checkText,reward,note].filter(Boolean).join(' · ')||'Encounter recorded; outcome left open for narration.';
+ const entry={type:'note',title:activeTravelEncounter.type+' travelling encounter',text:activeTravelEncounter.body+' '+outcome,date:new Date().toLocaleString()};
+ let story={circuit:null,events:0,entries:[]};try{story=JSON.parse(localStorage.getItem('ion-heart-story-v1')||'null')||story}catch(e){}story.entries=story.entries||[];story.entries.push(entry);localStorage.setItem('ion-heart-story-v1',JSON.stringify(story));
+ const found=data.encounters[data.encounters.length-1];if(found){found.outcome=outcome;found.resolved=true;}
+ activeTravelEncounter=null;travelCheckResult=null;$('campTravelResolve').hidden=true;save();
+ $('campTravelResult').innerHTML='<strong>Encounter resolved</strong><p>'+outcome+'</p>';
 });
 document.addEventListener('ion-heart-campaign-updated',()=>{try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}render()});load();render();if(data.pendingTrade){tradingStock=data.pendingTrade;attachTradeControls()}
 })();

@@ -442,6 +442,10 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="summary" style="grid-template-columns:repeat(3,1fr)">
 <div class="stat"><b id="campLevel">1</b><small>Level</small></div><div class="stat"><b id="campCircuits">0</b><small>Circuits</small></div><div class="stat"><b id="campEntries">0</b><small>Log entries</small></div>
 </div>
+<div class="group"><div class="group-head"><h3>World builder</h3><span>Handbook tables · pp.49–60</span></div>
+<div class="actions"><button type="button" class="action primary" id="campGenerateSystem">Generate system</button><button type="button" class="action secondary" id="campGeneratePlanet">Generate planet</button><button type="button" class="action secondary" id="campGenerateSettlement">Generate settlement</button></div>
+<div class="result-box" id="campWorldResult"><strong>Ready to explore</strong><p>Roll a system, then a planet and settlement. You can edit the generated names and details below.</p></div>
+<div class="hint">Generated results follow the handbook's listed D6 tables. Add your own names and story details.</div></div>
 <div class="group"><div class="group-head"><h3>Current location</h3><span>Campaign record</span></div><div class="fields">
 <div class="field"><label for="campSystem">Star system</label><input id="campSystem" placeholder="System name"></div>
 <div class="field"><label for="campPlanet">Planet</label><input id="campPlanet" placeholder="Planet name"></div>
@@ -456,6 +460,12 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <div class="field full"><label for="campActivityNote">Short note (optional)</label><input id="campActivityNote" placeholder="What did you do?"></div>
 </div><div class="actions"><button class="action primary" id="campAddActivity">Record activity</button><button class="action secondary" id="campUndoActivity">Undo last</button></div><div class="hint" id="campActivityLog">No activities recorded today.</div></div>
 <div class="group"><div class="group-head"><h3>Settlement amenities</h3><span><b id="campAmenityCount">0</b> / 2 uses</span></div><div class="fields"><div class="field"><label for="campAmenity">Amenity visited</label><input id="campAmenity" placeholder="e.g. Settlement Hall"></div><div class="field"><label for="campAmenityNote">What happened?</label><input id="campAmenityNote" placeholder="Optional note"></div></div><div class="actions"><button class="action secondary" id="campAddAmenity">Record amenity</button></div><div class="hint" id="campAmenityLog">No amenities recorded today.</div></div>
+<div class="group"><div class="group-head"><h3>Settlement amenities</h3><span>4 core + extras</span></div>
+<div class="fields"><div class="field full"><label for="campAmenity">Choose amenity</label><select id="campAmenity"><option>Settlement Hall</option><option>Mech Workshop</option><option>Space Port</option><option>Trading Post</option><option>Watering hole</option><option>Rest and relaxation</option><option>Gymnasia</option><option>Library</option><option>Cultural curiosity</option></select></div><div class="field full"><label for="campAmenityNote">Notes</label><input id="campAmenityNote" placeholder="Optional details"></div></div>
+<div class="actions"><button type="button" class="action primary" id="campUseAmenity">Use amenity</button><button type="button" class="action secondary" id="campAddAmenity">Record only</button></div>
+<div class="result-box" id="campAmenityResult"><strong>Settlement services</strong><p>Every settlement has a Hall, Workshop, Space Port and Trading Post. Additional amenities are generated with the settlement.</p></div>
+</div>
+<div class="group"><div class="group-head"><h3>Travelling encounter</h3><span>Handbook · pp.62–64</span></div><div class="actions"><button type="button" class="action primary" id="campRollTravel">Roll travel encounter</button></div><div class="result-box" id="campTravelResult"><strong>On the road</strong><p>Roll once between locations. A 3+ on D6 triggers an encounter.</p></div></div>
 <div class="group"><div class="group-head"><h3>Travelling encounter</h3><span>Quick record</span></div><div class="fields"><div class="field"><label for="campEncounterType">Encounter type</label><select id="campEncounterType"><option>Peaceful</option><option>Protective</option><option>Dangerous</option></select></div><div class="field"><label for="campEncounterName">Encounter name</label><input id="campEncounterName" placeholder="Encounter title"></div><div class="field full"><label for="campEncounterOutcome">Outcome / journal note</label><textarea id="campEncounterOutcome" placeholder="What did you discover?"></textarea></div></div><div class="actions"><button class="action primary" id="campRecordEncounter">Add to Logbook</button></div></div>
 <div class="group"><div class="group-head"><h3>Campaign backup</h3><span>All local data</span></div><p class="intro">Export or restore Pilot, Story, progression, combat, daily resources and campaign records together.</p><div class="actions"><button class="action primary" id="campExport">Export campaign</button><button class="action secondary" id="campImport">Restore campaign</button><input id="campImportFile" type="file" accept="application/json" hidden></div><div class="hint" id="campBackupStatus">Your existing local data is not changed until a valid backup is selected.</div></div>
 </div>
@@ -479,7 +489,7 @@ button,input,select,textarea{font:inherit}.shell{width:min(100%,680px);margin:au
 <details class="rule-card" data-topic="play"><summary>Temperament benefits <span>p. 28</span></summary><div class="rule-body"><ul><li><b>Outgoing:</b> +1 Pilot Presence.</li><li><b>Reflective:</b> +3 Max Mech Shielding and +1 Pilot Body.</li><li><b>Analytical:</b> +1 to hit in the first Ranged Step of any combat.</li><li><b>Intuitive:</b> reroll two failed Pilot Presence Checks per day.</li><li><b>Mercurial:</b> use one Universal Ion Core ability per day without spending a Sync Bond Point.</li><li><b>Rigid:</b> reroll the first failed Initiative roll per day.</li></ul></div></details>
 </div><div id="ruleEmpty" class="hint" hidden>No matching rules.</div>
 </div></section>
-<footer class="footer"><strong>v1.13.1</strong></footer>
+<footer class="footer"><strong>v1.14.0</strong></footer>
 <button class="back-fab" id="backFab" hidden>← Back to story</button><button class="home-fab" id="homeFab" data-view="home" aria-label="Go to dashboard" title="Dashboard" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></button></main>
 <script>
 (()=>{'use strict';
@@ -986,6 +996,70 @@ $('campRecordEncounter').addEventListener('click',()=>{const title=$('campEncoun
 $('campExport').addEventListener('click',()=>{const all={format:'ION-HEART-CAMPAIGN',version:1,exportedAt:new Date().toISOString(),storage:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ion-heart-'))all.storage[k]=localStorage.getItem(k)}const blob=new Blob([JSON.stringify(all,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ion-heart-campaign-backup.json';a.click();URL.revokeObjectURL(url);$('campBackupStatus').textContent='Campaign backup exported.'});
 $('campImport').addEventListener('click',()=>$('campImportFile').click());
 $('campImportFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(x.format!=='ION-HEART-CAMPAIGN'||!x.storage||typeof x.storage!=='object')throw Error('Invalid backup');if(!confirm('Restore this campaign? Existing ION Heart data on this device will be replaced.'))return;Object.keys(localStorage).filter(k=>k.startsWith('ion-heart-')).forEach(k=>localStorage.removeItem(k));Object.entries(x.storage).forEach(([k,v])=>{if(k.startsWith('ion-heart-')&&typeof v==='string')localStorage.setItem(k,v)});$('campBackupStatus').textContent='Campaign restored. Reloading…';location.reload()}catch(err){$('campBackupStatus').textContent='Could not restore: invalid or unreadable campaign backup.'}finally{e.target.value=''}});
+
+function d6(){return Math.floor(Math.random()*6)+1}
+const pick=a=>a[d6()-1];
+function worldLog(title,body){$('campWorldResult').innerHTML='<strong>'+title+'</strong><p>'+body+'</p>'}
+$('campGenerateSystem').addEventListener('click',()=>{
+ const territories=['League of Urvo','Unification of Apollo','Varziss Triarchy','Mo’nau Republic','Chiros Coalition','Kirvaen Prefecture'];
+ const corps=['Dragnoss Industries','Gramyll-Keeler Resources','Ikarus Multi-Stellar','Ipcriss Executive Outcomes','Noth Logistik','Vultun Holdings'];
+ const stars=['White Dwarf','Red Dwarf','Neutron Star','Protostar','Yellow Star','Artificial Star'];
+ const anomalies=['Ancient Mega-Fossil','Abandoned Facility Wreck','Mega-Weapon Remnants','Nephilim Remnants','Malfunctioning Snap Rift','Temporal Anomaly'];
+ const count=['1','2–3','4–6','7–15','16–30','31+'][d6()-1],territory=pick(territories),corp=pick(corps),star=pick(stars),anomaly=pick(anomalies);
+ const systemName='System '+['Aster','Vesper','Geolu','Nalasari','Cinder','Simeon'][d6()-1];
+ data.system=systemName;data.systemData={territory,corp,star,anomaly,planets:count};$('campSystem').value=systemName;save();
+ worldLog(systemName,territory+' · '+star+' · '+count+' planets · Corporate interest: '+corp+' · Galactic anomaly: '+anomaly+'.');
+});
+$('campGeneratePlanet').addEventListener('click',()=>{
+ const types=['Ice Planet','Superhabitable Planet','Desert Planet','Iron/metal Planet','Hycean Planet','Chthonian Planet'];
+ const life=['No native lifeforms present','Low species diversity; mega flora and fauna present','High species diversity'];
+ const biomes=['Verdant fields','Arid badland','Frosted plains','Rich woodland','Tropical flatland','Steaming marshes'];
+ const type=pick(types),lifeRoll=d6(),species=lifeRoll<=2?life[0]:lifeRoll<=4?life[1]:life[2],n=d6(),chosen=[];while(chosen.length<n){const b=pick(biomes);if(!chosen.includes(b))chosen.push(b)}
+ const name='World '+['Aurelia','Kestrel','Oskara','Morrow','Veyra','Talos'][d6()-1];
+ data.planet=name;data.biome=chosen.join(', ');data.planetData={type,species,biomes:chosen};$('campPlanet').value=name;$('campBiome').value=data.biome;save();
+ worldLog(name,type+' · '+species+' · Biomes: '+chosen.join(', ')+'.');
+});
+$('campGenerateSettlement').addEventListener('click',()=>{
+ const r=d6(),types={1:{name:'Fledgling Hamlet',buildings:'10–20',people:'10–60',extras:1},2:{name:'Bur burgeoning Village',buildings:'20–50',people:'60–200',extras:2},3:{name:'Bur burgeoning Village',buildings:'20–50',people:'60–200',extras:2},4:{name:'Bustling Town',buildings:'50–200',people:'200–1,000',extras:3},5:{name:'Bustling Town',buildings:'50–200',people:'200–1,000',extras:3},6:{name:'Sprawling Municipality',buildings:'200+',people:'1,000+',extras:4}};
+ const x=types[r],names=['New Horizon','Ciochara','Wayfarer’s Rest','Aster Reach','Morrowgate','Brightwater'];const name=names[d6()-1],extra=['Watering hole','Rest and relaxation','Gymnasia','Library','Cultural curiosity'],chosen=[];
+ while(chosen.length<x.extras){const a=pick(extra);if(!chosen.includes(a))chosen.push(a)}
+ data.settlement=name;data.size=x.name;data.settlementData={...x,amenities:chosen};$('campSettlement').value=name;$('campSettlementSize').value=x.name;data.amenities=[];save();
+ worldLog(name,x.name+' · '+x.buildings+' buildings · '+x.people+' people · Core: Settlement Hall, Mech Workshop, Space Port, Trading Post · Additional: '+chosen.join(', ')+'.');
+ $('campAmenityResult').innerHTML='<strong>'+x.name+'</strong><p>Additional amenities: '+chosen.join(', ')+'. All four core amenities are also available.</p>';
+});
+const amenityInfo={
+'Settlement Hall':'Speak with local government. A successful Pilot Presence Check can begin a Story Circuit.',
+'Mech Workshop':'Repair Mech Shielding by an additional 3D6 per day. A Pilot Presence Check at −1 can remove one Battle Scar.',
+'Space Port':'Travel between planets (one full day) or systems (seven days).',
+'Trading Post':'Roll for Ranged, Melee and Auxiliary stock using the handbook equipment tables. Swap one weapon or Auxiliary System, or add a third weapon slot if eligible.',
+'Watering hole':'Meet locals or take part in a competition. The book suggests a Pilot Body Check.',
+'Rest and relaxation':'Gain one Temporary Sync Bond Point, usable once.',
+'Gymnasia':'Make two Pilot Body Checks at −1; if both pass, increase Pilot Body by +1.',
+'Library':'Add +1 to one Pilot Presence Check of your choice.',
+'Cultural curiosity':'Gain one free Heroic Action without spending a Sync Bond Point.'
+};
+$('campUseAmenity').addEventListener('click',()=>{
+ const name=$('campAmenity').value,used=data.activities.reduce((n,x)=>n+(Number(x.cost)||1),0);
+ if(data.amenities.length>=2||used+2>7){$('campAmenityResult').innerHTML='<strong>Daily limit reached</strong><p>Up to two amenities and seven activities per day.</p>';return}
+ const note=$('campAmenityNote').value.trim();data.amenities.push({name,note});data.activities.push({name:'Settlement amenity: '+name,note,cost:2});
+ let outcome=amenityInfo[name];
+ if(name==='Mech Workshop'){const heal=d6()+d6()+d6(),c=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}');const current=Number(c.mechShielding||0);const cap=Number(c.maxMechShielding||current+heal);c.mechShielding=String(Math.min(cap,current+heal));localStorage.setItem('ion-heart-character-v1',JSON.stringify(c));const el=$('mechShielding');if(el)el.value=c.mechShielding;outcome+=' Applied workshop repair: +'+(Number(c.mechShielding)-current)+' Shielding ('+heal+' rolled, maximum '+cap+').';}
+ if(name==='Rest and relaxation'){const c=JSON.parse(localStorage.getItem('ion-heart-character-v1')||'{}');c.ionTemp=Number(c.ionTemp||0)+1;localStorage.setItem('ion-heart-character-v1',JSON.stringify(c));outcome+=' +1 Temporary Sync Bond recorded.';}
+ if(name==='Library'){outcome+=' Keep this +1 for a single chosen Pilot Presence Check.'}
+ save();$('campAmenityResult').innerHTML='<strong>'+name+'</strong><p>'+outcome+'</p>';
+});
+$('campRollTravel').addEventListener('click',()=>{
+ const gate=d6();if(gate<3){$('campTravelResult').innerHTML='<strong>No encounter</strong><p>Travel roll: '+gate+'. The journey passes quietly.</p>';return}
+ const typeRoll=d6(),type=typeRoll<=2?'Friendly':typeRoll<=4?'Mysterious':'Hostile',r=d6();
+ const tables={
+ Friendly:['A travelling mechanic with a mobile workshop. Pilot Presence: failure restores 1D6 Shielding; success restores 2D6 Shielding or heals one Battle Scar.','Surveyors or scientists at an excavation. Pass a Mech Brawn Check to help. What do you unearth?','A Pilot with a Courier Mech laden with parcels. A successful Pilot Presence Check may earn information or a message.','A peaceful nomad train. Pass Pilot Body or Mech Reflex to prove your skills and travel with them.','A herd of slow-moving animals. Pass Mech Brawn or Reflex to guide them.','Refugees fleeing an attack. Ferry them to a settlement, continue, or investigate the attack.'],
+ Mysterious:['An adventurer with unclear intentions. Pass Pilot Presence to learn who they are.','Mechs claiming to be local law enforcement. Pass Pilot Presence or they attack.','A static Mech that is online but does not communicate. Pass Pilot Presence to converse.','People trapped under rubble. Pass Mech Brawn to rescue them.','A stand-off between two groups. Pick a side or try Pilot Presence / Mech Brawn to talk them down.','A heavily armed caravan eyes you warily. Will you join them?'],
+ Hostile:['Automated combat drones: 3 Mech Tracks piloted by hostile AI.','Bored private security forces looking for a fight. Roll on the Enemies Table.','Raiders: roll D6; 1–3 face 2 Zenef Ballasts, 4–6 face 3 Garran Striders.','A frenzied Pilot who has seen something. 1 Zenef Enforcer.','A hardened mercenary company: 1 Zenef Trooper and 1 Zenef Enforcer.','Hunter-destroyer mission: bounty hunters have tracked you. Roll on the Enemies Table; if you leave, they track you in 1D6 days.']
+ };
+ const body=tables[type][r-1];data.encounters.push({type,roll:r,body});data.activities.push({name:'Travelling Encounter',note:type,cost:1});
+ let s={circuit:null,events:0,entries:[]};try{s=JSON.parse(localStorage.getItem('ion-heart-story-v1')||'null')||s}catch(e){}s.entries=s.entries||[];s.entries.push({type:'note',title:type+' travelling encounter',text:'D6 '+r+' · '+body,date:new Date().toLocaleString()});localStorage.setItem('ion-heart-story-v1',JSON.stringify(s));save();
+ $('campTravelResult').innerHTML='<strong>'+type+' encounter · D6 '+r+'</strong><p>'+body+'</p>';
+});
 load();render();
 })();
 </script></body></html>
